@@ -15,7 +15,7 @@ Target: Speaking Index jalan di domain sendiri, data peserta dan hasil tesnya te
 
 ## Versi landing baru
 
-`speaking-index/landing-v2.html` adalah versi Speaking Index dengan landing lengkap di depan tesnya: hero dengan contoh hasil, pertanyaan situasi ("Kamu paling sering harus bicara di mana?") yang langsung memulai tes, apa yang didapat, cara kerja, 6 tipe pembicara, dasar tes, FAQ, dan CTA penutup. Mesin tes dan hasilnya sama dengan `index.html`, ditambah field `konteks` (pilihan situasi) di payload. Kalau versi ini disetujui, pakai file ini sebagai `public/speaking/index.html` dan tambahkan kolom `konteks` di tab `speaking`.
+`speaking-index/landing-v2.html` adalah versi Speaking Index dengan alur: landing (pilihan situasi bicara sebagai klik pertama, mockup HP, dua ilustrasi manfaat, angka, cara kerja, daftar yang didapat), halaman pedoman tes, soal dengan skala lingkaran berwarna dan progres persen, halaman "Hasil speaking-mu sudah siap!" dengan pratinjau buram dan form, lalu hasil gratis. Mesin tes dan hasilnya sama dengan `index.html`, ditambah field `konteks` (pilihan situasi) di payload. Kalau versi ini disetujui, pakai file ini sebagai `public/speaking/index.html` dan tambahkan kolom `konteks` di tab `speaking`.
 
 ## Wajib sebelum rilis (P0)
 
