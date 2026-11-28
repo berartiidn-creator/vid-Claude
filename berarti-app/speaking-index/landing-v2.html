@@ -7,20 +7,20 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Tes gratis 7 menit: seberapa bagus kemampuan speaking dasarmu? Disusun dari kerangka ilmu komunikasi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: jujur, hangat, percaya diri; terasa seperti tes yang serius tetapi ramah.
    IDEA: satu kartu soal di tengah layar, seperti BERARTI Index; hasilnya berubah menjadi rapor speaking.
    PICTURE: kartu soal yang besar; di hasil, skor raksasa dan radar 7 pilar.
-   COLOUR and TYPE: navy BERARTI #111827 dan #0A0F1C, biru #2563EB; Inter 900 untuk judul, 300 untuk teks.
+   COLOUR and TYPE: warna akun @berarti.academy: hijau #0F5B46, oranye #FF6A00, cream #FCF8F2; Montserrat.
    LAYOUT: satu kolom 640px untuk tes; hasil dua kolom di layar lebar, bertumpuk di ponsel. */
 :root{color-scheme:light dark;
---bg:light-dark(#f5f7fb,#0a0f1c);--card:light-dark(#fff,#111827);--ink:light-dark(#111827,#eef1f7);--mute:light-dark(#5b6472,#9aa4b5);
---line:light-dark(#e3e6ee,#243046);--blue:#2563eb;--blue2:light-dark(#2563eb,#3b82f6);--soft:light-dark(#e8efff,#16213a);
---good:light-dark(#047857,#34d399);--warn:light-dark(#b45309,#fbbf24);--warnbg:light-dark(#fff6e0,#2a2112)}
+--bg:light-dark(#FCF8F2,#0E1A16);--card:light-dark(#fff,#15231E);--ink:light-dark(#16191A,#F4F1EA);--mute:light-dark(#5E625D,#A3ADA8);
+--line:light-dark(#E9E2D8,#24362F);--blue:#0F5B46;--blue2:light-dark(#0F5B46,#3FBF94);--soft:light-dark(#DCEFE7,#14302A);
+--good:light-dark(#0F5B46,#3FBF94);--warn:light-dark(#b45309,#fbbf24);--warnbg:light-dark(#FFF3E8,#2A2112);--orange:#FF6A00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:640px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,16px) 56px}
 .wide{max-width:980px}
 .brand{font-weight:800;font-size:14px;color:var(--blue2);margin-bottom:18px}
@@ -29,7 +29,7 @@ h2{font-weight:800;font-size:22px;line-height:1.2;margin:0 0 10px;text-wrap:bala
 h3{font-size:17px;margin:0 0 8px}
 p{margin:0 0 12px}.mute{color:var(--mute)}.small{font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);margin-top:16px}
-.btn{font:700 16px Inter,sans-serif;min-height:52px;padding:0 24px;border-radius:14px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;width:100%}
+.btn{font:700 16px Montserrat,sans-serif;min-height:52px;padding:0 24px;border-radius:14px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;width:100%}
 .btn.ghost{background:transparent;color:var(--blue2)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
@@ -37,19 +37,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .facts div{background:var(--soft);border-radius:14px;padding:12px;text-align:center}.facts b{display:block;font-size:22px;font-weight:900;color:var(--blue2)}
 .facts span{font-size:13px;color:var(--mute)}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.top button{font:600 14px Inter;background:none;border:0;color:var(--mute);cursor:pointer;min-height:44px;padding:0 4px}
+.top button{font:600 14px Montserrat,sans-serif;background:none;border:0;color:var(--mute);cursor:pointer;min-height:44px;padding:0 4px}
 .bar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue2);transition:width .25s}
 .cnt{font-size:13px;color:var(--mute);white-space:nowrap}
 .sec{display:inline-block;font-size:13px;font-weight:700;background:var(--soft);color:var(--blue2);border-radius:8px;padding:3px 9px;margin-bottom:12px}
 .q{font-size:clamp(19px,4.6vw,23px);font-weight:600;line-height:1.35;margin:0 0 18px;text-wrap:pretty}
 .opts{display:grid;gap:10px}
-.opt{font:400 16px/1.4 Inter,sans-serif;text-align:left;min-height:56px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt{font:400 16px/1.4 Montserrat,sans-serif;text-align:left;min-height:56px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .opt[aria-pressed=true]{border-color:var(--blue);background:var(--soft);font-weight:600}
 .lik{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .lik .opt{text-align:center;padding:10px 4px;font-weight:700;font-size:18px}
 .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:8px;gap:10px}
 .field{margin-bottom:14px}.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-input,select{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input,select{width:100%;font:16px Montserrat,sans-serif;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{width:22px;height:22px;flex:none;margin-top:1px}
 .err{color:#dc2626;font-size:14px;min-height:20px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
@@ -67,7 +67,7 @@ input,select{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border-radi
 ol.tips{padding-left:20px;margin:0}ol.tips li{margin-bottom:10px}
 details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
 .ok{color:var(--good);font-weight:700}
-.cta{background:#0a0f1c;color:#eef1f7;border-color:#0a0f1c}.cta .mute{color:#9aa4b5}
+.cta{background:#0A3F31;color:#F4F1EA;border-color:#0A3F31}.cta .mute{color:#A3ADA8}
 .cta .btn{margin-top:8px}
 .row{display:flex;flex-wrap:wrap;gap:10px}.row .btn{flex:1 1 220px;width:auto}
 .hide{display:none!important}
@@ -81,22 +81,22 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
 .band>*{max-width:1120px;margin-left:auto;margin-right:auto}
 .nav{display:flex;justify-content:space-between;align-items:center;padding-block:14px;max-width:none}
 .nav>*{margin:0}.logo{font-weight:600;color:var(--mute)}.logo b{color:var(--ink);font-weight:900}
-.navbtn{font:700 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--blue);background:transparent;color:var(--blue2);cursor:pointer}
+.navbtn{font:700 15px Montserrat,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--blue);background:transparent;color:var(--blue2);cursor:pointer}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(12px,3vw,40px)}
 .hero>*{margin:0;max-width:none}
 .lede{font-size:18px;color:var(--mute);max-width:34em}
 .ask{font-weight:700;margin:22px 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.chips button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button{font:600 15px Montserrat,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{border-color:var(--blue);background:var(--soft);color:var(--blue2)}
 .ticks{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
 .ticks li::before{content:"✓ ";color:var(--good);font-weight:800}
-.preview{background:linear-gradient(160deg,#0a0f1c,#1e3a8a);color:#eef1f7;border-radius:28px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;box-shadow:0 30px 60px -30px rgba(30,58,138,.6)}
-.pv-top{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;color:#93c5fd;gap:10px}
-.pv-name{color:#eef1f7;font-weight:700}
+.preview{background:linear-gradient(160deg,#0A3F31,#0F5B46);color:#F4F1EA;border-radius:28px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;box-shadow:0 30px 60px -30px rgba(15,91,70,.6)}
+.pv-top{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;color:#FFB98A;gap:10px}
+.pv-name{color:#F4F1EA;font-weight:700}
 .pv-score b{display:block;font-size:clamp(64px,9vw,96px);font-weight:900;line-height:.9;letter-spacing:-.04em}
-.pv-score span{font-weight:700;color:#93c5fd}
-.pv-type{background:rgba(255,255,255,.08);border-radius:18px;padding:14px}.pv-type small{color:#93c5fd}.pv-type b{display:block;font-size:20px;margin:2px 0}.pv-type span{font-size:14px;color:#cbd5e1}
+.pv-score span{font-weight:700;color:#FFB98A}
+.pv-type{background:rgba(255,255,255,.08);border-radius:18px;padding:14px}.pv-type small{color:#FFB98A}.pv-type b{display:block;font-size:20px;margin:2px 0}.pv-type span{font-size:14px;color:#E8DED0}
 .pv-radar{grid-column:1/-1;width:100%;height:auto;max-height:240px}
 .get h2,.how h2,.types h2,.faq h2{margin-bottom:18px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -117,8 +117,8 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
 .pillars div{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .pillars b{color:var(--blue2);min-width:4.6em}
 .faq details{max-width:760px;margin-inline:auto}.faq h2{text-align:left}
-.final{background:#0a0f1c;color:#eef1f7;text-align:center}.final h2{font-size:clamp(24px,4vw,34px);max-width:22em;margin-bottom:18px}
-.final .btn{max-width:360px}.btn.light{background:#3b82f6;border-color:#3b82f6}
+.final{background:#0A3F31;color:#F4F1EA;text-align:center}.final h2{font-size:clamp(24px,4vw,34px);max-width:22em;margin-bottom:18px}
+.final .btn{max-width:360px}.btn.light{background:#FF6A00;border-color:#FF6A00}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:13px;color:var(--mute)}.foot>*{margin:0}
 @media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero,.basis{grid-template-columns:minmax(0,1fr)}.steps,.grid3{grid-template-columns:minmax(0,1fr)}.preview{order:2}.hcopy{order:1}}
@@ -127,13 +127,13 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
 .nw{white-space:nowrap}
 
 /* v3: flow follows the reference: landing > guidelines > test > ready-to-unlock > free result */
-.hero{display:block;text-align:center;background:linear-gradient(180deg,#e8efff,var(--bg));margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.hero{display:block;text-align:center;background:linear-gradient(180deg,#FFE7D4,var(--bg));margin-top:calc(-1*env(safe-area-inset-top,0px))}
 .hero>*{max-width:720px;margin-left:auto;margin-right:auto}
-.hero h1{font-size:clamp(34px,7vw,56px)}.hl{color:var(--blue2)}
+.hero h1{font-size:clamp(32px,6.4vw,52px);letter-spacing:-.03em}.hl{color:var(--orange)}
 .hero .lede{margin-inline:auto}
 .chips{justify-content:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px}
 .chips button{min-height:56px;border-radius:14px;font-size:16px;background:var(--blue);color:#fff;border:0}
-.chips button:nth-child(2){background:#1e40af}.chips button:nth-child(3){background:#0f766e}.chips button:nth-child(4){background:#b45309}
+.chips button:nth-child(1){background:#FF6A00}.chips button:nth-child(2){background:#0F5B46}.chips button:nth-child(3){background:#D95500}.chips button:nth-child(4){background:#0A3F31}
 .terms{font-size:13px;color:var(--mute)}.terms a{color:var(--blue2)}
 .phonewrap{margin-top:18px}.phone{width:min(240px,60vw);height:auto;display:block;margin:0 auto}
 .feat{display:grid;gap:clamp(24px,5vw,56px)}
@@ -152,7 +152,7 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
 .gl{list-style:none;padding:0;text-align:left;display:grid;gap:12px;margin:18px 0 24px}.gl li{padding-left:30px;position:relative}.gl li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:900}
 .lik .opt{border-radius:999px;aspect-ratio:1;min-height:0;width:100%;max-width:64px;justify-self:center;border-width:2px;font-size:16px}
 .lik .opt:nth-child(1){background:#fde2e2;border-color:#f08a8a}.lik .opt:nth-child(2){background:#fdeee2;border-color:#f2b483}.lik .opt:nth-child(3){background:#f1f3f6;border-color:#c9ced8}.lik .opt:nth-child(4){background:#e3f5e6;border-color:#86d19a}.lik .opt:nth-child(5){background:#d8f3ea;border-color:#41b98a}
-.lik .opt[aria-pressed=true]{outline:4px solid var(--blue2);outline-offset:2px;color:#111827}
+.lik .opt[aria-pressed=true]{outline:4px solid var(--blue2);outline-offset:2px;color:#16191A}
 .blur{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0;overflow:hidden}
 .bl-score{font-size:56px;font-weight:900;color:var(--blue2);filter:blur(6px)}.bl-score span{font-size:20px}
 .bl-rows{display:grid;gap:8px;filter:blur(3px)}.bl-rows i{display:block;height:10px;border-radius:6px;background:var(--blue2);opacity:.6}
@@ -177,27 +177,27 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
     <button type="button" data-k="Acara atau komunitas">Acara atau komunitas</button>
   </div>
   <p class="terms">Dengan memulai, kamu menyetujui <a href="#privasi">kebijakan privasi</a> kami.</p>
-  <div class="phonewrap"><svg viewBox="0 0 220 300" class="phone" aria-hidden="true"><rect x="22" y="6" width="176" height="288" rx="26" fill="#0a0f1c"/><rect x="30" y="16" width="160" height="268" rx="20" fill="#fff"/>
-<rect x="46" y="34" width="70" height="8" rx="4" fill="#2563eb"/><rect x="46" y="50" width="128" height="6" rx="3" fill="#e3e6ee"/><rect x="46" y="50" width="52" height="6" rx="3" fill="#2563eb"/>
-<rect x="46" y="72" width="128" height="9" rx="4" fill="#111827"/><rect x="58" y="87" width="104" height="9" rx="4" fill="#111827"/>
-<g><circle cx="58" cy="122" r="10" fill="#fde2e2" stroke="#f08a8a" stroke-width="2"/><circle cx="84" cy="122" r="10" fill="#fdeee2" stroke="#f2b483" stroke-width="2"/><circle cx="110" cy="122" r="10" fill="#f1f3f6" stroke="#c9ced8" stroke-width="2"/><circle cx="136" cy="122" r="10" fill="#e3f5e6" stroke="#86d19a" stroke-width="2"/><circle cx="162" cy="122" r="10" fill="#d8f3ea" stroke="#41b98a" stroke-width="2"/></g><rect x="46" y="150" width="128" height="34" rx="10" fill="#e8efff" stroke="#2563eb"/><rect x="58" y="163" width="80" height="7" rx="3" fill="#2563eb"/>
-<rect x="46" y="192" width="128" height="34" rx="10" fill="#f5f7fb" stroke="#e3e6ee"/><rect x="58" y="205" width="92" height="7" rx="3" fill="#9aa4b5"/>
-<rect x="46" y="244" width="128" height="22" rx="8" fill="#2563eb"/></svg></div>
+  <div class="phonewrap"><svg viewBox="0 0 220 300" class="phone" aria-hidden="true"><rect x="22" y="6" width="176" height="288" rx="26" fill="#0A3F31"/><rect x="30" y="16" width="160" height="268" rx="20" fill="#fff"/>
+<rect x="46" y="34" width="70" height="8" rx="4" fill="#0F5B46"/><rect x="46" y="50" width="128" height="6" rx="3" fill="#E9E2D8"/><rect x="46" y="50" width="52" height="6" rx="3" fill="#0F5B46"/>
+<rect x="46" y="72" width="128" height="9" rx="4" fill="#16191A"/><rect x="58" y="87" width="104" height="9" rx="4" fill="#16191A"/>
+<g><circle cx="58" cy="122" r="10" fill="#fde2e2" stroke="#f08a8a" stroke-width="2"/><circle cx="84" cy="122" r="10" fill="#fdeee2" stroke="#f2b483" stroke-width="2"/><circle cx="110" cy="122" r="10" fill="#f1f3f6" stroke="#c9ced8" stroke-width="2"/><circle cx="136" cy="122" r="10" fill="#e3f5e6" stroke="#86d19a" stroke-width="2"/><circle cx="162" cy="122" r="10" fill="#d8f3ea" stroke="#41b98a" stroke-width="2"/></g><rect x="46" y="150" width="128" height="34" rx="10" fill="#FFE7D4" stroke="#0F5B46"/><rect x="58" y="163" width="80" height="7" rx="3" fill="#0F5B46"/>
+<rect x="46" y="192" width="128" height="34" rx="10" fill="#FCF8F2" stroke="#E9E2D8"/><rect x="58" y="205" width="92" height="7" rx="3" fill="#A3ADA8"/>
+<rect x="46" y="244" width="128" height="22" rx="8" fill="#0F5B46"/></svg></div>
 </section>
 
 <section class="band feat">
-  <div class="fi"><svg viewBox="0 0 320 220" class="illo" aria-hidden="true"><ellipse cx="160" cy="200" rx="130" ry="14" fill="#e8efff"/>
-<rect x="128" y="120" width="64" height="80" rx="8" fill="#2563eb"/><rect x="120" y="112" width="80" height="14" rx="6" fill="#1e40af"/>
-<circle cx="160" cy="58" r="22" fill="#f2c9a5"/><path d="M138 56 Q138 30 160 30 Q184 30 182 56 Q176 42 160 42 Q146 42 138 56Z" fill="#1f2937"/>
-<path d="M126 112 Q130 82 160 82 Q190 82 194 112Z" fill="#ff8a3d"/><rect x="156" y="98" width="8" height="18" rx="3" fill="#1f2937"/>
-<path d="M214 46 q14 14 0 28 M228 36 q24 24 0 48 M242 26 q34 34 0 68" stroke="#2563eb" stroke-width="5" fill="none" stroke-linecap="round"/>
-<g fill="#cbd5e1"><circle cx="44" cy="150" r="14"/><circle cx="76" cy="160" r="14"/><circle cx="252" cy="160" r="14"/><circle cx="284" cy="150" r="14"/></g>
-<g fill="#94a3b8"><rect x="30" y="164" width="28" height="30" rx="12"/><rect x="62" y="174" width="28" height="24" rx="12"/><rect x="238" y="174" width="28" height="24" rx="12"/><rect x="270" y="164" width="28" height="30" rx="12"/></g></svg><div><h2>Ketahui tipe pembicaramu dalam 7 menit</h2><p>35 pertanyaan tentang situasi nyata, kebiasaanmu, dan sikapmu saat bicara di depan orang. Dari situ terbaca kamu termasuk Sang Penggerak, Pemikir, Pemberani, Penyimpan, Benih, atau Penjelajah.</p></div></div>
-  <div class="fi rev"><svg viewBox="0 0 320 220" class="illo" aria-hidden="true"><ellipse cx="160" cy="204" rx="120" ry="12" fill="#e8efff"/>
-<rect x="96" y="40" width="128" height="160" rx="14" fill="#fff" stroke="#111827" stroke-width="4"/><rect x="132" y="30" width="56" height="20" rx="8" fill="#2563eb"/>
-<g stroke-width="4" stroke-linecap="round"><path d="M114 82 l8 8 l14 -16" stroke="#059669" fill="none"/><path d="M114 120 l8 8 l14 -16" stroke="#059669" fill="none"/><path d="M114 158 l8 8 l14 -16" stroke="#c9ced8" fill="none"/></g>
-<g fill="#cbd5e1"><rect x="146" y="80" width="62" height="8" rx="4"/><rect x="146" y="118" width="54" height="8" rx="4"/><rect x="146" y="156" width="60" height="8" rx="4"/></g>
-<circle cx="258" cy="70" r="24" fill="#fbbf24"/><rect x="250" y="94" width="16" height="12" rx="3" fill="#111827"/><path d="M258 34 v-10 M286 46 l8 -8 M230 46 l-8 -8" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/></svg><div><h2>Dapat latihan yang langsung bisa dipakai</h2><p>Hasilmu menunjukkan dua pilar terkuat dan dua yang paling bisa dikembangkan, lalu memberi tiga latihan singkat untuk minggu ini, seperti napas 4-6 sebelum maju atau latihan PREP satu menit.</p></div></div>
+  <div class="fi"><svg viewBox="0 0 320 220" class="illo" aria-hidden="true"><ellipse cx="160" cy="200" rx="130" ry="14" fill="#FFE7D4"/>
+<rect x="128" y="120" width="64" height="80" rx="8" fill="#0F5B46"/><rect x="120" y="112" width="80" height="14" rx="6" fill="#0A3F31"/>
+<circle cx="160" cy="58" r="22" fill="#f2c9a5"/><path d="M138 56 Q138 30 160 30 Q184 30 182 56 Q176 42 160 42 Q146 42 138 56Z" fill="#2B2420"/>
+<path d="M126 112 Q130 82 160 82 Q190 82 194 112Z" fill="#FF6A00"/><rect x="156" y="98" width="8" height="18" rx="3" fill="#2B2420"/>
+<path d="M214 46 q14 14 0 28 M228 36 q24 24 0 48 M242 26 q34 34 0 68" stroke="#0F5B46" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g fill="#E8DED0"><circle cx="44" cy="150" r="14"/><circle cx="76" cy="160" r="14"/><circle cx="252" cy="160" r="14"/><circle cx="284" cy="150" r="14"/></g>
+<g fill="#CDBFAE"><rect x="30" y="164" width="28" height="30" rx="12"/><rect x="62" y="174" width="28" height="24" rx="12"/><rect x="238" y="174" width="28" height="24" rx="12"/><rect x="270" y="164" width="28" height="30" rx="12"/></g></svg><div><h2>Ketahui tipe pembicaramu dalam 7 menit</h2><p>35 pertanyaan tentang situasi nyata, kebiasaanmu, dan sikapmu saat bicara di depan orang. Dari situ terbaca kamu termasuk Sang Penggerak, Pemikir, Pemberani, Penyimpan, Benih, atau Penjelajah.</p></div></div>
+  <div class="fi rev"><svg viewBox="0 0 320 220" class="illo" aria-hidden="true"><ellipse cx="160" cy="204" rx="120" ry="12" fill="#FFE7D4"/>
+<rect x="96" y="40" width="128" height="160" rx="14" fill="#fff" stroke="#16191A" stroke-width="4"/><rect x="132" y="30" width="56" height="20" rx="8" fill="#0F5B46"/>
+<g stroke-width="4" stroke-linecap="round"><path d="M114 82 l8 8 l14 -16" stroke="#0F5B46" fill="none"/><path d="M114 120 l8 8 l14 -16" stroke="#0F5B46" fill="none"/><path d="M114 158 l8 8 l14 -16" stroke="#c9ced8" fill="none"/></g>
+<g fill="#E8DED0"><rect x="146" y="80" width="62" height="8" rx="4"/><rect x="146" y="118" width="54" height="8" rx="4"/><rect x="146" y="156" width="60" height="8" rx="4"/></g>
+<circle cx="258" cy="70" r="24" fill="#fbbf24"/><rect x="250" y="94" width="16" height="12" rx="3" fill="#16191A"/><path d="M258 34 v-10 M286 46 l8 -8 M230 46 l-8 -8" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/></svg><div><h2>Dapat latihan yang langsung bisa dipakai</h2><p>Hasilmu menunjukkan dua pilar terkuat dan dua yang paling bisa dikembangkan, lalu memberi tiga latihan singkat untuk minggu ini, seperti napas 4-6 sebelum maju atau latihan PREP satu menit.</p></div></div>
 </section>
 
 <section class="band stats">
@@ -232,12 +232,12 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
 </main>
 
 <main id="guide" class="wrap hide">
-  <div class="gfig"><svg viewBox="0 0 220 300" class="phone" aria-hidden="true"><rect x="22" y="6" width="176" height="288" rx="26" fill="#0a0f1c"/><rect x="30" y="16" width="160" height="268" rx="20" fill="#fff"/>
-<rect x="46" y="34" width="70" height="8" rx="4" fill="#2563eb"/><rect x="46" y="50" width="128" height="6" rx="3" fill="#e3e6ee"/><rect x="46" y="50" width="52" height="6" rx="3" fill="#2563eb"/>
-<rect x="46" y="72" width="128" height="9" rx="4" fill="#111827"/><rect x="58" y="87" width="104" height="9" rx="4" fill="#111827"/>
-<g><circle cx="58" cy="122" r="10" fill="#fde2e2" stroke="#f08a8a" stroke-width="2"/><circle cx="84" cy="122" r="10" fill="#fdeee2" stroke="#f2b483" stroke-width="2"/><circle cx="110" cy="122" r="10" fill="#f1f3f6" stroke="#c9ced8" stroke-width="2"/><circle cx="136" cy="122" r="10" fill="#e3f5e6" stroke="#86d19a" stroke-width="2"/><circle cx="162" cy="122" r="10" fill="#d8f3ea" stroke="#41b98a" stroke-width="2"/></g><rect x="46" y="150" width="128" height="34" rx="10" fill="#e8efff" stroke="#2563eb"/><rect x="58" y="163" width="80" height="7" rx="3" fill="#2563eb"/>
-<rect x="46" y="192" width="128" height="34" rx="10" fill="#f5f7fb" stroke="#e3e6ee"/><rect x="58" y="205" width="92" height="7" rx="3" fill="#9aa4b5"/>
-<rect x="46" y="244" width="128" height="22" rx="8" fill="#2563eb"/></svg></div>
+  <div class="gfig"><svg viewBox="0 0 220 300" class="phone" aria-hidden="true"><rect x="22" y="6" width="176" height="288" rx="26" fill="#0A3F31"/><rect x="30" y="16" width="160" height="268" rx="20" fill="#fff"/>
+<rect x="46" y="34" width="70" height="8" rx="4" fill="#0F5B46"/><rect x="46" y="50" width="128" height="6" rx="3" fill="#E9E2D8"/><rect x="46" y="50" width="52" height="6" rx="3" fill="#0F5B46"/>
+<rect x="46" y="72" width="128" height="9" rx="4" fill="#16191A"/><rect x="58" y="87" width="104" height="9" rx="4" fill="#16191A"/>
+<g><circle cx="58" cy="122" r="10" fill="#fde2e2" stroke="#f08a8a" stroke-width="2"/><circle cx="84" cy="122" r="10" fill="#fdeee2" stroke="#f2b483" stroke-width="2"/><circle cx="110" cy="122" r="10" fill="#f1f3f6" stroke="#c9ced8" stroke-width="2"/><circle cx="136" cy="122" r="10" fill="#e3f5e6" stroke="#86d19a" stroke-width="2"/><circle cx="162" cy="122" r="10" fill="#d8f3ea" stroke="#41b98a" stroke-width="2"/></g><rect x="46" y="150" width="128" height="34" rx="10" fill="#FFE7D4" stroke="#0F5B46"/><rect x="58" y="163" width="80" height="7" rx="3" fill="#0F5B46"/>
+<rect x="46" y="192" width="128" height="34" rx="10" fill="#FCF8F2" stroke="#E9E2D8"/><rect x="58" y="205" width="92" height="7" rx="3" fill="#A3ADA8"/>
+<rect x="46" y="244" width="128" height="22" rx="8" fill="#0F5B46"/></svg></div>
   <h1 class="gt">Pedoman tes</h1>
   <ul class="gl">
     <li>Jawab sesuai kebiasaanmu sekarang, bukan yang menurutmu ideal.</li>
@@ -429,7 +429,7 @@ function renderResult(){
   <section class="card cta"><h2>Skor ini baru estimasi</h2>
     <p>Skor ini dihitung dari pengetahuan dan kebiasaanmu. Kemampuan bicara yang sebenarnya hanya bisa dinilai saat kamu benar-benar bicara.</p>
     <p class="mute">${esc(CONFIG.KELAS)} Di pertemuan pertama kamu direkam, dinilai dengan rubrik 7 pilar, lalu dilatih langsung di pilar terlemahmu.</p>
-    <div class="row"><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${wa}" target="_blank" rel="noopener">Tanya jadwal kelas lewat WhatsApp</a><button class="btn ghost" id="share" type="button" style="color:#93c5fd;border-color:#3b82f6">Unduh kartu untuk Story</button></div>
+    <div class="row"><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${wa}" target="_blank" rel="noopener">Tanya jadwal kelas lewat WhatsApp</a><button class="btn ghost" id="share" type="button" style="color:#FFB98A;border-color:#FF6A00">Unduh kartu untuk Story</button></div>
   </section>
   <p class="small mute" style="margin-top:16px">BERARTI Speaking Index adalah alat estimasi yang disusun dari model kompetensi komunikasi (Spitzberg dan Cupach), Public Speaking Competence Rubric, dan The Competent Speaker (NCA). Tes ini belum divalidasi secara statistik, bukan tes psikologi, dan bukan diagnosis. <button type="button" id="redo" class="btn ghost" style="width:auto;min-height:44px;padding:0 10px;border:0">Ulangi tes</button></p>`;
   drawRadar(r);
@@ -445,25 +445,25 @@ function drawRadar(r){
   let g="";
   for(const lv of [20,40,60,80,100])g+=`<polygon points="${PIL.map((p,j)=>pt(j,lv).join(",")).join(" ")}" style="fill:none;stroke:var(--line)"/>`;
   PIL.forEach((p,j)=>{const [x,y]=pt(j,100),[lx,ly]=pt(j,118);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" style="stroke:var(--line)"/><text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="${W<360?11:13}" font-weight="800" style="fill:var(--ink)">${p.k}</text>`});
-  g+=`<polygon points="${r.P.map((x,j)=>pt(j,x.v).join(",")).join(" ")}" fill="#2563eb" fill-opacity=".25" stroke="#2563eb" stroke-width="3"/>`;
-  r.P.forEach((x,j)=>{const [a,b]=pt(j,x.v);g+=`<circle cx="${a}" cy="${b}" r="4.5" fill="#2563eb"/>`});
+  g+=`<polygon points="${r.P.map((x,j)=>pt(j,x.v).join(",")).join(" ")}" fill="#0F5B46" fill-opacity=".25" stroke="#0F5B46" stroke-width="3"/>`;
+  r.P.forEach((x,j)=>{const [a,b]=pt(j,x.v);g+=`<circle cx="${a}" cy="${b}" r="4.5" fill="#0F5B46"/>`});
   svg.innerHTML=g;
 }
 
 function shareCard(r){
   const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,"#0a0f1c");g.addColorStop(1,"#1e3a8a");x.fillStyle=g;x.fillRect(0,0,1080,1920);
-  x.fillStyle="#93c5fd";x.font="700 44px Inter, sans-serif";x.fillText("BERARTI Speaking Index",90,180);
-  x.fillStyle="#fff";x.font="900 340px Inter, sans-serif";x.fillText(String(r.total),80,560);
-  x.font="800 64px Inter, sans-serif";x.fillText("Level "+r.level,90,680);
-  x.fillStyle="#93c5fd";x.font="600 44px Inter, sans-serif";x.fillText("Tipe pembicaraku",90,840);
-  x.fillStyle="#fff";x.font="900 96px Inter, sans-serif";x.fillText(TYPES[r.type].n,90,950);
+  const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,"#0A3F31");g.addColorStop(1,"#0F5B46");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  x.fillStyle="#FFB98A";x.font="700 44px Montserrat, sans-serif";x.fillText("BERARTI Speaking Index",90,180);
+  x.fillStyle="#fff";x.font="900 340px Montserrat, sans-serif";x.fillText(String(r.total),80,560);
+  x.font="800 64px Montserrat, sans-serif";x.fillText("Level "+r.level,90,680);
+  x.fillStyle="#FFB98A";x.font="600 44px Montserrat, sans-serif";x.fillText("Tipe pembicaraku",90,840);
+  x.fillStyle="#fff";x.font="900 96px Montserrat, sans-serif";x.fillText(TYPES[r.type].n,90,950);
   const cx=540,cy=1340,R=270,pt=(j,v)=>{const a=-Math.PI/2+j*2*Math.PI/7,d=R*v/100;return [cx+d*Math.cos(a),cy+d*Math.sin(a)]};
   x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=2;
   [20,40,60,80,100].forEach(lv=>{x.beginPath();PIL.forEach((p,j)=>{const [a,b]=pt(j,lv);j?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.stroke()});
-  x.fillStyle="rgba(59,130,246,.45)";x.strokeStyle="#93c5fd";x.lineWidth=6;x.beginPath();r.P.forEach((p,j)=>{const [a,b]=pt(j,p.v);j?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.fill();x.stroke();
-  x.fillStyle="#fff";x.font="800 38px Inter, sans-serif";x.textAlign="center";PIL.forEach((p,j)=>{const [a,b]=pt(j,124);x.fillText(p.k,a,b+12)});
-  x.font="600 42px Inter, sans-serif";x.fillText("Cek speaking-mu juga di bio @berarti.academy",540,1800);
+  x.fillStyle="rgba(255,106,0,.45)";x.strokeStyle="#FFB98A";x.lineWidth=6;x.beginPath();r.P.forEach((p,j)=>{const [a,b]=pt(j,p.v);j?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.fill();x.stroke();
+  x.fillStyle="#fff";x.font="800 38px Montserrat, sans-serif";x.textAlign="center";PIL.forEach((p,j)=>{const [a,b]=pt(j,124);x.fillText(p.k,a,b+12)});
+  x.font="600 42px Montserrat, sans-serif";x.fillText("Cek speaking-mu juga di bio @berarti.academy",540,1800);
   c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="berarti-speaking-index.png";document.body.appendChild(a);a.click();a.remove()});
 }
 
