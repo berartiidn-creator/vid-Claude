@@ -13,6 +13,10 @@ Target: Speaking Index jalan di domain sendiri, data peserta dan hasil tesnya te
 | Situs `berarti-app` (berarti.id) | Berisi BERARTI Index (arah hidup), Signature, dan Arah90, dengan backend Vercel, Apps Script, dan Lynk. Speaking Index belum ada di situs ini. Apakah berarti.id sudah live belum bisa dicek dari server penulis. |
 | Instagram | Bio @berarti.academy menautkan berarti.id. Semua CTA konten (keyword KOMUNIKASI dan PEDE) menjanjikan "tes gratis lewat DM" dengan link `?src=ig-epNN`, `ig-raka`, atau `ig-bio`. |
 
+## Versi landing baru
+
+`speaking-index/landing-v2.html` adalah versi Speaking Index dengan landing lengkap di depan tesnya: hero dengan contoh hasil, pertanyaan situasi ("Kamu paling sering harus bicara di mana?") yang langsung memulai tes, apa yang didapat, cara kerja, 6 tipe pembicara, dasar tes, FAQ, dan CTA penutup. Mesin tes dan hasilnya sama dengan `index.html`, ditambah field `konteks` (pilihan situasi) di payload. Kalau versi ini disetujui, pakai file ini sebagai `public/speaking/index.html` dan tambahkan kolom `konteks` di tab `speaking`.
+
 ## Wajib sebelum rilis (P0)
 
 ### 1. Pindahkan Speaking Index ke berarti.id
