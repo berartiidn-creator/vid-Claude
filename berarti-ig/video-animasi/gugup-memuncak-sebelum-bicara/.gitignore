@@ -1,0 +1,8 @@
+node_modules/
+out/
+# audio VO tidak pernah di-commit
+public/*/vo/
+public/*/vo-*/
+*.mp3
+# SFX dan musik dibuat ulang oleh scripts/assets.py
+public/*/sfx/*.wav
