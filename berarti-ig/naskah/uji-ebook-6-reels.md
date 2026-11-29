@@ -1,6 +1,6 @@
-# Uji pasar e-book: 4 Reels talking head (Desember 2026)
+# Uji pasar e-book: 6 Reels talking head, 3 ide (Desember 2026)
 
-Tujuan: memilih ide e-book berbayar berikutnya dengan data, bukan opini. Dua Reels untuk ide **"Sungkan Boleh, Diam Jangan"** (keyword SUNGKAN) dan dua untuk ide **"Ditanya Mendadak"** (keyword MENDADAK). Format keempatnya sama (talking head Firas, sekitar 30 detik) supaya hasilnya adil. Ini bukan episode serial.
+Tujuan: memilih ide e-book berbayar berikutnya dengan data, bukan opini. Dua Reels untuk ide **"Sungkan Boleh, Diam Jangan"** (keyword SUNGKAN), dua untuk ide **"Ditanya Mendadak"** (keyword MENDADAK), dan dua untuk ide **"Naskah MC dan Sambutan"** (keyword MC, didukung data viral: Maya Rachma "Contoh MC Acara Semi-Formal" 266x). Format keempatnya sama (talking head Firas, sekitar 30 detik) supaya hasilnya adil. Ini bukan episode serial.
 
 ## Cara menilai (7 hari setelah tayang)
 
@@ -13,7 +13,9 @@ Tujuan: memilih ide e-book berbayar berikutnya dengan data, bukan opini. Dua Ree
 
 Ide yang menang dibuka pre-order 20 slot. Kalau dalam 7 hari tidak ada 10 pembayar, idenya yang diganti, bukan cara jualannya.
 
-Jadwal usulan: R1 Senin, R3 Selasa, R2 Kamis, R4 Jumat (selang-seling ide), 19.00 WIB.
+Jadwal usulan (2 minggu, selang-seling ide, 19.00 WIB): minggu 1 R1 Senin, R3 Rabu, R5 Jumat; minggu 2 R2 Senin, R4 Rabu, R6 Jumat.
+
+Struktur semua naskah mengikuti /ig-reel: HOOK (0 sampai 2 detik), STAKE (sampai detik 7), BODY (satu ide per beat, frame berganti setiap beat), PAYOFF (janji hook dibayar), satu ajakan, LOOP (kata dari hook diulang di kalimat terakhir).
 
 ## R1. Sungkan: "pertanyaan bodoh"
 
@@ -127,4 +129,80 @@ Lagi menyiapkan kumpulan pertanyaan mendadak dan pola jawabannya. Mau dikabari w
 
 Jumlah balasan YA di DM adalah daftar pre-order.
 
-Humanizer: keempat naskah bebas artefak mesin dan em dash. Skornya REVIEW karena panjang kalimat terlalu seragam, wajar untuk naskah lisan berbaris pendek. Saat merekam, biarkan kalimatnya mengalir alami.
+
+## R5. MC: pembuka acara 30 detik (demo langsung)
+
+Hook #18 Cold Open Demo, skor 75,8 STRONG · sekitar 32,4 detik · loop "hadirin" · humanizer 54,8 REVIEW, 0 artefak
+
+| Bagian | Detik | Isi |
+| --- | --- | --- |
+| HOOK | 0.0 sampai 4.4 | Firas langsung membuka sebagai MC: "Hadirin yang saya hormati." lalu taruhannya |
+| STAKE | 4.4 sampai 9.8 | 12 nama pejabat, tamu keburu buka HP |
+| BODY | 9.8 sampai 23.3 | 3 bagian pembuka, masing-masing dengan contoh kalimat |
+| PAYOFF | 23.3 sampai 28.7 | Dalam 30 detik tamu tahu arah acara |
+| CTA | 28.7 | Komen MC |
+| LOOP | 30.9 | "hadirin" dan "30 detik" diulang |
+
+```
+"Hadirin yang saya hormati."
+30 detik ini bikin acaramu jalan atau gagal.
+MC biasanya buka dengan 12 nama pejabat,
+sampai tamu keburu buka HP.
+Pakai 3 bagian.
+Satu, sapa per kelompok: "Bapak Ibu pimpinan, dan rekan-rekan semua."
+Dua, 1 alasan acara ini ada.
+"Malam ini kita rayakan kerja keras 12 bulan terakhir."
+Tiga, susunan acara: "Sambutan, penghargaan, lalu makan malam."
+Selesai.
+Dalam 30 detik, tamu tahu acaranya mau ke mana,
+siapa yang bicara, dan kapan makannya.
+Pembuka pengajian atau walimah? Komen MC.
+Biar hadirin nyimak dari 30 detik pertama.
+```
+
+Teks layar: CONTOH MC 30 DETIK (0.0) · JALAN ATAU GAGAL (1.4) · 12 NAMA PEJABAT dicoret (4.4) · 1. SAPA PER KELOMPOK (10.9) · 2. 1 ALASAN ACARA (14.6) · 3. SUSUNAN ACARA (20.0) · KOMEN MC (28.7)
+
+Arahan rekam: frame pertama Firas sudah memegang mikrofon di depan podium atau latar acara, bukan duduk. Contoh kalimat diucapkan dengan nada MC, penjelasan dengan nada ngobrol, supaya penonton bisa membedakan keduanya.
+
+## R6. MC: acara molor (kalimat darurat)
+
+Hook #2 Negative Command, skor 92,6 STRONG · sekitar 31,6 detik · loop "maaf, 3 kali" · humanizer 71,5 REVIEW, 0 artefak
+
+| Bagian | Detik | Isi |
+| --- | --- | --- |
+| HOOK | 0.0 sampai 4.0 | Larangan "maaf, acara terlambat" 3 kali, lalu janji 1 kalimat |
+| STAKE | 4.0 sampai 12.4 | Pembicara telat 20 menit, minta maaf berulang bikin tamu gelisah |
+| BODY | 12.4 sampai 21.1 | 1 kepastian waktu dan 1 kegiatan pengganti, diucapkan sebagai MC |
+| PAYOFF | 21.1 sampai 25.8 | Jujur soal waktu, kasih tamu kegiatan, MC pegang kendali |
+| CTA | 25.8 | Komen MC |
+| LOOP | 28.4 | "maaf" dan "3 kali" diulang |
+
+```
+Jangan bilang "maaf, acara terlambat" 3 kali.
+Bilang 1 kalimat ini.
+Pembicara telat 20 menit, semua mata ngeliat ke MC.
+Minta maaf berulang-ulang cuma bikin tamu makin sadar kalau acaranya molor,
+dan makin gelisah.
+Ganti dengan 1 kepastian.
+"Bapak Ibu, pembicara kita sedang dalam perjalanan, sekitar 15 menit lagi."
+"Sambil menunggu, kita buka sesi tanya jawab dengan panitia."
+Jujur soal waktu. Kasih tamu kegiatan.
+Itu yang bikin MC kelihatan pegang kendali.
+Mau kalimat darurat MC lainnya? Komen MC.
+Biar kamu nggak perlu minta maaf 3 kali lagi.
+```
+
+Teks layar: JANGAN BILANG INI 3 KALI (0.0) · "MAAF, ACARA TERLAMBAT" dicoret (0.0) · PEMBICARA TELAT 20 MENIT (4.0) · GANTI: 1 KEPASTIAN (12.4) · JUJUR SOAL WAKTU (21.1) · KASIH TAMU KEGIATAN (22.0) · KOMEN MC (25.8)
+
+Catatan jujur: "sekitar 15 menit lagi" hanya contoh. Saat praktik, MC menyebut perkiraan waktu yang benar dari panitia (prinsip sadida).
+
+**DM MC**
+```
+Hai! Ini 3 pembuka MC 30 detik yang bisa langsung kamu pakai:
+1. Acara kantor: "Bapak Ibu pimpinan dan rekan-rekan semua. Malam ini kita rayakan kerja keras setahun terakhir. Acara kita ada tiga: sambutan, penghargaan, lalu makan malam."
+2. Pengajian: "Bapak Ibu jamaah yang dirahmati Allah. Kita berkumpul untuk menambah ilmu dan menyambung silaturahmi. Acara kita ada tiga: pembukaan, kajian, lalu doa penutup."
+3. Walimah: "Bapak Ibu tamu undangan yang berbahagia. Hari ini kita menjadi saksi kebahagiaan [nama] dan [nama]. Acara kita ada tiga: sambutan keluarga, doa, lalu ramah tamah."
+Lagi menyiapkan kumpulan naskah MC dan sambutan untuk 20 acara, termasuk kalimat darurat saat acara molor. Mau dikabari waktu rilis? Balas YA.
+```
+
+Humanizer: keenam naskah bebas artefak mesin dan em dash. Skornya REVIEW karena panjang kalimat terlalu seragam, wajar untuk naskah lisan berbaris pendek. Saat merekam, biarkan kalimatnya mengalir alami.
