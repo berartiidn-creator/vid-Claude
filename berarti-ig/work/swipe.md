@@ -56,3 +56,41 @@ Rumus dilabeli manual karena classifier swipe.py tidak mengenali hook bahasa Ind
 
 ## KEYAKINAN
 Sedang untuk Communication dan Grow, rendah untuk Confidence (6 video di sepertiga atas). Tiga outlier terbesar (585x, 266x, 230x) mungkin didorong iklan. Ulangi bulan depan dengan Saved collection Instagram milik pengguna.
+
+---
+
+# SWIPE TAMBAHAN · 29 November 2026 · animasi fakta dan komunikasi · 313 Shorts · 9 akun
+
+Tujuan: naskah video animasi 9:16 format "fakta umum, tapi, jawaban, penutup" bertema komunikasi dan karier. Sumber YouTube Shorts (Instagram tidak bisa dibuka). Hook dari judul, kecuali 1 baris (transkrip diblokir cek bot YouTube). Data: berarti-ig/work/benchmark-viral-animasi-2026-11.tsv.
+
+Akun: langsung PRESENTA (median 1.150), Cania Citta (27.000), Maya Rachma (3.400), Alexander Lyon (1.700); dekat Kok Bisa? (107.000), Dolewak (105.500), Satu Persen (11.500); format saja Zack D. Films (5,3 juta), TED-Ed (129.000).
+
+## OUTLIER RELEVAN
+| Multiple | Akun | Hook | Pola |
+| --- | --- | --- | --- |
+| 267,4x | Maya Rachma | "Contoh MC Acara Semi-Formal" | #18 Demo |
+| 42,6x | Maya Rachma | "Aku enggak pernah nyangka cuma karena bisa bahasa Inggris hidup aku..." (ucapan) | N10 Cuma karena satu kemampuan, hidup berubah |
+| sekitar 27x | Kok Bisa? | "Kenapa Kita Gugup Kalau Ngomong di Depan Umum?" (2,94 juta, video lama di luar 40 terakhir, kelipatan dibanding median sekarang) | Q-Kenapa, topik tubuh |
+| 13,0x | PRESENTA | "Buka presentasi masih perkenalan biasa? Coba lakukan 3 hal ini!" | situasi spesifik |
+| 9,1x | Maya Rachma | "Jago debat: tanpa terjebak logical fallacies!" | janji kemampuan |
+| 6,9x | Dolewak | "Cuma Diem Tapi Otot Makin Kuat?" | Kontradiksi dengan "tapi" |
+| 2,6x | Satu Persen | "Orang yang paling banyak ngomong di diskusi belum tentu yang paling paham" | Kontradiksi |
+
+## TEMUAN
+- "Cara {situasi}" 12 di atas, 1 di bawah, tapi 9 dari 12 adalah tutorial PowerPoint PRESENTA. Temuannya: tutorial alat laku, bukan teori bicara.
+- Pertanyaan umum ("Apa/Kenapa ...?") netral sampai kalah (Q-konkret 16 atas, 22 bawah; Q-Kenapa 4 atas, 5 bawah). Pertanyaan menang kalau topiknya tubuh atau situasi yang dirasakan.
+- Komunikasi abstrak, kepemimpinan, dan karier datar: teori komunikasi Maya 0,9 sampai 1,1x, semua Shorts Alexander Lyon di bawah 1,7x ("Only 20% of Leaders...", "CEOs Speak with..."). Di pencarian, Shorts "skill paling dicari perusahaan" hanya ratusan sampai 3 ribu tayangan.
+- Kontradiksi "tapi" (4 atas, 3 bawah) netral secara total, tapi menang saat membalik pengalaman tubuh yang semua orang kenal (Dolewak 6,9x).
+
+## BELUM ADA DI hooks.json
+- N10 "Cuma karena {satu kemampuan}, hidupku {berubah}" (Maya 42,6x, ucapan asli).
+- N11 Kontradiksi tubuh: "{pengalaman umum} tapi {hasil kebalikannya}?" (Dolewak 6,9x).
+
+## KEYAKINAN
+Rendah sampai sedang. 313 Shorts dan 9 akun, tapi hanya sekitar 25 yang bertopik komunikasi, dan hanya 1 hook ucapan. Arah yang konsisten: situasi konkret dan pengalaman tubuh mengalahkan klaim karier yang abstrak.
+
+## VERSI BERARTI
+- N11: "Gugup paling parah pas kamu ngomong? Tapi puncaknya justru sebelum kamu mulai."
+- Q-Kenapa topik terbukti: "Kenapa jantungmu berdebar sebelum presentasi, tapi tenang setelah mulai?"
+- Kontradiksi konkret untuk naskah LinkedIn: "Nilaimu bagus semua. Tapi lowongan kerja paling sering minta hal lain."
+- N10 (butuh cerita asli Firas): "Aku nggak pernah nyangka, cuma karena {kemampuan bicara}, {perubahan nyata}."
