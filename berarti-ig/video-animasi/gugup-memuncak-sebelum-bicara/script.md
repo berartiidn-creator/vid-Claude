@@ -19,7 +19,7 @@ Jumlah kata: 45. Tempo tenang sekitar 2,3 kata per detik, jadi kira-kira 20 deti
 
 ## 2. Shot list
 
-Satu dunia dengan skala asli: sebuah panggung kecil yang gelap, dengan podium kayu (sekitar 1,1 m), mikrofon di podium, dan beberapa baris kursi penonton. Subjek utama adalah **jantung** 3D (sekitar 12 cm) yang melayang di udara, berdetak, dan muncul dari awal sampai akhir. Di lantai panggung ada lintasan garis biru es menuju podium yang mewakili waktu. Satu kamera untuk semuanya. Tidak ada teks, subtitle, atau angka di layar.
+Satu dunia dengan skala asli: sebuah panggung kecil yang gelap, dengan podium kayu (sekitar 1,1 m, bentuk 3D), mikrofon di podium (bentuk 3D), dan beberapa baris kursi penonton. Subjek utama adalah **jantung** 3D (sekitar 12 cm) yang melayang di udara, berdetak, dan muncul dari awal sampai akhir. Di lantai panggung ada lintasan garis biru es menuju podium yang mewakili waktu. Satu kamera untuk semuanya. Tidak ada teks, subtitle, atau angka di layar.
 
 | No | Kalimat | Di layar | Kamera | Transisi masuk |
 | --- | --- | --- | --- | --- |
@@ -31,22 +31,21 @@ Satu dunia dengan skala asli: sebuah panggung kecil yang gelap, dengan podium ka
 
 Grafis yang dipakai: tanda "?", tanda silang merah, braket HUD, garis waktu berbentuk V, cincin penanda, panah, garis ukur putus-putus, partikel, dan cincin gelombang suara. Garis V dan garis ukur hanya menunjukkan bentuk, tanpa angka.
 
-## 3. Daftar gambar (5 gambar)
+## 3. Daftar gambar (4 gambar)
 
-Setiap gambar berisi satu objek atau satu tekstur, tanpa teks, angka, atau logo. Grafis dan efek ditambahkan saat animasi.
+Setiap gambar berisi satu objek atau satu tekstur, tanpa teks, angka, atau logo. Grafis dan efek ditambahkan saat animasi. Podium dan mikrofon dibuat sebagai bentuk 3D sederhana di animasi (bukan gambar datar), supaya tetap tampak padat saat kamera mengorbit. Bentuk itu dibungkus `kayu_panggung.jpg` dan `mic_grille.jpg`.
 
-| Nama file | Isi |
-| --- | --- |
-| `jantung_tekstur.png` | Tekstur permukaan otot jantung merah tua dengan pembuluh darah halus, rata dan bisa diulang, untuk dibungkus ke model jantung 3D yang dibentuk dari bola |
-| `podium_kayu.png` | Satu podium kayu gelap tampak depan sedikit menyamping, latar transparan |
-| `mikrofon.png` | Satu mikrofon hitam di dudukan pendek, latar transparan |
-| `lantai_panggung.png` | Tekstur papan kayu panggung gelap, rata dan bisa diulang, untuk bidang lantai |
-| `siluet_penonton.png` | Satu siluet orang duduk tampak belakang, latar transparan, untuk diulang menjadi barisan penonton |
+| Nama file | Jenis | Isi |
+| --- | --- | --- |
+| `jantung_tekstur.jpg` | Tekstur equirectangular 16:9 | Permukaan otot jantung merah tua dengan pembuluh darah halus, dibungkus ke model jantung 3D yang dibentuk dari bola |
+| `mic_grille.jpg` | Tekstur equirectangular 16:9 | Jaring logam kepala mikrofon, dibungkus ke bola kepala mikrofon |
+| `kayu_panggung.jpg` | Tekstur menyambung empat sisi, persegi | Papan kayu gelap untuk lantai panggung dan podium |
+| `siluet_penonton.png` | Objek, latar dihapus | Satu orang duduk di kursi tampak belakang, gelap, diulang menjadi barisan penonton |
 
 ## 4. Kalimat gaya visual (dipakai sama persis untuk semua gambar)
 
 ```
-Satu objek di atas latar abu-abu gelap polos, render 3D realistis bergaya foto produk studio, cahaya tepi biru es lembut dari kiri atas, bayangan halus, tanpa teks, tanpa angka, tanpa logo.
+Render 3D realistis bergaya foto produk studio, warna alami yang sedikit redup, cahaya tepi biru es lembut dari kiri atas, detail permukaan tajam, tanpa teks, tanpa angka, tanpa logo.
 ```
 
 ## 5. Daftar fakta
