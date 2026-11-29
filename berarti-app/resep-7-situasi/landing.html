@@ -1,0 +1,197 @@
+<title>Resep 7 Situasi Bicara</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a one-column product page like a Lynk store page, warm and plain
+   IDEA the e-book itself: cover, real pages, and a 7-day practice card
+   PICTURE a drawn book cover with one real recipe page peeking out beside it
+   COLOUR BERARTI green #0F5B46 ground fields, cream paper, orange #FF6A00 for the buy action
+   TYPE Montserrat 800 for titles, Montserrat 500 for text
+   LAYOUT single 600px column of cards on a green field; phone keeps the same order, sticky buy bar */
+:root{color-scheme:light dark;--bg:light-dark(#0F5B46,#0b241d);--card:light-dark(#FCF8F2,#14201c);--paper:light-dark(#ffffff,#1b2a25);--ink:light-dark(#16231f,#eef3ef);--soft:light-dark(#4b5c56,#a9bab3);--line:light-dark(#e6ddd0,#2a3b35);--green:light-dark(#0F5B46,#5cc49f);--orange:#FF6A00;--hi:light-dark(#ffd7b8,#5a3418);--tint:light-dark(#eef6f2,#17302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:620px;margin:0 auto;padding:18px max(4vw,16px,env(safe-area-inset-left,0px)) 110px max(4vw,16px,env(safe-area-inset-right,0px))}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,5vw,32px);margin-bottom:14px}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,8vw,44px)}h2{font-size:clamp(24px,6vw,30px);margin-bottom:16px}h3{font-size:17px}
+p{margin:0 0 12px}.soft{color:var(--soft)}
+.brand{display:flex;align-items:center;gap:10px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--soft)}
+.kicker{font-size:13px;font-weight:700;color:var(--orange);margin-bottom:8px}
+.mark{background:linear-gradient(transparent 58%,var(--hi) 58%);padding:0 2px}
+.lead{font-size:17px;color:var(--soft);margin:14px 0}
+.spec{font-size:13px;font-weight:700}
+.hero{position:relative;margin-top:20px;background:var(--tint);border-radius:18px;padding:22px 18px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
+.book{min-height:270px;background:#0F5B46;border-radius:6px 14px 14px 6px;box-shadow:inset 9px 0 0 #0a4433,6px 8px 0 rgba(0,0,0,.12);color:#fff;padding:16px 14px 14px 22px;display:flex;flex-direction:column;transform:rotate(-3deg)}
+.book small{font-size:10px;font-weight:700;opacity:.8}
+.book strong{font-size:clamp(19px,5vw,26px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.02em}
+.book strong em{font-style:normal;color:#FFB27A}
+.book .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.book .chips i{font-style:normal;font-size:9px;font-weight:700;background:rgba(255,255,255,.14);border-radius:20px;padding:2px 7px}
+.book .by{font-size:10px;margin-top:10px;opacity:.85}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-wrap:anywhere;font-size:11px;line-height:1.4;transform:rotate(2deg);box-shadow:4px 6px 0 rgba(0,0,0,.06)}
+.page h4{margin:0 0 6px;font-size:12px}
+.page .row{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:5px 0}
+.page .row b{color:var(--green)}
+.honest{display:flex;gap:12px;align-items:center;margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.honest .dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:800}
+.strip{background:#0a4433;color:#fff;border-radius:18px;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px;font-size:14px}
+.strip div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}.strip b{display:block;font-size:20px;color:#FFB27A}
+.pain{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--paper)}
+.pain q{display:block;font-weight:800;font-size:16px;quotes:none}.pain p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.peek{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.peek .tag{font-size:12px;font-weight:700;color:var(--green)}
+.peek h3{margin:2px 0 10px}
+.bad,.good{border-radius:10px;padding:9px 12px;font-size:14px;margin-bottom:8px}
+.bad{background:light-dark(#fbeeee,#3a2020);text-decoration:line-through;text-decoration-color:#d64545}
+.good{background:light-dark(#e9f5ef,#183a2f)}
+.steps{margin:0;padding-left:20px;font-size:14px}.steps li{margin-bottom:4px}
+.sit{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.sit div{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+.sit .n{flex:none;width:28px;height:28px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.sit b{display:block;font-size:15px}.sit span{font-size:13px;color:var(--soft)}
+.days{list-style:none;margin:0;padding:0}
+.days li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.days li:first-child{border-top:0}.days .d{font-weight:800;color:var(--orange);white-space:nowrap}
+.days b{display:block}.days span{font-size:14px;color:var(--soft)}
+.author{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800}
+.get{background:light-dark(#fde9d6,#2d2219)}
+.get ul{list-style:none;padding:0;margin:0 0 18px}
+.get li{position:relative;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line)}
+.get li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.price{text-align:center;background:var(--paper);border-radius:16px;padding:20px}
+.price .big{font-size:clamp(40px,11vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.btn{display:block;width:100%;text-align:center;background:var(--orange);color:#fff;font:800 17px Montserrat,sans-serif;border:0;border-radius:14px;padding:16px;margin-top:14px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+details{border-top:1px solid var(--line);padding:12px 0}details:first-of-type{border-top:0}
+summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.note{background:var(--tint);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
+footer{color:#d9ebe3;text-align:center;font-size:13px;padding:10px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px max(4vw,16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;gap:14px;z-index:5}
+.bar b{font-size:20px;white-space:nowrap}.bar small{display:block;font-size:12px;color:var(--soft)}
+.bar .btn{width:auto;margin:0;padding:12px 22px;font-size:15px}
+@media(max-width:420px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding:18px 12px}.page{font-size:10px;padding:10px}.book{padding:14px 10px 12px 18px}}
+</style>
+
+<div class="wrap">
+  <section class="card">
+    <div class="brand"><div class="logo">B</div><div><b>BERARTI Academy</b><span>Public speaking yang terarah dan terukur</span></div></div>
+    <div class="kicker">E-book praktis untuk bicara di kampus dan kantor</div>
+    <h1>Tahu materinya.<br><span class="mark">Pas disuruh ngomong, kok berantakan?</span></h1>
+    <p class="lead">Buat kamu yang sering blank atau berbelit saat wawancara, rapat, sidang, atau sambutan. Tujuh resep satu halaman berisi pola, kalimat siap pakai, dan contoh yang bisa langsung kamu coba.</p>
+    <div class="spec">E-book PDF · 7 resep · latihan 7 hari · oleh Firas Byzi</div>
+    <div class="hero" aria-label="Sampul e-book dan satu halaman isinya">
+      <div class="book"><small>BERARTI ACADEMY</small><strong>Resep <em>7 Situasi</em> Bicara</strong><span style="font-size:11px;opacity:.9">Kalimat siap pakai saat kamu harus ngomong</span>
+        <div class="chips"><i>Wawancara</i><i>Lapor atasan</i><i>Rapat</i><i>Sidang</i><i>Pertanyaan sulit</i><i>Sambutan</i><i>Kelompok</i></div><div class="by">Firas Byzi</div></div>
+      <div class="page"><h4>Resep 2. Lapor ke atasan</h4>
+        <div class="row"><b>Point</b><span>"Singkatnya, [status]. Yang saya butuhkan: [permintaan]."</span></div>
+        <div class="row"><b>Reason</b><span>"Penyebabnya [penyebab]."</span></div>
+        <div class="row"><b>Example</b><span>"Datanya: [angka]."</span></div>
+        <div class="row"><b>Point</b><span>"Saya usul [langkah]. Boleh saya lanjutkan?"</span></div></div>
+    </div>
+    <div class="honest"><div class="dot">5</div><div>Disusun dari Metode Bicara BERARTI, kurikulum workshop yang dirangkum Firas dari 5 tahun mengajar public speaking.</div></div>
+  </section>
+
+  <div class="strip"><div><b>7</b>situasi bicara</div><div><b>7 hari</b>latihan, 10 menit</div><div><b>PREP</b>di setiap resep</div><div><b>Bonus</b>cek 30 kesalahan</div></div>
+
+  <section class="card">
+    <h2>Di kepala sudah siap. Pas ngomong, malah buyar?</h2>
+    <div class="pain"><q>"Eee... saya lahir di Cirebon, anak kedua..."</q><p>Ditanya "ceritakan tentang dirimu", jawabannya jadi riwayat hidup.</p></div>
+    <div class="pain"><q>"Jadi Pak, minggu lalu vendor kirim email, terus..."</q><p>Lapor ke atasan, intinya baru keluar di menit kedua.</p></div>
+    <div class="pain"><q>"Hmm, ya gimana ya, tergantung sih..."</q><p>Ditanya mendadak di rapat, tapi nggak ada sikap.</p></div>
+    <p class="soft" style="margin:12px 0 0">Masalahnya jarang di bakat. Biasanya kamu belum punya pola untuk situasi itu. E-book ini memberimu polanya.</p>
+  </section>
+
+  <section class="card">
+    <h2>Intip isinya</h2>
+    <div class="peek"><div class="tag">Resep 1 · Perkenalan diri 60 detik</div><h3>Lemah dan kuat, berdampingan</h3>
+      <div class="bad">Nama saya Rani, lahir di Cirebon, anak kedua dari tiga bersaudara. Hobi saya membaca...</div>
+      <div class="good">Saya Rani, lulusan Akuntansi yang terbiasa merapikan data berantakan menjadi laporan yang mudah dibaca. Ini terlihat dari dua hal: magang enam bulan di bagian keuangan, dan menjadi bendahara BEM...</div></div>
+    <div class="peek"><div class="tag">Resep 3 · Ditanya mendadak di rapat</div><h3>Empat langkah sebelum menjawab</h3>
+      <ol class="steps"><li>Jeda satu detik. Terdengar berpikir, bukan bingung.</li><li>Rumuskan ulang: "Pertanyaannya soal ini, ya."</li><li>Pilih satu sikap.</li><li>PREP 30 detik: "Pendapat saya... Alasannya satu..."</li></ol></div>
+    <div class="peek"><div class="tag">Resep 5 · Pertanyaan sulit</div><h3>Kalau kamu tidak tahu jawabannya</h3>
+      <div class="good">"Saya belum tahu jawabannya. Saya cek dan kabari Bapak paling lambat besok sore."</div><p class="soft" style="font-size:14px;margin:0">Jujur menjaga kepercayaan lebih lama daripada jawaban yang dikarang.</p></div>
+    <p class="soft" style="font-size:13px;margin:0">Contoh di setiap resep adalah rekaan untuk latihan.</p>
+  </section>
+
+  <section class="card">
+    <h2>Tujuh situasi yang paling sering bikin orang blank</h2>
+    <div class="sit" id="sit"></div>
+  </section>
+
+  <section class="card">
+    <h2>Program latihan 7 hari, 10 menit per hari</h2>
+    <ul class="days" id="days"></ul>
+    <div class="note">Latihannya diucapkan dengan suara keras, bukan dibaca dalam hati. Mengucapkan tanpa melihat catatan melatih isi supaya keluar saat kamu tegang.</div>
+  </section>
+
+  <section class="card">
+    <div class="author"><div class="avatar">FB</div><div>
+      <div class="kicker" style="margin-bottom:2px">Kenalan sama penulis</div>
+      <h2 style="margin-bottom:8px">Halo, aku Firas Byzi.</h2>
+      <p>Mentor public speaking lebih dari 5 tahun dan penyusun Metode Bicara BERARTI di BERARTI Academy, Cirebon.</p>
+      <p class="soft">Yang paling sering kutemui di kelas bukan orang yang kurang pintar, tapi orang yang tahu materinya dan belum punya pola untuk menyampaikannya. Resep ini kutulis supaya kamu bisa latihan sendiri, sebelum situasinya datang.</p>
+      <p style="margin:0;font-weight:700">@berarti.academy</p></div></div>
+  </section>
+
+  <section class="card get" id="beli">
+    <h2 style="text-align:center">Yang kamu dapatkan</h2>
+    <ul>
+      <li>E-book PDF 7 resep, satu halaman per situasi</li>
+      <li>Pola PREP dan kalimat siap pakai di setiap resep</li>
+      <li>Contoh lemah dan kuat dari situasi kampus dan kantor</li>
+      <li>Kesalahan yang perlu dihindari dan cara cek berhasil</li>
+      <li>Program latihan 7 hari, 10 menit per hari</li>
+      <li>Bonus: Cek Diri 30 Kesalahan Presentasi</li>
+    </ul>
+    <div class="price"><div class="soft" style="font-size:14px;font-weight:700">Harga</div><div class="big">Rp29.000</div><div class="soft" style="font-size:14px;margin-top:6px">Sekali beli · PDF dikirim ke email setelah pembayaran</div>
+      <a class="btn" id="buy" href="#beli">Beli lewat Lynk</a>
+      <p class="soft" id="buyMsg" style="font-size:13px;margin:10px 0 0" hidden>Link pembayaran Lynk dipasang saat produk rilis.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Pertanyaan yang sering muncul</h2>
+    <details open><summary>Cocok untuk siapa?</summary><p>Mahasiswa dan pekerja muda yang punya presentasi, wawancara, sidang, atau rapat dalam waktu dekat, dan sering blank atau berbelit.</p></details>
+    <details><summary>Aku masih kuliah. Masih relevan?</summary><p>Ya. Ada resep pembuka sidang dan seminar proposal, menjawab penguji, dan presentasi kelompok.</p></details>
+    <details><summary>Bedanya dengan e-book gratis 30 Kesalahan Presentasi?</summary><p>Yang gratis menunjukkan kesalahannya. Resep ini memberi pola dan kalimat untuk tujuh situasi, plus program latihan 7 hari.</p></details>
+    <details><summary>Kalau aku tetap grogi?</summary><p>Wajar. Resep ini melatih isi dan struktur, dan grogi biasanya turun setelah latihan yang berulang. Kalau rasa cemasnya sampai mengganggu kegiatan sehari-hari, temui psikolog.</p></details>
+    <details><summary>Formatnya apa?</summary><p>PDF yang nyaman dibaca di HP, dikirim ke email setelah pembayaran lewat Lynk.</p></details>
+  </section>
+
+  <footer>© BERARTI Academy · Resep 7 Situasi Bicara · Produk digital PDF<br>Draf halaman: tombol beli disambungkan ke link produk Lynk saat rilis.</footer>
+</div>
+
+<div class="bar"><div><b>Rp29.000</b><small>E-book PDF · 7 resep</small></div><a class="btn" href="#beli">Beli sekarang</a></div>
+
+<script>
+{
+  const LYNK_URL = '';
+  const sit = [
+    ['Perkenalan diri saat wawancara', '"Ceritakan tentang dirimu" dalam 60 detik'],
+    ['Lapor ke atasan', 'Kesimpulan dulu, lalu permintaan'],
+    ['Ditanya mendadak di rapat', 'Jeda, pilih satu sikap, lalu PREP'],
+    ['Pembuka sidang atau seminar', 'Masalah, pertanyaan, temuan dalam 90 detik'],
+    ['Pertanyaan sulit', 'Tahu, tahu sebagian, tidak tahu, dikritik'],
+    ['Sambutan singkat', 'Sapaan 20 detik, satu pesan, satu harapan'],
+    ['Presentasi kelompok', 'Satu pesan inti dan serah terima yang rapi']
+  ];
+  document.getElementById('sit').innerHTML = sit.map((s, i) => `<div><span class="n">${i + 1}</span><span><b>${s[0]}</b><span>${s[1]}</span></span></div>`).join('');
+  const days = [
+    ['Perkenalan diri', 'Tulis tiga kata kunci, rekam 60 detik dengan stopwatch.'],
+    ['Lapor ke atasan', 'Laporkan satu pekerjaanmu dalam 30 detik, mulai dengan "Singkatnya".'],
+    ['Ditanya mendadak', 'Jawab tiga topik acak, masing-masing 30 detik.'],
+    ['Pembuka sidang', 'Ucapkan pembuka 90 detik tanpa melihat kartu, tiga putaran.'],
+    ['Pertanyaan sulit', 'Minta teman memberi tiga pertanyaan tersulit, jawab 30 detik.'],
+    ['Sambutan singkat', 'Susun sambutan untuk acara terdekatmu, ucapkan dalam 90 detik.'],
+    ['Presentasi kelompok', 'Gladi kalimat serah terima, lalu isi cek diri 30 kesalahan.']
+  ];
+  document.getElementById('days').innerHTML = days.map((d, i) => `<li><span class="d">Hari ${i + 1}</span><span><b>${d[0]}</b><span>${d[1]}</span></span></li>`).join('');
+  const buy = document.getElementById('buy');
+  if (LYNK_URL) { buy.href = LYNK_URL; } else { buy.addEventListener('click', () => { document.getElementById('buyMsg').hidden = false; }); }
+}
+</script>
