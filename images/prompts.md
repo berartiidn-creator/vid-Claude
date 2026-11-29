@@ -5,6 +5,8 @@ Tujuan simpan: `public/voyager-komunikasi/tex/`
 Model: GPT Image 2.5 di Higgsfield, kualitas medium, resolusi 2k, dikirim dalam satu batch.
 Hasil diubah ke JPG lebar 2048 piksel.
 
+Endpoint: `POST https://api.higgsfield.ai/marketing-studio/image/flare` (di dokumentasi Higgsfield disebut "GPT Image 2.5 Flare"), body `{"prompt": ..., "quality": "medium", "resolution": "2k", "aspect_ratio": "16:9" atau "1:1", "enhance_prompt": false}`. Biaya dicek dulu lewat `POST /estimate/marketing-studio/image/flare`, yang menjawab dalam USD.
+
 Status: **belum dibuat.** API Higgsfield menolak key yang tersimpan ("Invalid credentials"). Prompt di bawah siap dikirim begitu key diperbaiki.
 
 Kalimat gaya visual (dari `script.md`, dipakai kata per kata):
