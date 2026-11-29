@@ -37,7 +37,7 @@ Status: `belum` · `naskah` (paket siap, menunggu VO) · `vo` (VO disetujui) · 
 | 25 | T | MP-4 | 4 ajakan penutup yang nggak bakal dijalankan audiens | belum |  | |
 | 26 | T | MP-4 | 4 cara cek apakah presentasimu benar-benar sampai | belum |  | |
 | 27 | T | MP-4 | 4 cara meyakinkan audiens yang kritis | belum |  | |
-| 28 | I | MP-4 | 4 cara latihan presentasi yang sia-sia | belum |  | |
+| 28 | I | MP-4 | 4 cara latihan presentasi yang sia-sia | naskah | `serial-komunikasi/s28-latihan-sia-sia.md` | |
 | 29 | I | MP-4 | 4 resolusi public speaking yang hampir pasti gagal | belum |  | |
 | 30 | I | MP-4 | 4 umpan balik yang nggak bikin kamu berkembang | belum |  | |
 
