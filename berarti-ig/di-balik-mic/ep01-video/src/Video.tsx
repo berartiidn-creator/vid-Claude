@@ -517,7 +517,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
         <circle cx={-190} cy={0} r={38} fill={ES} stroke="#111" strokeWidth={6} />
         <path d="M-212,-14 l22,18 l22,-18" fill="none" stroke="#111" strokeWidth={6} />
         <text x={-130} y={-10} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={42} fill="#111">Pesan baru</text>
-        <text x={-130} y={38} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={34} fill="#555">Tes gratis untukmu</text>
+        <text x={-130} y={38} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={29} fill="#555">Latihan kalimat pertama</text>
       </g>,
     );
   }
