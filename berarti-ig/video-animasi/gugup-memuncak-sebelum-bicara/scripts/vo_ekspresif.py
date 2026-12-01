@@ -33,7 +33,7 @@ KALIMAT = [
     (3, 0.28, 'Gugupnya turun, jadi kamu cuma latihan dalam hati.', 'light, knowing, slightly teasing'),
     (3, 0.45, 'Solusinya, latihan dengan suara keras.', 'warm, confident, encouraging'),
     (4, 0.0, 'Yang ketiga, sesaat sebelum mulai.', 'slower, building tension, serious'),
-    (4, 0.32, 'Penelitian tahun sembilan belas sembilan puluh sembilan pada mahasiswa berpidato, di sinilah gugup memuncak.', 'informative, then emphatic and slower on the word memuncak'),
+    (4, 0.32, 'Penelitian tahun seribu sembilan ratus sembilan puluh sembilan, pada mahasiswa berpidato, di sinilah gugup memuncak.', 'informative, then emphatic and slower on the word memuncak'),
     (4, 0.50, 'Ini yang paling jarang disadari.', 'lower voice, serious, slow, emphasizing each word'),
     (4, 0.35, 'Adrenalin naik, jantung berdebar, kamu ngira kamu nggak siap.', 'slightly faster and tense, building up, softer at the end'),
     (4, 0.45, 'Solusinya, tarik napas empat hitungan, buang enam.', 'calm, slow and soothing, like guiding a breath'),
@@ -50,7 +50,7 @@ VERSI = [('arah', 7), ('arah', 11), ('biasa', 7)]
 
 def norm(t):
     t = t.lower().replace('-', ' ')
-    t = re.sub(r'\b1999\b', 'sembilan belas sembilan puluh sembilan', t)
+    t = re.sub(r'\b1999\b', 'seribu sembilan ratus sembilan puluh sembilan', t)
     for a, b in {'4': 'empat', '6': 'enam', '3': 'tiga', '1': 'satu'}.items():
         t = re.sub(rf'\b{a}\b', b, t)
     return re.sub(r'[^a-z ]', '', re.sub(r'\s+', ' ', t)).strip()
