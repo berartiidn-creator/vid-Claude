@@ -16,7 +16,8 @@ import {Kelas, PapanKomen, Telepon, StatusPapan, JurnalProp, TumpukanNaskah, Kar
 import {EffectComposer, DepthOfField, Vignette} from '@react-three/postprocessing';
 
 export const FPS = 24, W = 1080, H = 1920;
-const VO_DUR = 64.52;
+const VO_DUR = 52.53;
+const BUKA = 0.5; // hentakan wajah kaget sebelum kalender (frame pertama = sampul)
 export const DURASI = VO_DUR + 1.5;
 const P = 'ep01';
 
@@ -66,7 +67,8 @@ const pre = (x: number) => x - 0.12; // potong sedikit sebelum kata
 const PAPAN_CAM: V3 = [-0.78, 1.95, -1.45];
 const PAPAN_LIHAT: V3 = [-0.72, 1.92, -4.45];
 export const SHOTS: Shot[] = [
-  {t0: 0, t1: pre(T.mahasiswa), nama: 'kalender', pos: [2.75, 1.95, 1.0], pos2: [3.15, 1.97, 1.0], lihat: [5.15, 2.0, 1.0], fov: 42},
+  {t0: 0, t1: BUKA, nama: 'buka-kaget', pos: [0.78, 1.5, -0.62], pos2: [0.79, 1.5, -0.5], lihat: 'P', fov: 50},
+  {t0: BUKA, t1: pre(T.mahasiswa), nama: 'kalender', pos: [2.75, 1.95, 1.0], pos2: [3.15, 1.97, 1.0], lihat: [5.15, 2.0, 1.0], fov: 42},
   {t0: pre(T.mahasiswa), t1: pre(T.kapan), nama: 'kelas-lebar', pos: [3.9, 2.7, 4.7], pos2: [3.4, 2.5, 4.0], lihat: [-0.6, 1.1, -2.8], fov: 50},
   {t0: pre(T.kapan), t1: pre(T.kamu1), nama: 'dosen-dekat', pos: [-0.85, 1.35, -1.6], pos2: [-0.95, 1.35, -1.85], lihat: 'L', fov: 36},
   {t0: pre(T.kamu1), t1: pre(T.pas), nama: 'kamu-duduk', pos: [0.72, 1.45, -0.55], pos2: [0.76, 1.47, -0.4], lihat: 'P', fov: 46, roll: -4},
@@ -86,7 +88,8 @@ export const SHOTS: Shot[] = [
   {t0: pre(T.penelitian), t1: T.habituasi - 0.35, nama: 'dosen-jurnal', pos: [-1.0, 1.45, -1.85], pos2: [-1.1, 1.45, -2.1], lihat: [-1.55, 1.3, -3.6], fov: 40},
   {t0: T.habituasi - 0.35, t1: pre(T.penelitian2), nama: 'jurnal-dekat', pos: [-1.32, 1.32, -2.45], pos2: [-1.35, 1.32, -2.6], lihat: [-1.48, 1.25, -3.2], fov: 48},
   {t0: pre(T.penelitian2), t1: pre(T.jadi), nama: 'papan-menit', pos: [-0.62, 2.12, -1.75], pos2: [-0.55, 2.18, -2.1], lihat: [-0.5, 2.2, -4.45], fov: 52},
-  {t0: pre(T.jadi), t1: pre(T.bagian2), nama: 'papan-presentasi', pos: PAPAN_CAM, pos2: [-0.78, 2.05, -1.8], lihat: PAPAN_LIHAT, fov: 56},
+  {t0: pre(T.jadi), t1: pre(T.bukan2), nama: 'kamu-mikir', pos: [2.3, 1.56, -1.7], pos2: [2.25, 1.56, -1.95], lihat: 'P', fov: 38, roll: 4},
+  {t0: pre(T.bukan2), t1: pre(T.bagian2), nama: 'papan-presentasi', pos: PAPAN_CAM, pos2: [-0.78, 2.05, -1.8], lihat: PAPAN_LIHAT, fov: 56},
   {t0: pre(T.bagian2), t1: T.pertamamu - 0.3, nama: 'papan-kuning', pos: [-0.5, 2.3, -2.1], pos2: [-0.47, 2.4, -2.5], lihat: [-0.44, 2.45, -4.45], fov: 54},
   {t0: T.pertamamu - 0.3, t1: pre(T.gak), nama: 'kamu-paham', pos: [0.74, 1.42, -0.5], pos2: [0.76, 1.44, -0.35], lihat: 'P', fov: 46},
   {t0: pre(T.gak), t1: pre(T.hafalin2), nama: 'naskah-peluk', pos: [0.8, 1.5, -0.75], lihat: [0.8, 1.15, 0.8], fov: 52},
@@ -126,7 +129,8 @@ const vo = (t: number) => env[Math.min(env.length - 1, Math.max(0, Math.round(t 
 type Ketuk = {t: number; e: Ekspresi; lk?: Lengan; lr?: Lengan; m?: number};
 // ketukan akting tokoh utama: ekspresi dan gestur berganti mengikuti kata
 const KETUK_P: Ketuk[] = [
-  {t: 0, e: 'netral'},
+  {t: 0, e: 'kaget', lk: 'rentang', lr: 'rentang'},
+  {t: BUKA, e: 'netral', lk: 'turun', lr: 'turun'},
   {t: pre(T.kamu1), e: 'mikir', lr: 'dagu', m: 0.08},
   {t: pre(T.pas), e: 'gugup', lk: 'pegang', lr: 'pegang'},
   {t: w('ngomong') - 0.05, e: 'gugup', lk: 'turun', lr: 'garuk', m: -0.1},
@@ -142,6 +146,7 @@ const KETUK_P: Ketuk[] = [
   {t: T.mulai2 + 0.55, e: 'yakin', lr: 'tunjuk', lk: 'tenang'},
   {t: T.pelan, e: 'lega', lr: 'tenang', lk: 'turun', m: 0.06},
   {t: T.gugupnya, e: 'senyum', lr: 'tenang'},
+  {t: pre(T.jadi), e: 'mikir', lr: 'dagu', lk: 'turun', m: 0.08},
   {t: T.pertamamu - 0.3, e: 'paham', lr: 'tunjukAtas', lk: 'turun', m: 0.1},
   {t: pre(T.gak), e: 'gugup', lk: 'peluk', lr: 'peluk', m: -0.06},
   {t: T.semuanya, e: 'kaget', lk: 'rentang', lr: 'rentang', m: 0},
@@ -172,7 +177,7 @@ const kamu = (t: number): StatusTokoh => {
   if (t >= pre(T.pas) && t < pre(T.ternyata1)) return podium({gemetar: 1, mulut: flap(t, 0.5)});
   if (t < JALAN1.t0) {
     const kaget = t >= T.dipanggil;
-    return {...dasar, lompat: kaget ? 0.12 * Math.max(0, Math.sin(Math.PI * prog(t, T.dipanggil, T.dipanggil + 0.35))) : 0, miring: dasar.miring};
+    return {...dasar, lompat: kaget ? 0.12 * Math.max(0, Math.sin(Math.PI * prog(t, T.dipanggil, T.dipanggil + 0.35))) : t < BUKA ? 0.1 * Math.sin(Math.PI * prog(t, 0, BUKA)) : 0, miring: dasar.miring};
   }
   if (t < JALAN1.t1) {
     const j = posJalur(JALAN1, t);
@@ -304,7 +309,7 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
   const kayu = useLoader(THREE.TextureLoader, staticFile(`${P}/tex/kayu_panggung.jpg`));
   const kp = kamu(t);
   const ds = dosen(t);
-  const tahun = t < 3 ? Math.round(lerp(2026, 1999, ease(prog(t, 0.15, 1.45)))) : t > VO_DUR ? 2026 : 1999;
+  const tahun = t < 3 ? Math.round(lerp(2026, 1999, ease(prog(t, BUKA + 0.05, BUKA + 0.85)))) : t > VO_DUR ? 2026 : 1999;
   const sebar = prog(t, T.semuanya, T.semuanya + 0.9);
   const pegang = kp.pegang === 'kartu' ? <group position={[0, 0.08, 0.02]}><KartuProp nyala={outBack(prog(t, pre(T.hafalin2), pre(T.hafalin2) + 0.4))} /></group>
     : kp.pegang === 'naskah' || (t >= T.semuanya && t < pre(T.hafalin2)) ? <group position={[0, -0.12, -0.12]}><TumpukanNaskah sebar={sebar} /></group>
@@ -369,7 +374,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     const tampil = n === 'pertama' && t > T.komen ? 'PERTAMA' : kata.w.replace(/^-/, '');
     const kk = outBack(prog(t, kata.s - 0.05, kata.s + 0.08), 2.2);
     const warna = SOROT.has(n) || tampil === 'PERTAMA' ? KUNING : '#ffffff';
-    const capY = s.nama === 'dada' ? 820 : s.nama === 'naskah-peluk' ? 970 : s.nama === 'jalan-kartu' ? 1430 : 1210;
+    const capY = t < pre(T.kamu1) ? 1195 : s.nama === 'dada' ? 820 : s.nama === 'naskah-peluk' ? 970 : s.nama === 'jalan-kartu' ? 1430 : 1210;
     el.push(
       <text key="cap" x={W / 2} y={capY} textAnchor="middle" fontFamily="Inter, DejaVu Sans, sans-serif" fontWeight={900} fontSize={88}
         fill={warna} stroke="#111" strokeWidth={11} paintOrder="stroke" strokeLinejoin="round"
@@ -551,6 +556,18 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
       </g>,
     );
   }
+  // kartu hook di frame pertama: terbaca walau tanpa suara
+  if (t < pre(T.kamu1)) {
+    const keluar = prog(t, pre(T.kamu1) - 0.25, pre(T.kamu1));
+    el.push(
+      <g key="hook" transform={`translate(${W / 2} 1355) rotate(-2) scale(${(1 - keluar).toFixed(3)})`}>
+        <rect x={-210} y={-118} width={420} height={54} rx={27} fill="#171A18" stroke="#fff" strokeWidth={4} />
+        <text x={0} y={-80} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={31} fill="#fff" letterSpacing={2}>1999 · DIUKUR 3 KALI</text>
+        <rect x={-475} y={-56} width={950} height={116} rx={30} fill={KUNING} stroke="#171A18" strokeWidth={8} />
+        <text x={0} y={20} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={54} fill="#171A18">KAPAN KAMU PALING GUGUP?</text>
+      </g>,
+    );
+  }
   // kartu bukti: siapa yang mengukur, dan 3 titik ukur
   const kartuBukti = (kunci: string, judul: string, sub: string, t0: number, y = 352) => {
     const k = outBack(prog(t, t0, t0 + 0.3));
@@ -578,7 +595,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
   }
   // menit pertama disorot di garis turun
   if (s.nama === 'papan-menit') {
-    kartuBukti('bukti04', 'Behnke dan Sawyer, 2004', 'Communication Education', s.t0 + 0.1, 1610);
+    kartuBukti('bukti04', 'Behnke dan Sawyer, 2004', 'Communication Education', s.t0 + 0.1);
     const k = ease(prog(t, T.menit - 0.25, T.menit + 0.45));
     if (k > 0) {
       const u0 = U_PUNCAK + 0.02, u1 = u0 + 0.15 * k;
@@ -612,8 +629,8 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     }
   }
   // halaman kalender berbalik saat tahun berputar
-  if (s.nama === 'kalender' && t > 0.15 && t < 1.5) {
-    const fase = ((t - 0.15) % 0.14) / 0.14;
+  if (s.nama === 'kalender' && t > BUKA + 0.05 && t < BUKA + 0.9) {
+    const fase = ((t - BUKA - 0.05) % 0.09) / 0.09;
     const lipat = Math.max(0.02, 1 - fase);
     // sudut kertas kalender di dunia: bidang 0.8 x 1.0 di x 5.13, menghadap kamera
     const [tl, tr, bl, br] = ([[5.12, 2.5, 0.6], [5.12, 2.5, 1.4], [5.12, 1.5, 0.6], [5.12, 1.5, 1.4]] as V3[]).map((v) => proyek(cam, v));
@@ -631,7 +648,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
           const ki = lp(tl, bl, 290 / 640), ka = lp(tr, br, 290 / 640);
           const c = lp(lp(tl, tr, 0.5), lp(bl, br, 0.5), 290 / 640 * lipat);
           const lebar = Math.hypot(ka.x - ki.x, ka.y - ki.y);
-          const thn = Math.round(lerp(2026, 1999, ease(prog(t - 0.14, 0.15, 1.45))));
+          const thn = Math.round(lerp(2026, 1999, ease(prog(t - 0.09, BUKA + 0.05, BUKA + 0.85))));
           const ch = lp(lp(tl, tr, 0.5), lp(bl, br, 0.5), 95 / 640 * lipat);
           return kT <= 1 ? <><text x={ch.x} y={ch.y} fontSize={lebar * 0.105} fontWeight={800} fontFamily="Inter, sans-serif" textAnchor="middle" dominantBaseline="middle" fill="#fff"
             transform={`translate(${ch.x} ${ch.y}) scale(1 ${lipat.toFixed(3)}) translate(${-ch.x} ${-ch.y})`}>TAHUN</text><text x={c.x} y={c.y} fontSize={lebar * 0.33} fontWeight={900} fontFamily="Inter, sans-serif" textAnchor="middle" dominantBaseline="middle" fill="#1b1b1b"
@@ -674,7 +691,7 @@ const denyutLayar = (t: number) => {
 };
 // guncangan kamera saat kaget dan hentakan stempel
 const GUNCANG: {t: number; a: number}[] = [
-  {t: T.bukan1, a: 14}, {t: T.dipanggil, a: 10}, {t: T.semuanya, a: 9}, {t: T.habituasi, a: 8}, {t: T.sebelum1, a: 6}, {t: T.pertamamu, a: 6},
+  {t: 0.02, a: 9}, {t: T.bukan1, a: 14}, {t: T.dipanggil, a: 10}, {t: T.semuanya, a: 9}, {t: T.habituasi, a: 8}, {t: T.sebelum1, a: 6}, {t: T.pertamamu, a: 6},
 ];
 const guncang = (t: number) => {
   let x = 0, y = 0;
@@ -692,8 +709,10 @@ const papanKeDunia = (u: number): V3 => {
 // ---------- audio ----------
 type Sfx = {t: number; f: string; v: number};
 const sfx: Sfx[] = [
-  {t: 0.05, f: 'whoosh.wav', v: 0.25},
-  ...Array.from({length: 9}, (_, i) => ({t: 0.2 + i * 0.14, f: 'halaman.wav', v: 0.35})),
+  {t: 0, f: 'detak2.wav', v: 0.9},
+  {t: 0.02, f: 'ding.wav', v: 0.1},
+  {t: BUKA - 0.08, f: 'whoosh.wav', v: 0.3},
+  ...Array.from({length: 9}, (_, i) => ({t: BUKA + 0.05 + i * 0.09, f: 'halaman.wav', v: 0.3})),
   {t: pre(T.mahasiswa), f: 'whoosh.wav', v: 0.25},
   {t: T.mahasiswa, f: 'swish.wav', v: 0.2},
   {t: T.pas, f: 'swish.wav', v: 0.2},
