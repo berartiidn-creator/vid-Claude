@@ -16,7 +16,7 @@ import {Kelas, PapanKomen, Telepon, StatusPapan, JurnalProp, TumpukanNaskah, Kar
 import {EffectComposer, DepthOfField, Vignette} from '@react-three/postprocessing';
 
 export const FPS = 24, W = 1080, H = 1920;
-const VO_DUR = 60.97;
+const VO_DUR = 63.78;
 const BUKA = 0.5; // hentakan wajah kaget sebelum kalender (frame pertama = sampul)
 export const DURASI = VO_DUR + 1.5;
 const P = 'ep01';
@@ -711,7 +711,7 @@ const papanKeDunia = (u: number): V3 => {
 // ---------- audio ----------
 type Sfx = {t: number; f: string; v: number};
 const sfx: Sfx[] = [
-  {t: 0, f: 'detak2.wav', v: 0.55},
+  {t: 0, f: 'detak2.wav', v: 0.3},
   {t: 0.02, f: 'ding.wav', v: 0.1},
   {t: BUKA - 0.08, f: 'whoosh.wav', v: 0.3},
   ...Array.from({length: 9}, (_, i) => ({t: BUKA + 0.05 + i * 0.09, f: 'halaman.wav', v: 0.3})),
