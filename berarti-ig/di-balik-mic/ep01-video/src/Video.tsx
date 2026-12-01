@@ -50,7 +50,7 @@ const TUMPUKAN: V3 = [-2.8, 0.92, -3.3];
 
 // ---------- SHOT (kamera: posisi awal/akhir, titik lihat awal/akhir, fov) ----------
 type Shot = {t0: number; t1: number; nama: string; pos: V3; pos2?: V3; lihat: V3 | 'P' | 'L'; lihat2?: V3; fov: number; fov2?: number; ikutP?: V3; ikutX?: number; roll?: number};
-const T = {
+export const T = {
   mahasiswa: w('mahasiswa'), diukur: w('diukur'), tiga: w('3'), kapan: w('kapan'), kamu1: w('kamu', 2), pas: w('pas'), ternyata1: w('ternyata'),
   bukan1: w('bukan'), balik: w('balik'), ternyata2: w('ternyata', 2), gugup2: w('gugup', 3), sebelum1: w('sebelum'),
   waktu1: w('waktu'), dipanggil: w('dipanggil'), waktu2: w('waktu', 2), badan: w('badan'), adrenalin: w('adrenalin'),
@@ -300,7 +300,7 @@ const Fokus: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-const Dunia: React.FC<{t: number}> = ({t}) => {
+export const Dunia: React.FC<{t: number}> = ({t}) => {
   const kayu = useLoader(THREE.TextureLoader, staticFile(`${P}/tex/kayu_panggung.jpg`));
   const kp = kamu(t);
   const ds = dosen(t);
