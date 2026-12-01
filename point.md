@@ -37,7 +37,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 | Aset | Lokasi |
 |---|---|
-| Blueprint akun Di Balik Mic (strategi IG dan YouTube, produk, copy Lynk, audit fakta) | https://claude.ai/artifact/1YNz2yttB6maoMDuyQQApn |
+| Blueprint DI BALIK MIC versi 2 (identitas kanal, 7 pilar, 30 ide, FIRST 60 SECONDS, copy Lynk, roadmap 90 hari) | https://claude.ai/artifact/1YNz2yttB6maoMDuyQQApn |
 | Kurikulum v3.0 | https://claude.ai/artifact/8fLG2PAf4C1Um3u294UmAK |
 | Modul Peserta (termasuk Lampiran I Resep 7 Situasi dan Lampiran J Cek Diri 30 Kesalahan) | https://claude.ai/artifact/F2eQfsKof5tX7fM5d3t7FX |
 | Panduan Fasilitator | https://claude.ai/artifact/Gb8E9KeEbvYwyBM4RS8Tsy |
@@ -53,7 +53,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ## 4. Status sekarang
 
-- **Akun baru Di Balik Mic:** blueprint selesai, termasuk audit fakta (bagian 7b). Naskah EP 01 GUGUP selesai, skor hook 80, durasi 44 detik.
+- **Akun baru Di Balik Mic:** blueprint versi 2 dipasang (1 Desember 2026), narator Arti, produk pertama FIRST 60 SECONDS Rp49.000, lead magnet tes grogi. Naskah EP 01 GUGUP selesai, skor hook 80, durasi 44 detik.
 - **Urutan kerja yang disepakati:** konten dulu, produk minimal sejak hari pertama.
   - Kata kunci PERTAMA dan SALAH dipasang.
   - Sementara diarahkan ke Speaking Index gratis dan e-book 30 Kesalahan.
@@ -67,7 +67,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 1. Durasi VO ekspresif 66,7 detik: tetap, atau dipangkas ke sekitar 58 detik? Caranya: tahun 1999 tidak diucapkan, jeda dikurangi, tempo dipercepat 5 persen.
 2. Suara mana yang dipakai: kloning Firas (`vo-v2-saya` atau `vo-v2-ekspresif`), Firas dari ElevenLabs IVC (`vo-v2`), atau Nuha (`vo-v2-nuha`)? Untuk suara Nuha, perlu izin pemilik suaranya.
-3. Bagian 11 blueprint (rencana 30 hari) perlu diperbarui ke urutan "konten dulu"?
+3. Blueprint v2 bagian 16: kata kunci CTA (PERTAMA vs KOMUNIKASI, usul GROGI untuk tes), tokoh EP 01 dijadikan Arti dan suaranya, waktu peluncuran (kampanye 14 hari di hari 61 sampai 74), contoh bab 4 workbook di luar niche, cek handle @dibalikmic.
 4. EP 01 GUGUP: preview setengah resolusi sudah ada (`berarti-ig/di-balik-mic/ep01-video/out/preview.mp4`). Menunggu review Firas, lalu render final 1080x1920.
 5. Nama dan handle Di Balik Mic belum dicek ketersediaannya di IG dan YouTube.
 6. Higgsfield: kunci API masih ditolak (401). Mau perbaiki kunci atau pakai aplikasi webnya?
@@ -79,6 +79,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 1 Desember 2026
 
+- **Blueprint diganti ke versi 2 (draf dari Firas).** Dokumen yang sama, judul baru "DI BALIK MIC: Channel Identity dan Growth Blueprint". Isi: market intelligence 6 benchmark (Vinh Giang, Charisma on Command, Think Fast Talk Smart, TED, Ultraspeaking, PRESENTA), archetype Explorer plus Teacher, narator Arti (The Curious Coach), intro CURIOUS CLAIM, Mic Breakdown Formula 8 tahap, 7 pilar, 7 serial, 30 ide, tangga produk (tes gratis, FIRST 60 SECONDS Rp49.000, Speak Without Blank, 7-Day Challenge, Bootcamp), copy Lynk, kampanye 14 hari, KPI, roadmap 90 hari. Yang saya ubah dari draf: em dash dan "&" dibuang, gambar tautan luar tidak dipasang, protokol cek fakta dari versi lama dipertahankan, testimoni dikosongkan, catatan bahwa judul video benchmark belum dicek ulang. Versi lama (bedah Ternyata Begini, Kalimat Pertama Rp19.000, audit 12 episode) ada di riwayat dokumen.
 - **Polesan rasa, suara, dan detail EP 01 (masukan Firas: detail masih ada yang miss, tambah suara jantung berdebar).**
   - Suara jantung (lub-dub) mulai saat tokoh berjalan ke podium, makin cepat (96 ke 118 bpm), puncak 132 bpm di "jantung" sampai "kepala kosong", lalu melambat ke 62 bpm saat lega. Layar ikut berdenyut, ada vinyet merah di shot dada.
   - Guncangan kamera di momen kejut: BUKAN, dipanggil, semuanya, habituasi, kalimat pertama.
