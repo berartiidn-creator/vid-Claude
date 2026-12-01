@@ -3,18 +3,19 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 
 export type Ekspresi = 'netral' | 'gugup' | 'kaget' | 'kosong' | 'lega' | 'yakin' | 'tanya' | 'senyum';
-export type Rambut = 'pendek' | 'uban' | 'topi' | 'jilbab' | 'keriting';
+export type Rambut = 'poni' | 'samping' | 'panjang' | 'kuncir' | 'keriting' | 'cepak';
+export type Baju = {jenis: 'kaos' | 'hoodie' | 'jaket' | 'flanel'; warna: string; luar?: string; celana: string; garis?: string};
 export type Pose = 'berdiri' | 'duduk' | 'jalan';
 export type Lengan = 'turun' | 'angkat' | 'tunjuk' | 'pegang' | 'dagu' | 'telepon';
 
 export type TokohProps = {
   pos: [number, number, number];
   rotY: number;
-  warna: string;
+  baju: Baju;
   warnaRambut: string;
   rambut: Rambut;
   kacamata?: boolean;
-  dasi?: string;
+  kedip?: boolean;
   pose: Pose;
   fase?: number; // fase langkah (radian)
   ekspresi: Ekspresi;
@@ -33,9 +34,10 @@ const TINTA = '#141414';
 
 // ---------- wajah (tekstur equirect, muka di u = 0.25) ----------
 const cache = new Map<string, THREE.CanvasTexture>();
-export function teksturWajah(ekspresi: Ekspresi, mulut: number, kacamata: boolean): THREE.CanvasTexture {
+export function teksturWajah(ekspresi: Ekspresi, mulut: number, kacamata: boolean, kedip = false): THREE.CanvasTexture {
   const m = Math.round(Math.min(2, Math.max(0, mulut * 2)));
-  const key = `${ekspresi}-${m}-${kacamata}`;
+  const tutup = kedip && ekspresi !== 'lega' && ekspresi !== 'kosong';
+  const key = `${ekspresi}-${m}-${kacamata}-${tutup}`;
   const ada = cache.get(key);
   if (ada) return ada;
   const c = document.createElement('canvas');
@@ -86,6 +88,10 @@ export function teksturWajah(ekspresi: Ekspresi, mulut: number, kacamata: boolea
       oval(cx - dx, ey, 9, 13); oval(cx + dx, ey, 9, 13); kilau(cx - dx, ey); kilau(cx + dx, ey);
       garis([[cx - dx - 16, ey - 32], [cx - dx + 14, ey - 34]]); garis([[cx + dx - 14, ey - 34], [cx + dx + 16, ey - 32]]);
   }
+  if (tutup) {
+    g.fillStyle = KULIT; g.fillRect(cx - dx - 32, ey - 30, 64, 52); g.fillRect(cx + dx - 32, ey - 30, 64, 52);
+    garis([[cx - dx - 14, ey + 2], [cx - dx + 14, ey + 2]], 6); garis([[cx + dx - 14, ey + 2], [cx + dx + 14, ey + 2]], 6);
+  }
   if (kacamata) {
     g.lineWidth = 5; for (const s of [-1, 1]) { g.beginPath(); g.arc(cx + s * dx, ey, 27, 0, Math.PI * 2); g.stroke(); }
     garis([[cx - dx + 27, ey - 4], [cx + dx - 27, ey - 4]], 5);
@@ -116,22 +122,53 @@ export function teksturWajah(ekspresi: Ekspresi, mulut: number, kacamata: boolea
 }
 
 // ---------- geometri bersama ----------
+const V = (pts: number[][]) => pts.map(([x, y]) => new THREE.Vector2(x, y));
+const PROFIL = [[0, 0], [0.13, 0.01], [0.21, 0.08], [0.235, 0.22], [0.225, 0.4], [0.19, 0.56], [0.12, 0.66], [0.0, 0.69]];
 const geo = {
   kepala: new THREE.SphereGeometry(0.3, 48, 32),
-  badan: new THREE.LatheGeometry([
-    [0, 0], [0.13, 0.01], [0.21, 0.08], [0.235, 0.22], [0.225, 0.4], [0.19, 0.56], [0.12, 0.66], [0.0, 0.69],
-  ].map(([x, y]) => new THREE.Vector2(x, y)), 40),
+  badan: new THREE.LatheGeometry(V(PROFIL), 40),
+  celana: new THREE.LatheGeometry(V([[0, 0], [0.13, 0.01], [0.21, 0.08], [0.236, 0.22], [0.236, 0.25], [0, 0.25]]), 40),
+  baju: new THREE.LatheGeometry(V([[0, 0.235], [0.238, 0.235], [0.226, 0.4], [0.191, 0.56], [0.121, 0.66], [0.0, 0.692]]), 40),
+  luar: new THREE.LatheGeometry(V([[0.246, 0.2], [0.247, 0.4], [0.205, 0.56], [0.14, 0.64], [0.1, 0.67]]), 40, 0.42, Math.PI * 2 - 0.84),
+  kerah: new THREE.TorusGeometry(0.1, 0.028, 10, 32),
+  tudung: new THREE.TorusGeometry(0.15, 0.06, 12, 32, Math.PI * 1.25),
   tungkai: new THREE.CylinderGeometry(0.022, 0.022, 1, 10),
+  lengan: new THREE.CylinderGeometry(0.05, 0.058, 1, 14),
   kaki: new THREE.SphereGeometry(0.06, 16, 10),
   tangan: new THREE.SphereGeometry(0.048, 16, 10),
-  rambutPendek: new THREE.SphereGeometry(0.315, 40, 20, 0, Math.PI * 2, 0, 1.25),
-  rambutUban: new THREE.SphereGeometry(0.312, 40, 20, 0, Math.PI * 2, 0.55, 0.75),
-  jilbab: new THREE.SphereGeometry(0.335, 40, 28, Math.PI / 2 + 0.95, Math.PI * 2 - 1.9, 0, Math.PI * 0.86),
-  keriting: new THREE.IcosahedronGeometry(0.33, 2),
+  tutup: (theta: number) => new THREE.SphereGeometry(0.318, 40, 20, 0, Math.PI * 2, 0, theta),
+  jumbai: new THREE.SphereGeometry(0.075, 16, 12),
+  ikal: new THREE.SphereGeometry(0.095, 14, 10),
+  duri: new THREE.ConeGeometry(0.05, 0.12, 10),
+  kapsul: new THREE.CapsuleGeometry(0.1, 0.3, 6, 14),
+  kancing: new THREE.SphereGeometry(0.012, 8, 6),
 };
+const TUTUP = {pendek: geo.tutup(1.22), sedang: geo.tutup(1.32), panjang: geo.tutup(1.42)};
 const hitam = new THREE.MeshToonMaterial({color: TINTA});
 const garisLuar = new THREE.MeshBasicMaterial({color: TINTA, side: THREE.BackSide});
 const matKulit = new THREE.MeshToonMaterial({color: KULIT});
+const toon = new Map<string, THREE.Material>();
+const mt = (c: string) => { let m = toon.get(c); if (!m) { m = new THREE.MeshToonMaterial({color: c}); toon.set(c, m); } return m; };
+const gelap = (hex: string, k = 0.72) => { const c = new THREE.Color(hex); c.multiplyScalar(k); return `#${c.getHexString()}`; };
+
+// motif kotak-kotak flanel
+const kotak = new Map<string, THREE.Material>();
+const matFlanel = (dasar: string, garis: string) => {
+  const key = dasar + garis;
+  let m = kotak.get(key);
+  if (!m) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const g = c.getContext('2d')!;
+    g.fillStyle = dasar; g.fillRect(0, 0, 256, 256);
+    g.globalAlpha = 0.55; g.fillStyle = garis;
+    for (let i = 0; i < 256; i += 64) { g.fillRect(i, 0, 22, 256); g.fillRect(0, i, 256, 22); }
+    g.globalAlpha = 0.35; g.fillStyle = '#ffffff';
+    for (let i = 30; i < 256; i += 64) { g.fillRect(i, 0, 4, 256); g.fillRect(0, i, 256, 4); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 2);
+    m = new THREE.MeshToonMaterial({map: t}); kotak.set(key, m);
+  }
+  return m;
+};
 
 const Garis: React.FC<{g: THREE.BufferGeometry; s?: number; pos?: [number, number, number]; scale?: [number, number, number]}> = ({g, s = 1.045, pos, scale = [1, 1, 1]}) => (
   <mesh geometry={g} material={garisLuar} position={pos} scale={[scale[0] * s, scale[1] * s, scale[2] * s]} />
@@ -145,9 +182,75 @@ const segmen = (a: [number, number, number], b: [number, number, number]) => {
   return {mid, len, q};
 };
 
-const Stik: React.FC<{a: [number, number, number]; b: [number, number, number]; r?: number}> = ({a, b, r = 1}) => {
+const Stik: React.FC<{a: [number, number, number]; b: [number, number, number]; r?: number; g?: THREE.BufferGeometry; m?: THREE.Material; garis?: boolean}> = ({a, b, r = 1, g = geo.tungkai, m = hitam, garis}) => {
   const {mid, len, q} = segmen(a, b);
-  return <mesh geometry={geo.tungkai} material={hitam} position={mid} quaternion={q} scale={[r, len, r]} castShadow />;
+  return (
+    <group>
+      <mesh geometry={g} material={m} position={mid} quaternion={q} scale={[r, len, r]} castShadow />
+      {garis && <mesh geometry={g} material={garisLuar} position={mid} quaternion={q} scale={[r * 1.18, len * 1.02, r * 1.18]} />}
+    </group>
+  );
+};
+
+// titik di permukaan kepala: polar dari atas, azimut dari depan (+z)
+const dikepala = (polar: number, az: number, r = 0.312): [number, number, number] => [r * Math.sin(polar) * Math.sin(az), r * Math.cos(polar), r * Math.sin(polar) * Math.cos(az)];
+
+const RambutMesh: React.FC<{jenis: Rambut; m: THREE.Material}> = ({jenis, m}) => {
+  const jumbai = (pol: number, azs: number[], sk: [number, number, number] = [1, 0.75, 0.6]) =>
+    azs.map((az, i) => <mesh key={i} geometry={geo.jumbai} material={m} position={dikepala(pol, az)} rotation={[pol - 0.3, az, 0]} scale={sk} />);
+  switch (jenis) {
+    case 'poni':
+      return (
+        <group>
+          <mesh geometry={TUTUP.pendek} material={m} rotation={[-0.32, 0, 0]} castShadow />
+          {jumbai(0.86, [-0.5, -0.25, 0, 0.25, 0.5])}
+          {[[-0.08, 0.31, 0.02, 0.9], [0.06, 0.32, -0.04, 1.0], [0.0, 0.3, 0.1, 0.8]].map(([x, y, z, k], i) => <mesh key={i} geometry={geo.jumbai} material={m} position={[x, y, z]} rotation={[-0.5, 0, x * 3]} scale={[0.9 * k, 0.55 * k, 1.1 * k]} />)}
+        </group>
+      );
+    case 'samping':
+      return (
+        <group>
+          <mesh geometry={TUTUP.sedang} material={m} rotation={[-0.36, 0, 0]} castShadow />
+          <mesh geometry={geo.jumbai} material={m} position={[0.1, 0.27, 0.14]} rotation={[0.5, 0, -0.4]} scale={[2.2, 0.8, 0.9]} />
+          {jumbai(1.25, [-1.35, 1.35], [0.8, 1.2, 0.8])}
+        </group>
+      );
+    case 'panjang':
+      return (
+        <group>
+          <mesh geometry={TUTUP.panjang} material={m} rotation={[-0.3, 0, 0]} castShadow />
+          <mesh geometry={geo.kapsul} material={m} position={[0, -0.12, -0.16]} scale={[2.6, 1.15, 1.2]} castShadow />
+          <mesh geometry={geo.kapsul} material={m} position={[-0.25, -0.13, -0.02]} scale={[0.75, 1.0, 0.8]} />
+          <mesh geometry={geo.kapsul} material={m} position={[0.25, -0.13, -0.02]} scale={[0.75, 1.0, 0.8]} />
+          {jumbai(0.9, [-0.4, -0.13, 0.13, 0.4])}
+        </group>
+      );
+    case 'kuncir':
+      return (
+        <group>
+          <mesh geometry={TUTUP.sedang} material={m} rotation={[-0.3, 0, 0]} castShadow />
+          <mesh geometry={geo.ikal} material={m} position={[0, 0.08, -0.38]} scale={[1.1, 1.5, 1.1]} castShadow />
+          <mesh geometry={geo.kancing} material={mt('#e0483e')} position={[0, 0.13, -0.3]} scale={4} />
+          {jumbai(0.9, [-0.35, 0, 0.35])}
+        </group>
+      );
+    case 'keriting':
+      return (
+        <group>
+          <mesh geometry={TUTUP.pendek} material={m} rotation={[-0.32, 0, 0]} />
+          {[[0, 0.3, 0], [0.15, 0.27, 0.06], [-0.15, 0.27, 0.06], [0.2, 0.22, -0.12], [-0.2, 0.22, -0.12], [0, 0.24, -0.2], [0.09, 0.2, 0.2], [-0.09, 0.2, 0.2], [0.26, 0.1, -0.02], [-0.26, 0.1, -0.02], [0, 0.08, -0.29]].map(([x, y, z], i) => (
+            <mesh key={i} geometry={geo.ikal} material={m} position={[x, y, z]} castShadow />
+          ))}
+        </group>
+      );
+    default:
+      return (
+        <group>
+          <mesh geometry={TUTUP.pendek} material={m} rotation={[-0.38, 0, 0]} castShadow />
+          {jumbai(0.9, [-0.35, 0, 0.35], [0.9, 0.5, 0.5])}
+        </group>
+      );
+  }
 };
 
 // sudut lengan (dari bahu): [maju, keluar] dalam radian, panjang 0.42
@@ -156,10 +259,12 @@ const SUDUT: Record<Lengan, [number, number]> = {
 };
 
 export const Tokoh: React.FC<TokohProps> = (p) => {
-  const mat = useMemo(() => new THREE.MeshToonMaterial({color: p.warna}), [p.warna]);
-  const matRambut = useMemo(() => new THREE.MeshToonMaterial({color: p.warnaRambut}), [p.warnaRambut]);
-  const matDasi = useMemo(() => new THREE.MeshToonMaterial({color: p.dasi || '#b03030'}), [p.dasi]);
-  const wajah = teksturWajah(p.ekspresi, p.mulut || 0, !!p.kacamata);
+  const b = p.baju;
+  const matBaju = b.jenis === 'flanel' ? matFlanel(b.warna, b.garis || '#7a1f1f') : mt(b.warna);
+  const matLuar = mt(b.luar || b.warna);
+  const matCelana = mt(b.celana);
+  const matRambut = mt(p.warnaRambut);
+  const wajah = teksturWajah(p.ekspresi, p.mulut || 0, !!p.kacamata, !!p.kedip);
   const matWajah = useMemo(() => new THREE.MeshToonMaterial({map: wajah}), [wajah]);
   const fase = p.fase || 0;
   const duduk = p.pose === 'duduk';
@@ -185,8 +290,10 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
       kaki.push(<mesh key={`k${s}`} geometry={geo.kaki} material={hitam} position={[x, Math.max(0.03, y0 - fy), fx + 0.04]} scale={[1, 0.6, 1.5]} castShadow />);
     }
   }
-  // lengan
+  // lengan dengan lengan baju
   const bahuY = y0 + 0.5;
+  const panjangLenganBaju = b.jenis === 'kaos' ? 0.13 : b.jenis === 'flanel' ? 0.24 : 0.33;
+  const matLenganBaju = b.jenis === 'kaos' || b.jenis === 'flanel' ? matBaju : matLuar;
   const lengan = (s: number, jenis: Lengan) => {
     const [maju, keluar] = SUDUT[jenis];
     const ay = jalan && jenis === 'turun' ? -s * ayun * 0.6 : 0;
@@ -195,45 +302,55 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
     if (jenis === 'angkat') dir.set(s * 0.35, 0.94, 0.1);
     if (jenis === 'dagu') dir.set(-s * 0.35, 0.55, 0.75);
     dir.normalize();
-    const a: [number, number, number] = [s * 0.2, bahuY, 0.02];
-    const b: [number, number, number] = [a[0] + dir.x * L, a[1] + dir.y * L, a[2] + dir.z * L];
+    const a: [number, number, number] = [s * 0.19, bahuY, 0.02];
+    const e: [number, number, number] = [a[0] + dir.x * L, a[1] + dir.y * L, a[2] + dir.z * L];
+    const lb: [number, number, number] = [a[0] + dir.x * panjangLenganBaju, a[1] + dir.y * panjangLenganBaju, a[2] + dir.z * panjangLenganBaju];
     return (
       <group key={`l${s}`}>
-        <Stik a={a} b={b} r={0.85} />
-        <mesh geometry={geo.tangan} material={matKulit} position={b} />
-        <Garis g={geo.tangan} pos={b} s={1.18} />
+        <Stik a={a} b={e} r={0.85} />
+        <Stik a={[a[0] - dir.x * 0.03, a[1] - dir.y * 0.03, a[2] - dir.z * 0.03]} b={lb} g={geo.lengan} m={matLenganBaju} garis />
+        <mesh geometry={geo.tangan} material={matKulit} position={e} />
+        <Garis g={geo.tangan} pos={e} s={1.18} />
       </group>
     );
   };
   const hY = y0 + 0.69 + 0.25;
+  const sz: [number, number, number] = [1, 1, 0.82];
   return (
     <group position={[p.pos[0] + gx, p.pos[1], p.pos[2] + gz]} rotation={[0, p.rotY, 0]}>
       {kaki}
-      <group position={[0, y0, 0]}>
-        <mesh geometry={geo.badan} material={mat} scale={[1, 1, 0.82]} castShadow receiveShadow />
-        <Garis g={geo.badan} scale={[1, 1, 0.82]} s={1.05} />
-        {p.dasi && <mesh material={matDasi} position={[0, 0.36, 0.185]} rotation={[0.2, 0, 0]} scale={[0.06, 0.26, 0.02]}><boxGeometry /></mesh>}
+      <group position={[0, y0, 0]} scale={sz}>
+        <mesh geometry={geo.celana} material={matCelana} castShadow receiveShadow />
+        <mesh geometry={geo.baju} material={matBaju} castShadow receiveShadow />
+        <Garis g={geo.badan} s={1.05} />
+        {/* ikat pinggang */}
+        <mesh material={mt('#2a2a2a')} position={[0, 0.24, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.236, 0.012, 6, 40]} /></mesh>
+        {/* kerah */}
+        <mesh geometry={geo.kerah} material={mt(b.jenis === 'kaos' ? gelap(b.warna) : b.jenis === 'flanel' ? gelap(b.warna, 0.85) : '#f4f4f4')} position={[0, 0.645, 0.01]} rotation={[Math.PI / 2, 0, 0]} />
+        {/* kancing flanel */}
+        {b.jenis === 'flanel' && [0.5, 0.4, 0.3].map((y) => <mesh key={y} geometry={geo.kancing} material={mt('#f2efe6')} position={[0, y, 0.235 - (y - 0.3) * 0.18]} />)}
+        {/* jaket atau hoodie terbuka di depan */}
+        {(b.jenis === 'jaket' || b.jenis === 'hoodie') && (
+          <group>
+            <mesh geometry={geo.luar} material={matLuar} castShadow />
+            <mesh geometry={geo.luar} material={garisLuar} scale={[1.03, 1.0, 1.03]} />
+          </group>
+        )}
+        {b.jenis === 'hoodie' && (
+          <group>
+            <mesh geometry={geo.tudung} material={matLuar} position={[0, 0.63, -0.06]} rotation={[Math.PI / 2 - 0.25, 0, Math.PI * 0.62]} />
+            <mesh material={mt('#f4f4f4')} position={[-0.05, 0.53, 0.205]} scale={[0.008, 0.12, 0.008]}><cylinderGeometry args={[1, 1, 1, 6]} /></mesh>
+            <mesh material={mt('#f4f4f4')} position={[0.05, 0.53, 0.205]} scale={[0.008, 0.12, 0.008]}><cylinderGeometry args={[1, 1, 1, 6]} /></mesh>
+          </group>
+        )}
+        {b.jenis === 'jaket' && <mesh material={mt(gelap(b.luar || b.warna))} position={[0, 0.64, -0.02]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.13, 0.035, 10, 32]} /></mesh>}
       </group>
       {lengan(-1, p.lenganKiri || 'turun')}
       {lengan(1, p.lenganKanan || 'turun')}
       <group position={[0, hY, 0.02]} rotation={[p.angguk || 0, p.tolehY || 0, 0]}>
         <mesh geometry={geo.kepala} material={matWajah} castShadow />
         <Garis g={geo.kepala} s={1.04} />
-        {p.rambut === 'pendek' && <mesh geometry={geo.rambutPendek} material={matRambut} rotation={[-0.42, 0, 0]} castShadow />}
-        {p.rambut === 'uban' && <mesh geometry={geo.rambutUban} material={matRambut} rotation={[-0.55, 0, 0]} />}
-        {p.rambut === 'keriting' && <mesh geometry={geo.keriting} material={matRambut} position={[0, 0.07, -0.06]} scale={[1, 0.8, 1]} />}
-        {p.rambut === 'topi' && (
-          <group>
-            <mesh geometry={geo.rambutPendek} material={matRambut} rotation={[-0.15, 0, 0]} scale={1.03} />
-            <mesh material={matRambut} position={[0, 0.2, 0.22]} rotation={[0.25, 0, 0]} scale={[0.3, 0.02, 0.2]}><cylinderGeometry args={[1, 1, 1, 24]} /></mesh>
-          </group>
-        )}
-        {p.rambut === 'jilbab' && (
-          <group>
-            <mesh geometry={geo.jilbab} material={matRambut} rotation={[0, 0, 0]} />
-            <mesh material={matRambut} position={[0, -0.27, -0.02]}><coneGeometry args={[0.3, 0.3, 32, 1, true]} /></mesh>
-          </group>
-        )}
+        <RambutMesh jenis={p.rambut} m={matRambut} />
       </group>
       <group position={[0, bahuY - 0.05, 0.42]}>{p.children}</group>
     </group>

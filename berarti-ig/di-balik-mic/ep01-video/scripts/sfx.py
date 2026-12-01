@@ -25,12 +25,14 @@ def thump(dur, f0, f1, decay):
 lub, dub = thump(0.18, 90, 50, 22), thump(0.16, 80, 55, 26) * 0.7
 y = np.zeros(int(SR * 0.6)); y[:len(lub)] += lub; o = int(SR * 0.2); y[o:o + len(dub)] += dub
 write('detak.wav', y)
-# goresan kapur: noise berbutir, bandpass kasar
+# goresan kapur: 4 goresan pendek yang lembut (noise disaring 500 sampai 2200 Hz), tanpa desis tajam
 n = int(SR * 1.2); x = rng.normal(0, 1, n)
-hp = x - lowpass(x, 1800); band = lowpass(hp, 5500)
-grain = (rng.random(n) < 0.02).astype(float); grain = lowpass(grain, 60) * 40 + 0.4
-env = np.minimum(1, np.arange(n) / (SR * 0.03)) * np.minimum(1, (n - np.arange(n)) / (SR * 0.08))
-write('kapur.wav', band * grain * env)
+band = lowpass(x - lowpass(x, 500), 2200)
+env = np.zeros(n)
+for k, (a0, d) in enumerate([(0.0, 0.18), (0.26, 0.16), (0.5, 0.2), (0.78, 0.17)]):
+    i0, i1 = int(a0 * SR), int((a0 + d) * SR); t = np.linspace(0, 1, i1 - i0)
+    env[i0:i1] = np.sin(np.pi * t) ** 1.5 * (0.8 + 0.2 * (k % 2))
+write('kapur.wav', band * env * 0.5)
 # tik
 t = np.arange(int(SR * 0.05)) / SR
 write('tik.wav', (np.sin(2 * np.pi * 2400 * t) * 0.6 + rng.normal(0, 0.3, len(t))) * np.exp(-t * 120))

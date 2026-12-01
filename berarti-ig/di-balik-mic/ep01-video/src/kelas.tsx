@@ -185,6 +185,87 @@ const dinding = () => {
   return t;
 };
 
+
+const kanvasTex = (w: number, h: number, gambar: (g: CanvasRenderingContext2D) => void) => {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  gambar(c.getContext('2d')!);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+};
+
+const Dekor: React.FC = () => {
+  const tex = useMemo(() => ({
+    poster: kanvasTex(400, 560, (g) => {
+      g.fillStyle = '#1d2a44'; g.fillRect(0, 0, 400, 560);
+      g.fillStyle = '#ffd34d'; g.beginPath(); g.arc(200, 210, 110, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#1d2a44'; g.fillRect(170, 130, 60, 110); g.beginPath(); g.arc(200, 130, 30, 0, Math.PI * 2); g.fill(); g.fillRect(196, 240, 8, 50);
+      g.fillStyle = '#fff'; g.font = '900 54px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('KELAS', 200, 400); g.fillText('PIDATO', 200, 460);
+    }),
+    poster2: kanvasTex(400, 560, (g) => {
+      g.fillStyle = '#f2b91d'; g.fillRect(0, 0, 400, 560);
+      g.fillStyle = '#1b1b1b'; g.font = '900 64px Inter, sans-serif'; g.textAlign = 'center';
+      g.fillText('BERANI', 200, 200); g.fillText('BICARA', 200, 280);
+      g.fillStyle = '#c8372d'; g.fillRect(80, 330, 240, 14);
+    }),
+    gabus: kanvasTex(560, 360, (g) => {
+      g.fillStyle = '#c99a62'; g.fillRect(0, 0, 560, 360);
+      let s = 3; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+      for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(90,55,25,${0.15 + r() * 0.2})`; g.fillRect(r() * 560, r() * 360, 3, 3); }
+      const warna = ['#fff59d', '#ffffff', '#90caf9', '#f48fb1', '#a5d6a7', '#ffffff'];
+      for (let i = 0; i < 6; i++) {
+        const x = 30 + (i % 3) * 175 + r() * 20, y = 30 + Math.floor(i / 3) * 165 + r() * 15;
+        g.save(); g.translate(x + 70, y + 60); g.rotate((r() - 0.5) * 0.2); g.fillStyle = warna[i]; g.fillRect(-70, -60, 140, 120);
+        g.fillStyle = '#9e9e9e'; for (let k = 0; k < 4; k++) g.fillRect(-55, -35 + k * 22, 110 - k * 15, 7);
+        g.fillStyle = '#d23b2f'; g.beginPath(); g.arc(0, -52, 7, 0, Math.PI * 2); g.fill(); g.restore();
+      }
+    }),
+  }), []);
+  const daun = mtoon('#4f9d5a'), pot = mtoon('#c8673a');
+  const tanaman = (x: number, z: number) => (
+    <group position={[x, 0, z]}>
+      <mesh position={[0, 0.22, 0]} castShadow material={pot}><cylinderGeometry args={[0.2, 0.15, 0.44, 20]} /></mesh>
+      {[[0, 0.62, 0, 0.26], [0.16, 0.52, 0.08, 0.2], [-0.15, 0.55, -0.06, 0.21], [0.02, 0.82, -0.04, 0.18]].map(([a, b, c, r], i) => (
+        <mesh key={i} position={[a, b, c]} material={daun} castShadow><sphereGeometry args={[r, 16, 12]} /></mesh>
+      ))}
+    </group>
+  );
+  const warnaBuku = ['#c8372d', '#2e5e9e', '#f2b91d', '#3c9d5d', '#7a5cc0', '#e57aa0'];
+  return (
+    <group>
+      {/* poster dan papan gabus di dinding kanan */}
+      <mesh position={[5.17, 2.15, -1.6]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.8, 1.12]} /><meshToonMaterial map={tex.poster} /></mesh>
+      <group position={[5.15, 2.05, 3.3]} rotation={[0, -Math.PI / 2, 0]}>
+        <mesh position={[0, 0, -0.01]}><boxGeometry args={[1.5, 0.98, 0.03]} /><meshToonMaterial color="#6b4a30" /></mesh>
+        <mesh position={[0, 0, 0.01]}><planeGeometry args={[1.4, 0.9]} /><meshToonMaterial map={tex.gabus} /></mesh>
+      </group>
+      {/* poster di dinding belakang */}
+      <mesh position={[-1.5, 2.2, 5.47]} rotation={[0, Math.PI, 0]}><planeGeometry args={[0.8, 1.12]} /><meshToonMaterial map={tex.poster2} /></mesh>
+      {/* lampu gantung */}
+      {[[-1.6, -1.2], [1.6, -1.2], [-1.6, 2.2], [1.6, 2.2]].map(([x, z]) => (
+        <group key={`${x}${z}`} position={[x, 3.75, z]}>
+          <mesh material={mtoon('#f4f4f4')}><boxGeometry args={[1.2, 0.08, 0.22]} /></mesh>
+          <mesh position={[0, -0.045, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[1.1, 0.16]} /><meshBasicMaterial color="#fff8e1" toneMapped={false} side={THREE.DoubleSide} /></mesh>
+          <mesh position={[0, 0.16, 0]} material={mtoon('#555')}><cylinderGeometry args={[0.008, 0.008, 0.25, 6]} /></mesh>
+        </group>
+      ))}
+      {/* tanaman dan rak buku */}
+      {tanaman(-4.6, 4.2)}
+      {tanaman(-4.6, -4.0)}
+      {tanaman(4.6, -4.0)}
+      <group position={[-3.6, 0, 5.1]}>
+        <mesh position={[0, 0.8, 0]} material={mtoon('#7a5235')} castShadow><boxGeometry args={[1.6, 1.6, 0.4]} /></mesh>
+        {[0.35, 0.85, 1.35].map((y) => warnaBuku.map((c, i) => (
+          <mesh key={`${y}${i}`} position={[-0.6 + i * 0.22, y, 0.12]} material={mtoon(c)}><boxGeometry args={[0.16, 0.36, 0.22]} /></mesh>
+        )))}
+      </group>
+      {/* tempat sampah dekat pintu */}
+      <mesh position={[4.6, 0.25, 4.6]} material={mtoon('#2e5e9e')} castShadow><cylinderGeometry args={[0.2, 0.17, 0.5, 18]} /></mesh>
+    </group>
+  );
+};
+
+const toonCache = new Map<string, THREE.Material>();
+const mtoon = (c: string) => { let m = toonCache.get(c); if (!m) { m = new THREE.MeshToonMaterial({color: c}); toonCache.set(c, m); } return m; };
+
 export type StatusKelas = {
   papan: StatusPapan; tahun: number; stempel: number; tumpukan: number; kartu: number; t: number;
   kayu: THREE.Texture;
@@ -293,8 +374,12 @@ export const Kelas: React.FC<StatusKelas> = (st) => {
           <Kotak p={[0, 0.44, 0.15]} s={[0.5, 0.04, 0.45]} c="#c8372d" />
           <Kotak p={[0, 0.7, 0.38]} s={[0.5, 0.5, 0.04]} c="#c8372d" />
           {[[-0.22, -0.05], [0.22, -0.05], [-0.22, 0.35], [0.22, 0.35]].map(([a, b]) => <Kotak key={`${a}${b}`} p={[a, 0.21, b]} s={[0.03, 0.42, 0.03]} c="#333" />)}
+          <Kotak p={[0.2, 0.77, -0.4]} s={[0.26, 0.05, 0.34]} c={['#2e5e9e', '#c8372d', '#3c9d5d', '#f2b91d'][Math.abs(Math.round(x * 3 + z * 2)) % 4]} r={[0, 0.3, 0]} />
+          <Kotak p={[-0.2, 0.755, -0.38]} s={[0.22, 0.02, 0.3]} c="#fbf7ef" r={[0, -0.2, 0]} />
+          <Kotak p={[0.27, 0.62, 0.47]} s={[0.26, 0.32, 0.14]} c={['#34507d', '#6b4a30', '#7a5cc0', '#c98a3c'][Math.abs(Math.round(x * 2 + z * 3)) % 4]} />
         </group>
       ))}
+      <Dekor />
       {/* papan KOMEN PERTAMA, dipegang lewat Tokoh (diekspor terpisah) */}
       <group visible={false}><mesh><planeGeometry /><meshBasicMaterial map={kom.tex} /></mesh></group>
     </group>

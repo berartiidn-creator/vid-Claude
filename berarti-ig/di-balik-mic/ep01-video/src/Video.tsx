@@ -11,7 +11,7 @@ import {useLoader, useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import WORDS from '../scripts/words.json';
 import ENV from '../scripts/env.json';
-import {Tokoh, Ekspresi, Lengan, Pose, Rambut} from './tokoh';
+import {Tokoh, Ekspresi, Lengan, Pose, Rambut, Baju} from './tokoh';
 import {Kelas, PapanKomen, Telepon, StatusPapan} from './kelas';
 
 export const FPS = 24, W = 1080, H = 1920;
@@ -161,13 +161,20 @@ const dosen = (t: number) => {
   };
 };
 
-const SISWA: {x: number; z: number; warna: string; rambut: Rambut; wr: string}[] = [
-  {x: -2.6, z: -0.9, warna: '#d9534f', rambut: 'pendek', wr: '#2a1a12'}, {x: -1.0, z: -0.9, warna: '#f0a830', rambut: 'jilbab', wr: '#7aa6c2'},
-  {x: 2.6, z: -0.9, warna: '#3c9d5d', rambut: 'keriting', wr: '#1b1b1b'},
-  {x: -2.6, z: 0.6, warna: '#4b7bd1', rambut: 'pendek', wr: '#1b1b1b'}, {x: -1.0, z: 0.6, warna: '#e57aa0', rambut: 'jilbab', wr: '#3b4a5c'},
-  {x: 2.6, z: 0.6, warna: '#c98a3c', rambut: 'pendek', wr: '#3a2416'}, {x: -1.0, z: 2.1, warna: '#5aa9a0', rambut: 'topi', wr: '#c8372d'},
-  {x: 2.6, z: 2.1, warna: '#8c8c8c', rambut: 'keriting', wr: '#2a1a12'},
+const SISWA: {x: number; z: number; rambut: Rambut; wr: string; baju: Baju}[] = [
+  {x: -2.6, z: -0.9, rambut: 'cepak', wr: '#2a1a12', baju: {jenis: 'kaos', warna: '#d9534f', celana: '#3d5a8a'}},
+  {x: -1.0, z: -0.9, rambut: 'panjang', wr: '#3a2416', baju: {jenis: 'jaket', warna: '#f3efe6', luar: '#e9b949', celana: '#4a6fa5'}},
+  {x: 2.6, z: -0.9, rambut: 'keriting', wr: '#1b1b1b', baju: {jenis: 'flanel', warna: '#3c7d5d', garis: '#16352a', celana: '#c8b08a'}},
+  {x: -2.6, z: 0.6, rambut: 'poni', wr: '#1b1b1b', baju: {jenis: 'hoodie', warna: '#f3efe6', luar: '#4b7bd1', celana: '#2f3b52'}},
+  {x: -1.0, z: 0.6, rambut: 'kuncir', wr: '#2a1a12', baju: {jenis: 'kaos', warna: '#e57aa0', celana: '#4a6fa5'}},
+  {x: 2.6, z: 0.6, rambut: 'samping', wr: '#3a2416', baju: {jenis: 'jaket', warna: '#ffffff', luar: '#6b4a30', celana: '#3d5a8a'}},
+  {x: -1.0, z: 2.1, rambut: 'panjang', wr: '#1b1b1b', baju: {jenis: 'hoodie', warna: '#f3efe6', luar: '#9b6fd0', celana: '#2f3b52'}},
+  {x: 2.6, z: 2.1, rambut: 'cepak', wr: '#2a1a12', baju: {jenis: 'kaos', warna: '#f0a830', celana: '#5a5a5a'}},
 ];
+const BAJU_KAMU: Baju = {jenis: 'hoodie', warna: '#f3efe6', luar: '#22a39a', celana: '#34507d'};
+const BAJU_DOSEN: Baju = {jenis: 'flanel', warna: '#a8653c', garis: '#4a2412', celana: '#c8b08a'};
+const kedip = (t: number, seed: number) => ((t + seed * 0.83) % 3.4) < 0.13;
+
 
 // ---------- status papan ----------
 const papanAt = (t: number): StatusPapan => {
@@ -233,12 +240,12 @@ const Dunia: React.FC<{t: number}> = ({t}) => {
         shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-bias={-0.0004} />
       <pointLight position={[1.5, 3.6, -1]} intensity={6} distance={9} color="#ffe2b0" />
       <Kelas papan={papanAt(t)} tahun={tahun} stempel={prog(t, T.habituasi, T.habituasi + 0.18)} tumpukan={tumpukan} kartu={kartu} t={t} kayu={kayu} />
-      <Tokoh pos={kp.pos} rotY={kp.rotY} warna="#22a39a" warnaRambut="#1b1b1b" rambut="pendek" pose={kp.pose} fase={kp.fase} ekspresi={kp.ekspresi}
+      <Tokoh pos={kp.pos} rotY={kp.rotY} baju={BAJU_KAMU} warnaRambut="#1b1b1b" rambut="poni" kedip={kedip(t, 1)} pose={kp.pose} fase={kp.fase} ekspresi={kp.ekspresi}
         mulut={kp.mulut} lenganKiri={kp.lk} lenganKanan={kp.lr} gemetar={kp.gemetar} lompat={kp.lompat}>{pegang}</Tokoh>
-      <Tokoh pos={ds.pos} rotY={ds.rotY} warna="#8b5a3c" warnaRambut="#d9d9d9" rambut="uban" kacamata dasi="#c8372d" pose="berdiri" ekspresi={ds.ekspresi}
+      <Tokoh pos={ds.pos} rotY={ds.rotY} baju={BAJU_DOSEN} warnaRambut="#cfcfcf" rambut="samping" kacamata kedip={kedip(t, 2)} pose="berdiri" ekspresi={ds.ekspresi}
         mulut={ds.mulut} lenganKanan={ds.lr} fase={t * 2} />
       {SISWA.map((s, i) => (
-        <Tokoh key={i} pos={[s.x, 0, s.z + 0.2]} rotY={Math.PI + Math.sin(t * 0.5 + i) * 0.08} warna={s.warna} warnaRambut={s.wr} rambut={s.rambut} pose="duduk"
+        <Tokoh key={i} pos={[s.x, 0, s.z + 0.2]} rotY={Math.PI + Math.sin(t * 0.5 + i) * 0.08} baju={s.baju} warnaRambut={s.wr} rambut={s.rambut} kedip={kedip(t, i + 3)} pose="duduk"
           ekspresi={i % 3 === 0 ? 'senyum' : 'netral'} fase={t + i} />
       ))}
     </>
@@ -270,9 +277,9 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     const kk = outBack(prog(t, kata.s - 0.05, kata.s + 0.08), 2.2);
     const warna = SOROT.has(n) || tampil === 'PERTAMA' ? KUNING : '#ffffff';
     el.push(
-      <text key="cap" x={W / 2} y={1210} textAnchor="middle" fontFamily="Inter, DejaVu Sans, sans-serif" fontWeight={900} fontSize={104}
+      <text key="cap" x={W / 2} y={s.nama === 'dada' ? 820 : 1210} textAnchor="middle" fontFamily="Inter, DejaVu Sans, sans-serif" fontWeight={900} fontSize={104}
         fill={warna} stroke="#111" strokeWidth={16} paintOrder="stroke" strokeLinejoin="round"
-        transform={`translate(${W / 2} 1180) scale(${0.82 + 0.18 * kk}) translate(${-W / 2} -1180)`} style={{filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.35))'}}>{tampil}</text>,
+        transform={`translate(${W / 2} ${s.nama === 'dada' ? 790 : 1180}) scale(${0.82 + 0.18 * kk}) translate(${-W / 2} ${s.nama === 'dada' ? -790 : -1180})`} style={{filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.35))'}}>{tampil}</text>,
     );
   }
   // lencana kiri atas
@@ -337,7 +344,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
   }
   // jantung berdebar di dada
   if (s.nama === 'dada') {
-    const p0 = proyek(cam, [2.0, 1.02, -3.4]); const p = {x: p0.x + 30, y: 1335};
+    const p0 = proyek(cam, [2.0, 1.02, -3.4]); const p = {x: p0.x + 30, y: Math.min(p0.y, 1250)};
     const fase = ((t - T.jantung) * 128) / 60;
     const pul = Math.exp(-Math.pow(((fase % 1) - 0.08) / 0.07, 2)) + 0.6 * Math.exp(-Math.pow(((fase % 1) - 0.3) / 0.07, 2));
     const sc = 1.9 * (1 + 0.22 * pul) * outBack(prog(t, T.jantung - 0.1, T.jantung + 0.2));
@@ -438,22 +445,21 @@ const sfx: Sfx[] = [
   ...Array.from({length: 9}, (_, i) => ({t: 0.2 + i * 0.14, f: 'tik.wav', v: 0.25})),
   {t: pre(T.mahasiswa), f: 'whoosh.wav', v: 0.3},
   {t: T.mahasiswa, f: 'swish.wav', v: 0.25},
-  {t: T.kapan, f: 'kapur.wav', v: 0.25},
   {t: T.pas, f: 'swish.wav', v: 0.25},
   {t: T.bukan1, f: 'stempel.wav', v: 0.7},
   {t: T.balik - 0.12, f: 'whoosh_cepat.wav', v: 0.6},
-  {t: T.gugup2, f: 'kapur.wav', v: 0.4},
-  {t: T.gugup2 + 1.1, f: 'kapur.wav', v: 0.35},
+  {t: T.gugup2, f: 'kapur.wav', v: 0.12},
+  {t: T.gugup2 + 1.1, f: 'kapur.wav', v: 0.1},
   {t: T.sebelum1, f: 'boom.wav', v: 0.75},
   {t: T.dipanggil, f: 'swish.wav', v: 0.35},
   {t: T.adrenalin - 0.3, f: 'swish.wav', v: 0.3},
   ...Array.from({length: 4}, (_, i) => ({t: T.jantung + i * (60 / 128), f: 'detak.wav', v: 0.7})),
   {t: T.kosong - 0.2, f: 'swish.wav', v: 0.2},
   {t: T.mulai2, f: 'swish.wav', v: 0.3},
-  {t: T.gugupnya, f: 'kapur.wav', v: 0.35},
+  {t: T.gugupnya, f: 'kapur.wav', v: 0.1},
   {t: T.habituasi, f: 'stempel.wav', v: 0.6},
-  {t: T.bukan2, f: 'kapur.wav', v: 0.35},
-  {t: T.kalimat1, f: 'kapur.wav', v: 0.3},
+  {t: T.bukan2, f: 'kapur.wav', v: 0.1},
+  {t: T.kalimat1, f: 'kapur.wav', v: 0.1},
   {t: T.pertamamu, f: 'boom.wav', v: 0.7},
   {t: T.semuanya, f: 'whoosh.wav', v: 0.35},
   {t: T.hafalin2, f: 'swish.wav', v: 0.3},
