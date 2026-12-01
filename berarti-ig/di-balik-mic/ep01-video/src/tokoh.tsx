@@ -3,7 +3,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 
 export type Ekspresi = 'netral' | 'gugup' | 'kaget' | 'kosong' | 'lega' | 'yakin' | 'tanya' | 'senyum';
-export type Rambut = 'poni' | 'samping' | 'panjang' | 'kuncir' | 'keriting' | 'cepak';
+export type Rambut = 'firas' | 'poni' | 'samping' | 'panjang' | 'kuncir' | 'keriting' | 'cepak';
 export type Baju = {jenis: 'kaos' | 'hoodie' | 'jaket' | 'flanel'; warna: string; luar?: string; celana: string; garis?: string};
 export type Pose = 'berdiri' | 'duduk' | 'jalan';
 export type Lengan = 'turun' | 'angkat' | 'tunjuk' | 'pegang' | 'dagu' | 'telepon';
@@ -195,10 +195,37 @@ const Stik: React.FC<{a: [number, number, number]; b: [number, number, number]; 
 // titik di permukaan kepala: polar dari atas, azimut dari depan (+z)
 const dikepala = (polar: number, az: number, r = 0.312): [number, number, number] => [r * Math.sin(polar) * Math.sin(az), r * Math.cos(polar), r * Math.sin(polar) * Math.cos(az)];
 
+// jumbai berlapis outline hitam (gaya ilustrasi)
+const Jumbai: React.FC<{m: THREE.Material; p: [number, number, number]; s: [number, number, number]; r?: [number, number, number]; g?: THREE.BufferGeometry}> = ({m, p, s, r = [0, 0, 0], g = geo.jumbai}) => (
+  <group position={p} rotation={r}>
+    <mesh geometry={g} material={m} scale={s} castShadow />
+    <mesh geometry={g} material={garisLuar} scale={[s[0] * 1.08, s[1] * 1.1, s[2] * 1.08]} />
+  </group>
+);
+
 const RambutMesh: React.FC<{jenis: Rambut; m: THREE.Material}> = ({jenis, m}) => {
   const jumbai = (pol: number, azs: number[], sk: [number, number, number] = [1, 0.75, 0.6]) =>
     azs.map((az, i) => <mesh key={i} geometry={geo.jumbai} material={m} position={dikepala(pol, az)} rotation={[pol - 0.3, az, 0]} scale={sk} />);
   switch (jenis) {
+    case 'firas':
+      // rambut Firas: hitam, tebal bervolume di atas, disisir naik dan ke samping (+x), helai ikal jatuh di dahi, sisi pendek
+      return (
+        <group>
+          <mesh geometry={TUTUP.pendek} material={m} rotation={[-0.3, 0, 0]} castShadow />
+          <mesh geometry={TUTUP.pendek} material={garisLuar} rotation={[-0.3, 0, 0]} scale={1.03} />
+          {/* belahan di sisi kanan tokoh (-x); volume naik dan disisir ke sisi kiri (+x) */}
+          <Jumbai m={m} p={[-0.19, 0.27, 0.06]} s={[1.2, 0.6, 1.4]} r={[0.3, 0, 0.45]} />
+          <Jumbai m={m} p={[0.0, 0.34, -0.09]} s={[2.3, 0.75, 1.7]} r={[0.1, 0, -0.18]} />
+          <Jumbai m={m} p={[0.05, 0.37, 0.07]} s={[2.3, 0.82, 1.25]} r={[0.35, 0, -0.3]} />
+          <Jumbai m={m} p={[0.07, 0.32, 0.19]} s={[2.2, 0.75, 1.0]} r={[0.6, 0, -0.38]} />
+          <Jumbai m={m} p={[0.25, 0.26, 0.05]} s={[1.0, 1.0, 1.55]} r={[0.1, 0, -0.7]} />
+          {/* helai ikal jatuh di dahi */}
+          <Jumbai m={m} p={[0.17, 0.21, 0.26]} s={[0.5, 1.2, 0.45]} r={[0.5, 0, 0.6]} />
+          {/* pelipis pendek */}
+          <Jumbai m={m} p={[-0.27, 0.12, 0.02]} s={[0.55, 1.2, 1.0]} r={[0, 0, 0.15]} />
+          <Jumbai m={m} p={[0.27, 0.12, 0.02]} s={[0.55, 1.2, 1.0]} r={[0, 0, -0.15]} />
+        </group>
+      );
     case 'poni':
       return (
         <group>

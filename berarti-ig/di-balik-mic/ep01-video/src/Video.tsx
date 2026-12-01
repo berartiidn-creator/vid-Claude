@@ -240,7 +240,7 @@ const Dunia: React.FC<{t: number}> = ({t}) => {
         shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-bias={-0.0004} />
       <pointLight position={[1.5, 3.6, -1]} intensity={6} distance={9} color="#ffe2b0" />
       <Kelas papan={papanAt(t)} tahun={tahun} stempel={prog(t, T.habituasi, T.habituasi + 0.18)} tumpukan={tumpukan} kartu={kartu} t={t} kayu={kayu} />
-      <Tokoh pos={kp.pos} rotY={kp.rotY} baju={BAJU_KAMU} warnaRambut="#1b1b1b" rambut="poni" kedip={kedip(t, 1)} pose={kp.pose} fase={kp.fase} ekspresi={kp.ekspresi}
+      <Tokoh pos={kp.pos} rotY={kp.rotY} baju={BAJU_KAMU} warnaRambut="#141414" rambut="firas" kedip={kedip(t, 1)} pose={kp.pose} fase={kp.fase} ekspresi={kp.ekspresi}
         mulut={kp.mulut} lenganKiri={kp.lk} lenganKanan={kp.lr} gemetar={kp.gemetar} lompat={kp.lompat}>{pegang}</Tokoh>
       <Tokoh pos={ds.pos} rotY={ds.rotY} baju={BAJU_DOSEN} warnaRambut="#cfcfcf" rambut="samping" kacamata kedip={kedip(t, 2)} pose="berdiri" ekspresi={ds.ekspresi}
         mulut={ds.mulut} lenganKanan={ds.lr} fase={t * 2} />
