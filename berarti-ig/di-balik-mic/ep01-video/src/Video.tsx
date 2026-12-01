@@ -86,7 +86,7 @@ export const SHOTS: Shot[] = [
   {t0: pre(T.penelitian), t1: T.habituasi - 0.35, nama: 'dosen-jurnal', pos: [-1.0, 1.45, -1.85], pos2: [-1.1, 1.45, -2.1], lihat: [-1.55, 1.3, -3.6], fov: 40},
   {t0: T.habituasi - 0.35, t1: pre(T.jadi), nama: 'jurnal-dekat', pos: [-1.32, 1.32, -2.45], pos2: [-1.35, 1.32, -2.6], lihat: [-1.48, 1.25, -3.2], fov: 48},
   {t0: pre(T.jadi), t1: pre(T.bagian2), nama: 'papan-presentasi', pos: PAPAN_CAM, pos2: [-0.78, 2.05, -1.8], lihat: PAPAN_LIHAT, fov: 56},
-  {t0: pre(T.bagian2), t1: T.pertamamu - 0.3, nama: 'papan-kuning', pos: [-0.5, 2.3, -2.3], pos2: [-0.47, 2.4, -2.75], lihat: [-0.44, 2.45, -4.45], fov: 42},
+  {t0: pre(T.bagian2), t1: T.pertamamu - 0.3, nama: 'papan-kuning', pos: [-0.5, 2.3, -2.1], pos2: [-0.47, 2.4, -2.5], lihat: [-0.44, 2.45, -4.45], fov: 54},
   {t0: T.pertamamu - 0.3, t1: pre(T.gak), nama: 'kamu-paham', pos: [0.74, 1.42, -0.5], pos2: [0.76, 1.44, -0.35], lihat: 'P', fov: 46},
   {t0: pre(T.gak), t1: pre(T.hafalin2), nama: 'naskah-peluk', pos: [0.8, 1.5, -0.75], lihat: [0.8, 1.15, 0.8], fov: 52},
   {t0: pre(T.hafalin2), t1: pre(T.sampai), nama: 'kartu-kamu', pos: [0.74, 1.4, -0.7], pos2: [0.76, 1.4, -0.55], lihat: [0.8, 1.2, 0.8], fov: 48},
@@ -366,10 +366,11 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     const tampil = n === 'pertama' && t > T.komen ? 'PERTAMA' : kata.w.replace(/^-/, '');
     const kk = outBack(prog(t, kata.s - 0.05, kata.s + 0.08), 2.2);
     const warna = SOROT.has(n) || tampil === 'PERTAMA' ? KUNING : '#ffffff';
+    const capY = s.nama === 'dada' ? 820 : s.nama === 'naskah-peluk' ? 970 : s.nama === 'jalan-kartu' ? 1430 : 1210;
     el.push(
-      <text key="cap" x={W / 2} y={s.nama === 'dada' ? 820 : 1210} textAnchor="middle" fontFamily="Inter, DejaVu Sans, sans-serif" fontWeight={900} fontSize={88}
+      <text key="cap" x={W / 2} y={capY} textAnchor="middle" fontFamily="Inter, DejaVu Sans, sans-serif" fontWeight={900} fontSize={88}
         fill={warna} stroke="#111" strokeWidth={11} paintOrder="stroke" strokeLinejoin="round"
-        transform={`translate(${W / 2} ${s.nama === 'dada' ? 790 : 1180}) scale(${0.82 + 0.18 * kk}) translate(${-W / 2} ${s.nama === 'dada' ? -790 : -1180})`} style={{filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.35))'}}>{tampil}</text>,
+        transform={`translate(${W / 2} ${capY - 30}) scale(${0.82 + 0.18 * kk}) translate(${-W / 2} ${30 - capY})`} style={{filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.35))'}}>{tampil}</text>,
     );
   }
   // lencana kiri atas
@@ -389,7 +390,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     const k = prog(t, T.bukan1, T.bukan1 + 4 / FPS);
     const sc = lerp(2.2, 1, ease(k)), goyang = k < 1 ? 0 : Math.sin((t - T.bukan1) * 60) * 4 * Math.max(0, 1 - (t - T.bukan1) * 4);
     el.push(
-      <g key="stempel" transform={`translate(${W / 2 + goyang} 1000) rotate(-9) scale(${sc * 0.9})`} opacity={clamp(k * 2)}>
+      <g key="stempel" transform={`translate(${W / 2 + goyang} 1430) rotate(-9) scale(${sc * 0.9})`} opacity={clamp(k * 2)}>
         <rect x={-290} y={-95} width={580} height={190} rx={18} fill="#fff4ef" stroke="#d23b2f" strokeWidth={14} />
         <text x={0} y={42} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={128} fill="#d23b2f">BUKAN!</text>
       </g>,
@@ -421,7 +422,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     const ang = lerp(-75, 62, outBack(k, 2.5)) + (k >= 1 ? Math.sin(t * 40) * 3 : 0);
     const muncul = outBack(prog(t, T.adrenalin - 0.3, T.adrenalin));
     el.push(
-      <g key="gauge" transform={`translate(${W / 2} 600) scale(${muncul})`}>
+      <g key="gauge" transform={`translate(${W * 0.74} 380) scale(${0.62 * muncul})`}>
         <rect x={-270} y={-230} width={540} height={330} rx={36} fill="#fffaf0" stroke="#111" strokeWidth={8} />
         <path d="M-200,40 A200,200 0 0,1 -70,-148" fill="none" stroke="#3cb371" strokeWidth={40} />
         <path d="M-70,-148 A200,200 0 0,1 70,-148" fill="none" stroke="#f0c419" strokeWidth={40} />
