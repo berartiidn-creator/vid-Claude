@@ -16,7 +16,7 @@ import {Kelas, PapanKomen, Telepon, StatusPapan, JurnalProp, TumpukanNaskah, Kar
 import {EffectComposer, DepthOfField, Vignette} from '@react-three/postprocessing';
 
 export const FPS = 24, W = 1080, H = 1920;
-const VO_DUR = 52.53;
+const VO_DUR = 60.97;
 const BUKA = 0.5; // hentakan wajah kaget sebelum kalender (frame pertama = sampul)
 export const DURASI = VO_DUR + 1.5;
 const P = 'ep01';
@@ -126,6 +126,8 @@ type StatusTokoh = {pos: V3; rotY: number; pose: Pose; ekspresi: Ekspresi; mulut
 const flap = (t: number, kuat = 1) => Math.max(0, Math.sin(t * 17) * 0.6 + Math.sin(t * 9.3) * 0.4) * kuat;
 const env = ENV as number[];
 const vo = (t: number) => env[Math.min(env.length - 1, Math.max(0, Math.round(t * FPS)))] || 0;
+// amplop VO yang dihaluskan (untuk menurunkan musik saat ada suara)
+const voHalus = (t: number) => { let m = 0; for (let d = -0.2; d <= 0.2001; d += 1 / FPS) m = Math.max(m, vo(t + d)); return m; };
 type Ketuk = {t: number; e: Ekspresi; lk?: Lengan; lr?: Lengan; m?: number};
 // ketukan akting tokoh utama: ekspresi dan gestur berganti mengikuti kata
 const KETUK_P: Ketuk[] = [
@@ -373,7 +375,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     const n = norm(kata.w);
     const tampil = n === 'pertama' && t > T.komen ? 'PERTAMA' : kata.w.replace(/^-/, '');
     const kk = outBack(prog(t, kata.s - 0.05, kata.s + 0.08), 2.2);
-    const warna = SOROT.has(n) || tampil === 'PERTAMA' ? KUNING : '#ffffff';
+    const warna = (SOROT.has(n) && t < T.mau) || tampil === 'PERTAMA' ? KUNING : '#ffffff';
     const capY = t < pre(T.kamu1) ? 1195 : s.nama === 'dada' ? 820 : s.nama === 'naskah-peluk' ? 970 : s.nama === 'jalan-kartu' ? 1430 : 1210;
     el.push(
       <text key="cap" x={W / 2} y={capY} textAnchor="middle" fontFamily="Inter, DejaVu Sans, sans-serif" fontWeight={900} fontSize={88}
@@ -709,7 +711,7 @@ const papanKeDunia = (u: number): V3 => {
 // ---------- audio ----------
 type Sfx = {t: number; f: string; v: number};
 const sfx: Sfx[] = [
-  {t: 0, f: 'detak2.wav', v: 0.9},
+  {t: 0, f: 'detak2.wav', v: 0.55},
   {t: 0.02, f: 'ding.wav', v: 0.1},
   {t: BUKA - 0.08, f: 'whoosh.wav', v: 0.3},
   ...Array.from({length: 9}, (_, i) => ({t: BUKA + 0.05 + i * 0.09, f: 'halaman.wav', v: 0.3})),
@@ -726,8 +728,8 @@ const sfx: Sfx[] = [
   {t: T.dipanggil, f: 'swish.wav', v: 0.35},
   {t: T.dipanggil + 0.02, f: 'ding.wav', v: 0.12},
   {t: T.adrenalin - 0.3, f: 'swish.wav', v: 0.25},
-  ...DETAK.map((d) => ({t: d.t, f: 'detak2.wav', v: d.v})),
-  {t: T.kosong - 0.2, f: 'dengung.wav', v: 0.05},
+  ...DETAK.map((d) => ({t: d.t, f: 'detak2.wav', v: d.v * 0.6})),
+  {t: T.kosong - 0.2, f: 'dengung.wav', v: 0.03},
   {t: T.mulai2, f: 'swish.wav', v: 0.25},
   {t: T.gugupnya, f: 'kapur.wav', v: 0.1},
   {t: T.habituasi, f: 'stempel.wav', v: 0.65},
@@ -766,8 +768,7 @@ export const Video: React.FC = () => {
       {s.nama === 'dada' && <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(200,0,20,0) 50%, rgba(200,0,20,0.45) 100%)', opacity: dn}} />}
       <AbsoluteFill style={{transform: `translate(${gc.x.toFixed(1)}px, ${gc.y.toFixed(1)}px)`}}><Overlay t={t} f={f} /></AbsoluteFill>
       <Audio src={staticFile(`${P}/vo/vo.mp3`)} />
-      <Audio src={staticFile(`${P}/sfx/musik_ceria.wav`)} volume={(fr) => { const tt = fr / FPS; return tt > VO_DUR ? 0.13 * (1 - prog(tt, VO_DUR, DURASI)) : 0.13; }} />
-      <Audio src={staticFile(`${P}/sfx/ruang.wav`)} volume={(fr) => { const tt = fr / FPS; return tt >= T.kosong - 0.2 && tt < T.lalu ? 0 : 0.05 * clamp(tt / 1.5) * (1 - prog(tt, VO_DUR, DURASI)); }} />
+      <Audio src={staticFile(`${P}/sfx/musik_ceria.wav`)} volume={(fr) => { const tt = fr / FPS; const duk = 1 - 0.5 * clamp(voHalus(tt) * 1.6); return tt > VO_DUR ? 0.12 * (1 - prog(tt, VO_DUR, DURASI)) : 0.12 * duk; }} />
       {sfx.map((x, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(x.t * FPS))} layout="none">
           <Audio src={staticFile(`${P}/sfx/${x.f}`)} volume={x.v} />

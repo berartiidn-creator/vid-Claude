@@ -6,7 +6,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SR = 44100
-DUR = 55.0
+DUR = 64.0
 BPM = 100
 BEAT = 60 / BPM
 rng = np.random.default_rng(5)
@@ -14,7 +14,7 @@ W = json.load(open(ROOT / 'scripts' / 'words.json'))
 def w(kata, ke=1):
     hits = [x['s'] for x in W if ''.join(c for c in x['w'].lower() if c.isalnum() or c == '-') == kata]
     return hits[ke - 1]
-T_BUKAN0, T_BALIK, T_KOSONG, T_LALU, T_PERTAMAMU, T_END = w('ternyata') - 0.1, w('balik') - 0.2, w('kosong') - 0.25, w('lalu') - 0.05, w('pertamamu') - 0.05, 52.6
+T_BUKAN0, T_BALIK, T_KOSONG, T_LALU, T_PERTAMAMU, T_END = w('ternyata') - 0.1, w('balik') - 0.2, w('kosong') - 0.25, w('lalu') - 0.05, w('pertamamu') - 0.05, 61.0
 
 n = int(SR * DUR)
 mix = np.zeros(n)
@@ -71,7 +71,7 @@ while t < DUR:
             m = ch[(pos * 2 + k) % 3] + (12 if k else 0)
             add(marimba(m, 0.4), t + k * BEAT / 2, 0.5 if b != 'pelan' else 0.35)
         if b in ('groove', 'cerah', 'buka'):
-            add(shaker(), t + BEAT / 2, 0.8 if b != 'buka' else 0.5)
+            add(shaker(), t + BEAT / 2, 0.35 if b != 'buka' else 0.25)
         if b in ('groove', 'cerah') and pos in (0, 2):
             add(marimba(MELODI[(bar * 2 + pos // 2) % len(MELODI)], 0.6), t, 0.45)
         if b == 'cerah':
