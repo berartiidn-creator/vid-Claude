@@ -1,0 +1,142 @@
+# point.md: catatan diskusi BERARTI
+
+Terakhir diperbarui: 1 Desember 2026.
+
+**Untuk Claude di sesi atau akun baru:** baca file ini sampai habis sebelum menjawab. Setiap kali satu poin diskusi selesai, tambahkan poinnya di bagian "Log diskusi" (paling bawah, terbaru di atas), perbarui "Status sekarang", lalu commit dan push.
+
+**Untuk Firas:** unduh file ini dari repo `berartiidn-creator/vid-Claude`, cabang `ccr-bfda77fa-7c50uo`, lalu tempel atau unggah di awal percakapan baru.
+
+---
+
+## 1. Aturan tetap
+
+- Balas dalam bahasa Indonesia.
+- Jangan pakai em dash dan simbol "&" di teks yang terlihat.
+- Jangan mengarang data, angka, testimoni, atau klien. Klaim yang belum terverifikasi harus ditandai.
+- Jangan hanya memvalidasi ide Firas. Tantang dan rekomendasikan yang terbaik.
+- Konten serial memakai struktur listicle resmi (file 18) dengan open loop. Jangan ganti-ganti struktur.
+- Audio VO tidak pernah di-commit.
+- Kerja di cabang `ccr-bfda77fa-7c50uo`. Commit diakhiri dengan `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- Jangan pernah meminta kunci API atau rahasia lewat chat.
+
+## 2. Siapa dan apa
+
+- **Akun utama:** @firasbyzi, merek BERARTI (arah hidup dan karier). Pilar: Communication, Confidence, Grow.
+- **Audiens:** Indonesia 20 sampai 35 tahun.
+- **Produk yang sudah ada:**
+  - BERARTI Speaking Index (gratis): 35 pertanyaan, 7 menit, skor 7 pilar.
+  - BERARTI Index (gratis).
+  - Signature: Rp49 ribu.
+  - Signature + Arah90: Rp99 ribu.
+- **Profil suara:** `~/.claude/instagram/voice.md` (sementara).
+- **Swipe riset:** `berarti-ig/work/swipe.md`.
+
+## 3. Aset penting dan lokasinya
+
+Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka dari akun lain, bagikan dulu linknya, atau ekspor ke PDF, Word, atau Markdown.
+
+| Aset | Lokasi |
+|---|---|
+| Blueprint akun Di Balik Mic (strategi IG dan YouTube, produk, copy Lynk, audit fakta) | https://claude.ai/artifact/1YNz2yttB6maoMDuyQQApn |
+| Kurikulum v3.0 | https://claude.ai/artifact/8fLG2PAf4C1Um3u294UmAK |
+| Modul Peserta (termasuk Lampiran I Resep 7 Situasi dan Lampiran J Cek Diri 30 Kesalahan) | https://claude.ai/artifact/F2eQfsKof5tX7fM5d3t7FX |
+| Panduan Fasilitator | https://claude.ai/artifact/Gb8E9KeEbvYwyBM4RS8Tsy |
+| Draf Resep per Situasi dan e-book | https://claude.ai/artifact/RFiLt6bZrp8kexyY1EkWRC |
+| Landing Resep 7 Situasi | https://claude.ai/artifact/9C39vfbPUjQnbeSa1zPQ4V · `berarti-app/resep-7-situasi/landing.html` |
+| Landing 30 Kesalahan (Rp25 ribu, `LYNK_URL` masih kosong) | https://claude.ai/artifact/4LWuYmjU9yprebJdYKU3RX · `berarti-app/ebook-30-kesalahan/landing.html` |
+| Peta serial 30 episode (status produksi) | `berarti-ig/18-peta-serial-speaking-index.md` |
+| EP28 listicle | `berarti-ig/serial-komunikasi/s28-latihan-sia-sia.md` |
+| 6 naskah reel uji e-book (SUNGKAN, MENDADAK, MC) | `berarti-ig/naskah/uji-ebook-6-reels.md` |
+| Proyek video animasi gugup (Remotion 3D) | `berarti-ig/video-animasi/gugup-memuncak-sebelum-bicara/` |
+| Naskah video gugup v1 (45 kata) dan v2 (listicle 4 titik) | `script.md` dan `script-listicle.md` di folder proyek di atas |
+| Naskah Di Balik Mic EP 01 GUGUP | `berarti-ig/di-balik-mic/ep01-gugup.md` |
+
+## 4. Status sekarang
+
+- **Akun baru Di Balik Mic:** blueprint selesai, termasuk audit fakta (bagian 7b). Naskah EP 01 GUGUP selesai, skor hook 80, durasi 44 detik.
+- **Urutan kerja yang disepakati:** konten dulu, produk minimal sejak hari pertama.
+  - Kata kunci PERTAMA dan SALAH dipasang.
+  - Sementara diarahkan ke Speaking Index gratis dan e-book 30 Kesalahan.
+  - Produk Kalimat Pertama (Rp19 ribu) baru dibuat setelah 6 video, kalau kata kunci PERTAMA terbukti paling banyak diminta.
+- **Video animasi gugup:**
+  - Versi 21 detik (v1) sudah dirender ke `out/video.mp4` dengan suara edge-tts.
+  - Naskah v2 dan VO ekspresif dengan suara kloning Firas sudah ada (66,7 detik). Animasinya belum diatur ulang untuk v2.
+- **Alat yang terpasang di container:** Hyperframes 0.10.4, Remotion 4.0.548 (di proyek), VoiceStudio 0.5.9-beta.11 dengan engine VoxCPM2 di `localhost:3900`. Container cloud bisa direset, jadi VoiceStudio mungkin perlu dipasang ulang.
+
+## 5. Pertanyaan terbuka
+
+1. Durasi VO ekspresif 66,7 detik: tetap, atau dipangkas ke sekitar 58 detik? Caranya: tahun 1999 tidak diucapkan, jeda dikurangi, tempo dipercepat 5 persen.
+2. Suara mana yang dipakai: kloning Firas (`vo-v2-saya` atau `vo-v2-ekspresif`), Firas dari ElevenLabs IVC (`vo-v2`), atau Nuha (`vo-v2-nuha`)? Untuk suara Nuha, perlu izin pemilik suaranya.
+3. Bagian 11 blueprint (rencana 30 hari) perlu diperbarui ke urutan "konten dulu"?
+4. EP 01 GUGUP: dicatat di log (/ig-reel), lalu lanjut produksi (VO dan render)?
+5. Nama dan handle Di Balik Mic belum dicek ketersediaannya di IG dan YouTube.
+6. Higgsfield: kunci API masih ditolak (401). Mau perbaiki kunci atau pakai aplikasi webnya?
+7. Hal lama yang belum dijawab: PIC EP28, desainer Canva untuk e-book, LYNK_URL, Paket Sidang.
+
+---
+
+## 6. Log diskusi (terbaru di atas)
+
+### 1 Desember 2026
+
+- **Catatan diskusi.** Firas minta setiap poin dicatat di `point.md` supaya bisa dilanjutkan di akun lain. File ini dibuat.
+- **Naskah EP 01 Di Balik Mic: GUGUP.**
+  - Hook #25 plus label LPBK: "1999, mahasiswa kelas pidato ditanya satu hal. Kapan kalian paling gugup?" (80,0).
+  - Durasi 44,4 detik. 13 kartu teks layar. Kata kunci PERTAMA.
+  - Fakta: Behnke dan Sawyer 1999, Finn dkk. 2009. Teks lengkap keduanya belum dibaca.
+- **Produk dulu atau konten dulu?** Rekomendasi: konten dulu, dengan produk minimal sejak hari pertama memakai yang sudah ada (Speaking Index, 30 Kesalahan). Produk baru dibuat setelah data kata kunci dari 6 video.
+- **Audit fakta blueprint (bagian 7b).**
+  - Firas minta narasi berbasis fakta unik, edukasi, dan storytelling, tanpa sekadar memvalidasi ide.
+  - Hasil audit dari 12 episode: 4 dipakai (GUGUP, BUNG TOMO dengan syarat, 93 PERSEN, BLANK), 2 cadangan (Steve Jobs, I Have a Dream), dan 6 dibuang karena tanpa sumber atau keliru.
+  - Pilar baru **Bicara Nusantara**: Pasambahan Minang, Palang Pintu Betawi, dalang semalam suntuk, pembelaan Hatta 1928, Indonesia Menggugat 1930.
+  - Standar narasi: satu fakta unik bersumber, satu tokoh atau peristiwa, satu teknik.
+  - Protokol cek fakta: baca sumber asli, dua sumber untuk tanggal, bahasa ikut kekuatan bukti, cek budaya ke orang daerahnya.
+- **Blueprint akun public speaking, hasil reverse engineering @ternyatabeginiya dan @beginistudio.**
+  - **Analisis akun:** 30 postingan, 19,4 ribu pengikut, video teratas 4,9 juta views. Sampul berpola label, judul, dan pil paradoks. Pemicunya identitas daerah, larangan, dan paradoks.
+  - **Model bisnis Begini Studio:** menjual cara membuat konten ke kreator.
+    - Bank Ide Rp19 ribu.
+    - Paket Cuan Rp25 ribu.
+    - Kelas AI Rp99 ribu.
+  - **Rekomendasi:** akun faceless **Di Balik Mic**, "PART OF @berarti.academy". Archetype Sang Pembedah (Sage plus Explorer). Narator laki-laki tenang. Kalimat khas "Di balik mic-nya, ternyata...".
+  - **Intro 10 detik, formula LPBK:** Label, Paradoks, Bukti, Kunci.
+  - **Tangga produk:**
+    - Speaking Index (gratis).
+    - Kalimat Pertama: 100 Pembuka Anti-Blank untuk 20 Situasi, Rp19 ribu (coret Rp59 ribu).
+    - 30 Kesalahan, Rp25 ribu.
+    - Kit Darurat Gugup, Rp39 ribu.
+    - Kelas Naskah Bicara AI, Rp99 ribu.
+  - **Copy Lynk** Kalimat Pertama lengkap: sampul, deskripsi, order bump, FAQ, DM.
+  - **Catatan:** Instagram tidak bisa dibuka dari cloud, dan kanal YouTube merek ini tidak ditemukan. Analisis pacing berupa rekonstruksi, bukan hasil menonton.
+- **Install alat.**
+  - Hyperframes naik ke 0.10.4, ditambah skill baru (figma, remotion-to-hyperframes, slideshow).
+  - Remotion di proyek naik ke 4.0.548.
+  - Skill voicestudio terpasang.
+  - Setup script environment `vid-Claude` diubah ke hyperframes@0.10.4.
+- **VO ekspresif dengan suara Firas.**
+  - Proses: 20 kalimat, masing-masing dengan arahan ekspresi. Tiap kalimat dibuat 3 versi lalu dipilih otomatis berdasarkan kecocokan kata, nada, dan intonasi.
+  - Hasil: 66,7 detik, dengan tahun 1999 diucapkan "seribu sembilan ratus sembilan puluh sembilan".
+  - Skrip: `scripts/vo_ekspresif.py`.
+- **VO dengan rekaman suara Firas sendiri.** Hasilnya paling bersih dari semua acuan, 57 detik (`vo-v2-saya`).
+- **VO dengan suara Nuha.** Kata terakhir rekaman acuan ("bilingual") ikut terbawa dan sudah dipotong. Perlu izin pemilik suara.
+
+### 30 November 2026
+
+- **VO dengan klon ElevenLabs Firas** (`vo-v2`), 53,5 detik.
+- **Uji kloning dengan rekaman "Coming up next" (Harlah).** Bagian bersuaranya hanya 1,5 detik, terlalu pendek untuk acuan.
+- **VoiceStudio terpasang.**
+  - Berjalan sebagai backend di container, dengan PyTorch versi CPU.
+  - Host `download-r2.pytorch.org` dan `download.pytorch.org` dibuka di environment.
+  - Model dipilih VoxCPM2 (Apache-2.0, boleh komersial). OmniVoice tidak dipakai karena lisensinya non-komersial.
+- **Naskah video gugup v2 dalam format listicle** ("Gugupmu punya 4 titik", skor hook 93,8).
+- **Video animasi gugup v1 dirender.**
+  - Remotion 3D, 1080x1920, 24 fps, 21 detik.
+  - Sudah dicek lewat contact sheet per 0,25 detik.
+  - VO edge-tts dipakai karena kuota ElevenLabs habis.
+
+### Sebelumnya (ringkas)
+
+- Kurikulum v3.0, Modul Peserta, dan Panduan Fasilitator diperbarui ke format workshop. Lampiran I (Resep 7 Situasi) dan Lampiran J (Cek Diri 30 Kesalahan) ditambahkan.
+- Riset branding Yasir Khan. Halaman Lynk Agung Tresnation dipelajari, lalu dibuat dua landing page e-book.
+- /ig-plan minggu 30 November. Paket EP28 listicle. 6 naskah reel uji e-book.
+- Riset viral animasi (`berarti-ig/work/benchmark-viral-animasi-2026-11.tsv`). Topik gugup dipilih.
+- Higgsfield diblokir (kunci 401). Skill lemo-opuscar dicek. Gaya hologram-HUD disetujui.
