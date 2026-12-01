@@ -68,7 +68,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 1. Durasi VO ekspresif 66,7 detik: tetap, atau dipangkas ke sekitar 58 detik? Caranya: tahun 1999 tidak diucapkan, jeda dikurangi, tempo dipercepat 5 persen.
 2. Suara mana yang dipakai: kloning Firas (`vo-v2-saya` atau `vo-v2-ekspresif`), Firas dari ElevenLabs IVC (`vo-v2`), atau Nuha (`vo-v2-nuha`)? Untuk suara Nuha, perlu izin pemilik suaranya.
 3. Bagian 11 blueprint (rencana 30 hari) perlu diperbarui ke urutan "konten dulu"?
-4. EP 01 GUGUP: dicatat di log (/ig-reel), lalu lanjut produksi (VO dan render)?
+4. EP 01 GUGUP: dicatat di log (/ig-reel)? VO dibuat di ElevenLabs (naskah bertag) atau VoiceStudio? Setelah VO ada, lanjut render sesuai arahan animasi.
 5. Nama dan handle Di Balik Mic belum dicek ketersediaannya di IG dan YouTube.
 6. Higgsfield: kunci API masih ditolak (401). Mau perbaiki kunci atau pakai aplikasi webnya?
 7. Hal lama yang belum dijawab: PIC EP28, desainer Canva untuk e-book, LYNK_URL, Paket Sidang.
@@ -79,6 +79,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 1 Desember 2026
 
+- **Arahan animasi EP 01 GUGUP.** Firas mengirim naskah VO bertag ElevenLabs v3. Arahan dibuat untuk 18 shot dengan nomor frame (24 fps, sekitar 53 detik, frame 0 sampai 1271), kata pemicu, kamera, teks layar, efek, SFX, dan 3 kilatan. Transisi khas kanal: crash zoom menembus mikrofon di "Di balik mic-nya". File: `berarti-ig/di-balik-mic/ep01-gugup-animation-direction.md`. Waktunya masih perkiraan dan dihitung ulang setelah VO jadi.
 - **Catatan diskusi.** Firas minta setiap poin dicatat di `point.md` supaya bisa dilanjutkan di akun lain. File ini dibuat.
 - **Naskah EP 01 Di Balik Mic: GUGUP.**
   - Hook #25 plus label LPBK: "1999, mahasiswa kelas pidato ditanya satu hal. Kapan kalian paling gugup?" (80,0).
