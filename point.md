@@ -68,7 +68,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 1. Durasi VO ekspresif 66,7 detik: tetap, atau dipangkas ke sekitar 58 detik? Caranya: tahun 1999 tidak diucapkan, jeda dikurangi, tempo dipercepat 5 persen.
 2. Suara mana yang dipakai: kloning Firas (`vo-v2-saya` atau `vo-v2-ekspresif`), Firas dari ElevenLabs IVC (`vo-v2`), atau Nuha (`vo-v2-nuha`)? Untuk suara Nuha, perlu izin pemilik suaranya.
 3. Bagian 11 blueprint (rencana 30 hari) perlu diperbarui ke urutan "konten dulu"?
-4. EP 01 GUGUP: dicatat di log (/ig-reel)? VO dibuat di ElevenLabs (naskah bertag) atau VoiceStudio? Setelah VO ada, lanjut render sesuai arahan animasi.
+4. EP 01 GUGUP: video sudah dirender (`berarti-ig/di-balik-mic/ep01-video/out/video.mp4`). Perlu review Firas: gaya, tempo, dan apakah tokoh perlu dibuat lebih mirip referensi.
 5. Nama dan handle Di Balik Mic belum dicek ketersediaannya di IG dan YouTube.
 6. Higgsfield: kunci API masih ditolak (401). Mau perbaiki kunci atau pakai aplikasi webnya?
 7. Hal lama yang belum dijawab: PIC EP28, desainer Canva untuk e-book, LYNK_URL, Paket Sidang.
@@ -79,6 +79,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 1 Desember 2026
 
+- **Animasi EP 01 GUGUP dibuat.** Referensi: 4 video di Drive (folder REFERENSI: Satpam Sekolah, Pengawas SPBU, Bayar Parkir, Kafe/Kisah Teduh). Gaya referensi: tokoh kepala bulat krem dengan wajah ekspresif, badan warna, kaki stik, dunia 3D hangat, caption besar kata demi kata, properti angka, potongan 2 sampai 3 detik. VO: `ElevenLabs Nathan - Virtual Radio Host` dari folder ASET (61,2 detik). Struktur shot dari arahan animasi dipertahankan, dunianya dipindah ke kelas pidato: kalender 2026 ke 1999, dosen, mahasiswa, podium, grafik gugup dikapur di papan tulis, jurnal 2009 dengan stempel HABITUASI, tumpukan naskah, kartu Kalimat Pertama, papan KOMEN PERTAMA, telepon DM. 28 shot, 63 detik, 24 fps. Proyek: `berarti-ig/di-balik-mic/ep01-video/` (Remotion + three.js). Dicek lewat contact sheet setiap 0,5 detik, dua putaran perbaikan.
 - **Arahan animasi EP 01 GUGUP.** Firas mengirim naskah VO bertag ElevenLabs v3. Arahan dibuat untuk 18 shot dengan nomor frame (24 fps, sekitar 53 detik, frame 0 sampai 1271), kata pemicu, kamera, teks layar, efek, SFX, dan 3 kilatan. Transisi khas kanal: crash zoom menembus mikrofon di "Di balik mic-nya". File: `berarti-ig/di-balik-mic/ep01-gugup-animation-direction.md`. Waktunya masih perkiraan dan dihitung ulang setelah VO jadi.
 - **Catatan diskusi.** Firas minta setiap poin dicatat di `point.md` supaya bisa dilanjutkan di akun lain. File ini dibuat.
 - **Naskah EP 01 Di Balik Mic: GUGUP.**

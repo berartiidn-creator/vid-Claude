@@ -1,0 +1,320 @@
+// Set ruang kelas pidato: lantai kayu, dinding krem-hijau, jendela bercahaya, papan tulis dinamis, podium, meja, kalender, properti.
+import React, {useMemo} from 'react';
+import * as THREE from 'three';
+
+export type StatusPapan = {
+  sumbu: number; // 0..1 sumbu dan label muncul
+  naik: number; // 0..1 kurva digambar dari kiri sampai puncak
+  turun: number; // 0..1 kurva dari puncak sampai kanan
+  lingkar: number; // 0..1 lingkaran merah di puncak
+  panah: number; // 0..1 panah turun
+  labelPresentasi: number;
+  coret: number; // 0..1 coretan di bagian presentasi
+  kuning: number; // 0..1 sorotan kalimat pertama
+  nomor: number; // -1 mati, 0..3 nomor yang sedang berkedip, 4 semua menyala
+  centang: number; // 0..1 centang di puncak
+};
+
+// titik kurva (x 0..1 kiri ke kanan, y 0..1 bawah ke atas)
+export const KURVA: [number, number][] = [[0.07, 0.2], [0.2, 0.27], [0.3, 0.4], [0.44, 0.6], [0.55, 0.82], [0.6, 0.86], [0.67, 0.74], [0.78, 0.5], [0.9, 0.34], [0.96, 0.3]];
+export const X_MULAI = 0.63;
+export const U_PUNCAK = 0.55;
+export const TITIK_NOMOR: [number, number, string][] = [[0.3, 0.4, 'DIPANGGIL'], [0.44, 0.6, 'JALAN'], [0.6, 0.86, 'SEBELUM MULAI'], [0.84, 0.42, 'SETELAH MULAI']];
+
+const catmull = (pts: [number, number][], u: number): [number, number] => {
+  const n = pts.length - 1, f = Math.min(n - 1e-6, Math.max(0, u * n)), i = Math.floor(f), t = f - i;
+  const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n, i + 2)];
+  const c = (a: number, b: number, cc: number, d: number) => 0.5 * (2 * b + (-a + cc) * t + (2 * a - 5 * b + 4 * cc - d) * t * t + (-a + 3 * b - 3 * cc + d) * t * t * t);
+  return [c(p0[0], p1[0], p2[0], p3[0]), c(p0[1], p1[1], p2[1], p3[1])];
+};
+
+const W = 1536, H = 768;
+const kapurNoise = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+
+export function gambarPapan(g: CanvasRenderingContext2D, st: StatusPapan, t: number) {
+  g.fillStyle = '#28402f'; g.fillRect(0, 0, W, H);
+  // noda kapur halus (tetap, tidak berubah tiap frame)
+  let s = 99; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  g.fillStyle = 'rgba(255,255,255,0.035)';
+  for (let i = 0; i < 70; i++) { g.beginPath(); g.ellipse(r() * W, r() * H, 40 + r() * 160, 10 + r() * 40, r() * 3, 0, Math.PI * 2); g.fill(); }
+  const X0 = W * 0.355, X1 = W * 0.665, Y0 = H - 120, Y1 = 110;
+  const px = (x: number) => X0 + x * (X1 - X0), py = (y: number) => Y0 - y * (Y0 - Y1);
+  const kapur = (w: number, a = 0.92, warna = '240,240,232') => { g.strokeStyle = `rgba(${warna},${a})`; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; };
+  const teks = (str: string, x: number, y: number, size: number, a: number, warna = '240,240,232', align: CanvasTextAlign = 'center', rot = 0) => {
+    g.save(); g.translate(x, y); g.rotate(rot); g.font = `800 ${size}px Inter, DejaVu Sans, sans-serif`; g.textAlign = align; g.textBaseline = 'middle';
+    g.fillStyle = `rgba(${warna},${a})`; g.fillText(str, 0, 0); g.restore();
+  };
+  if (st.sumbu > 0) {
+    const a = Math.min(1, st.sumbu * 1.5);
+    kapur(7, 0.85 * a);
+    g.beginPath(); g.moveTo(X0, Y1 - 10); g.lineTo(X0, Y0); g.lineTo(X0 + (X1 - X0) * Math.min(1, st.sumbu), Y0); g.stroke();
+    teks('RASA GUGUP', X0 - 42, (Y0 + Y1) / 2, 32, a, '240,240,232', 'center', -Math.PI / 2);
+    // garis putus-putus mulai bicara
+    g.setLineDash([22, 18]); kapur(5, 0.7 * a); g.beginPath(); g.moveTo(px(X_MULAI), Y0); g.lineTo(px(X_MULAI), Y1 + 10); g.stroke(); g.setLineDash([]);
+    teks('MULAI BICARA', px(X_MULAI), Y0 + 48, 30, a);
+    teks('MENUNGGU', px(0.14), Y0 + 48, 26, 0.75 * a);
+  }
+  const drawSeg = (u0: number, u1: number, w: number, warna: string, alpha: number) => {
+    if (u1 <= u0) return;
+    kapur(w, alpha, warna); g.beginPath();
+    const N = Math.ceil((u1 - u0) * 300) + 2;
+    for (let i = 0; i <= N; i++) { const [x, y] = catmull(KURVA, u0 + (u1 - u0) * (i / N)); const jx = (kapurNoise() - 0.5) * 1.5; i ? g.lineTo(px(x) + jx, py(y)) : g.moveTo(px(x), py(y)); }
+    g.stroke();
+  };
+  const uNaik = U_PUNCAK * st.naik;
+  const uTurun = U_PUNCAK + (1 - U_PUNCAK) * st.turun;
+  const redup = st.coret > 0 ? 0.35 : 0.95;
+  drawSeg(0, uNaik, 9, '240,240,232', 0.95);
+  if (st.turun > 0) {
+    // bagian presentasi (setelah mulai bicara) bisa diredupkan
+    const uMulai = 0.66;
+    drawSeg(U_PUNCAK, Math.min(uTurun, uMulai), 11, '240,240,232', 0.95);
+    drawSeg(uMulai, uTurun, 11, '240,240,232', redup);
+  }
+  if (st.kuning > 0) {
+    const uA = 0.5, uB = 0.5 + 0.2 * Math.min(1, st.kuning);
+    g.shadowColor = 'rgba(255,210,60,0.9)'; g.shadowBlur = 30;
+    drawSeg(uA, uB, 18, '255,211,77', 1);
+    g.shadowBlur = 0;
+    teks('KALIMAT PERTAMA', px(0.52), py(1.0), 34, Math.min(1, st.kuning * 2), '255,211,77');
+  }
+  if (st.lingkar > 0) {
+    const [x, y] = catmull(KURVA, U_PUNCAK + 0.02);
+    kapur(8, 0.95, '255,110,100'); g.beginPath();
+    g.ellipse(px(x), py(y), 48, 38, -0.2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2.1 * Math.min(1, st.lingkar)); g.stroke();
+  }
+  if (st.centang > 0) {
+    const [x, y] = catmull(KURVA, U_PUNCAK + 0.02);
+    kapur(12, 1, '120,230,140'); g.beginPath();
+    const k = Math.min(1, st.centang);
+    g.moveTo(px(x) - 40, py(y) + 60); g.lineTo(px(x) - 40 + 30 * Math.min(1, k * 2), py(y) + 60 + 30 * Math.min(1, k * 2));
+    if (k > 0.5) g.lineTo(px(x) - 10 + 70 * (k - 0.5) * 2, py(y) + 90 - 90 * (k - 0.5) * 2);
+    g.stroke();
+  }
+  if (st.panah > 0) {
+    const [x, y] = catmull(KURVA, 0.97), [x0, y0] = catmull(KURVA, 0.93);
+    const ang = Math.atan2(py(y) - py(y0), px(x) - px(x0)), L = 40 * Math.min(1, st.panah);
+    kapur(10); g.beginPath(); g.moveTo(px(x) - L * Math.cos(ang - 0.5), py(y) - L * Math.sin(ang - 0.5)); g.lineTo(px(x), py(y)); g.lineTo(px(x) - L * Math.cos(ang + 0.5), py(y) - L * Math.sin(ang + 0.5)); g.stroke();
+  }
+  if (st.labelPresentasi > 0) teks('PRESENTASI', px(0.8), py(0.68), 32, Math.min(1, st.labelPresentasi * 2));
+  if (st.coret > 0) {
+    kapur(12, 0.95, '255,110,100');
+    const k = Math.min(1, st.coret), c = [px(0.8), py(0.6)];
+    g.beginPath(); g.moveTo(c[0] - 95, c[1] - 45); g.lineTo(c[0] - 95 + 190 * Math.min(1, k * 2), c[1] - 45 + 90 * Math.min(1, k * 2)); g.stroke();
+    if (k > 0.5) { g.beginPath(); g.moveTo(c[0] + 95, c[1] - 45); g.lineTo(c[0] + 95 - 190 * (k - 0.5) * 2, c[1] - 45 + 90 * (k - 0.5) * 2); g.stroke(); }
+  }
+  if (st.nomor >= 0) {
+    TITIK_NOMOR.forEach(([x, y, label], i) => {
+      const on = st.nomor >= 4 || i === st.nomor;
+      const a = on ? 1 : 0.4;
+      g.fillStyle = on ? 'rgba(255,211,77,0.95)' : 'rgba(240,240,232,0.35)';
+      g.beginPath(); g.arc(px(x), py(y), 24, 0, Math.PI * 2); g.fill();
+      teks(String(i + 1), px(x), py(y) + 2, 30, 1, '30,40,30');
+      teks(label, px(x) + (i === 0 ? 20 : 0), py(y) - 46, 24, a, on ? '255,211,77' : '240,240,232');
+    });
+  }
+  void t;
+}
+
+export function gambarKalender(g: CanvasRenderingContext2D, tahun: number) {
+  const w = 512, h = 640;
+  g.fillStyle = '#fbf7ef'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#c8372d'; g.fillRect(0, 0, w, 150);
+  g.fillStyle = '#5a1a14'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(60 + i * 78, 26, 11, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = '#fff'; g.font = '800 54px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TAHUN', w / 2, 95);
+  g.fillStyle = '#1b1b1b'; g.font = '900 170px Inter, sans-serif'; g.fillText(String(tahun), w / 2, 290);
+  g.fillStyle = '#9a9a9a';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) { g.fillRect(40 + c * 64, 420 + r * 50, 40, 28); }
+}
+
+export function gambarJurnal(g: CanvasRenderingContext2D, stempel: number) {
+  const w = 600, h = 800;
+  g.fillStyle = '#fbf8f1'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#1d2a44'; g.fillRect(0, 0, w, 120);
+  g.fillStyle = '#fff'; g.font = '800 40px Inter, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('JURNAL PENELITIAN', 36, 62);
+  g.fillStyle = '#1b1b1b'; g.font = '900 130px Inter, sans-serif'; g.fillText('2009', 36, 230);
+  g.font = '700 30px Inter, sans-serif'; g.fillStyle = '#555'; g.fillText('Finn, Sawyer, Schrodt', 40, 320);
+  g.fillStyle = '#c9c2b4'; for (let i = 0; i < 9; i++) g.fillRect(40, 380 + i * 40, 520 - (i % 3) * 70, 12);
+  if (stempel > 0) {
+    const k = Math.min(1, stempel);
+    g.save(); g.translate(w / 2, 560); g.rotate(-0.16); g.scale(1 + (1 - k) * 1.2, 1 + (1 - k) * 1.2);
+    g.globalAlpha = Math.min(1, k * 1.4);
+    g.strokeStyle = '#d23b2f'; g.lineWidth = 10; g.strokeRect(-250, -62, 500, 124);
+    g.fillStyle = '#d23b2f'; g.font = '900 78px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('HABITUASI', 0, 6);
+    g.restore();
+  }
+}
+
+export function gambarNaskah(g: CanvasRenderingContext2D) {
+  g.fillStyle = '#fdfbf6'; g.fillRect(0, 0, 600, 800);
+  g.fillStyle = '#1b1b1b'; g.font = '900 72px Inter, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('NASKAH', 40, 80);
+  g.fillStyle = '#bdb6a8'; for (let i = 0; i < 15; i++) g.fillRect(40, 160 + i * 40, 520 - (i % 4) * 60, 12);
+}
+
+export function gambarKartu(g: CanvasRenderingContext2D) {
+  g.fillStyle = '#fff6cf'; g.fillRect(0, 0, 600, 360);
+  g.strokeStyle = '#f2b91d'; g.lineWidth = 14; g.strokeRect(7, 7, 586, 346);
+  g.fillStyle = '#7a5a00'; g.font = '900 52px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('KALIMAT PERTAMA', 300, 90);
+  g.fillStyle = '#d9b85a'; g.fillRect(70, 190, 460, 22);
+}
+
+export function gambarPapanKomen(g: CanvasRenderingContext2D) {
+  g.fillStyle = '#fbf7ef'; g.fillRect(0, 0, 700, 440);
+  g.strokeStyle = '#1b1b1b'; g.lineWidth = 12; g.strokeRect(6, 6, 688, 428);
+  g.fillStyle = '#1b1b1b'; g.font = '800 70px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('KOMEN', 350, 130);
+  g.fillStyle = '#f2b91d'; g.fillRect(60, 210, 580, 150);
+  g.fillStyle = '#1b1b1b'; g.font = '900 104px Inter, sans-serif'; g.fillText('PERTAMA', 350, 290);
+}
+
+const useKanvas = (w: number, h: number) =>
+  useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    return {c, g: c.getContext('2d')!, tex};
+  }, [w, h]);
+
+const dinding = () => {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#efe4cc'; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = '#2f6b4f'; g.fillRect(0, 340, 512, 172);
+  g.fillStyle = '#f7f1e3'; g.fillRect(0, 330, 512, 14);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
+  return t;
+};
+
+export type StatusKelas = {
+  papan: StatusPapan; tahun: number; stempel: number; tumpukan: number; kartu: number; t: number;
+  kayu: THREE.Texture;
+};
+
+const Kotak: React.FC<{p: [number, number, number]; s: [number, number, number]; c?: string; m?: THREE.Material; r?: [number, number, number]}> = ({p, s, c, m, r}) => (
+  <mesh position={p} scale={s} rotation={r} castShadow receiveShadow material={m}>
+    <boxGeometry />
+    {!m && <meshToonMaterial color={c} />}
+  </mesh>
+);
+
+export const Kelas: React.FC<StatusKelas> = (st) => {
+  const papan = useKanvas(1536, 768);
+  const kal = useKanvas(512, 640);
+  const jur = useKanvas(600, 800);
+  const nas = useKanvas(600, 800);
+  const kar = useKanvas(600, 360);
+  const kom = useKanvas(700, 440);
+  const texDinding = useMemo(() => dinding(), []);
+  const lantai = useMemo(() => { const k = st.kayu.clone(); k.wrapS = k.wrapT = THREE.RepeatWrapping; k.repeat.set(5, 5); k.colorSpace = THREE.SRGBColorSpace; k.needsUpdate = true; return k; }, [st.kayu]);
+  const matKayu = useMemo(() => { const k = st.kayu.clone(); k.colorSpace = THREE.SRGBColorSpace; k.needsUpdate = true; return new THREE.MeshToonMaterial({map: k, color: '#e0b98a'}); }, [st.kayu]);
+  gambarPapan(papan.g, st.papan, st.t); papan.tex.needsUpdate = true;
+  gambarKalender(kal.g, st.tahun); kal.tex.needsUpdate = true;
+  gambarJurnal(jur.g, st.stempel); jur.tex.needsUpdate = true;
+  useMemo(() => { gambarNaskah(nas.g); nas.tex.needsUpdate = true; gambarKartu(kar.g); kar.tex.needsUpdate = true; gambarPapanKomen(kom.g); kom.tex.needsUpdate = true; }, [nas, kar, kom]);
+  const matDinding = (rep: number) => { const t = texDinding.clone(); t.repeat.set(rep, 1); t.needsUpdate = true; return t; };
+  // meja siswa: baris z, kolom x (lorong di x = 1.6)
+  const meja: [number, number][] = [];
+  for (const z of [-0.9, 0.6, 2.1]) for (const x of [-2.6, -1.0, 0.8, 2.6]) meja.push([x, z]);
+  const tumpukanX = -2.45 - st.tumpukan * 1.4;
+  return (
+    <group>
+      {/* lantai dan dinding */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[12, 12]} /><meshToonMaterial map={lantai} color="#f0d2a8" /></mesh>
+      <mesh position={[0, 2, -4.5]} receiveShadow><planeGeometry args={[12, 4]} /><meshToonMaterial map={matDinding(6)} /></mesh>
+      <mesh position={[5.2, 2, 0]} rotation={[0, -Math.PI / 2, 0]} receiveShadow><planeGeometry args={[12, 4]} /><meshToonMaterial map={matDinding(6)} /></mesh>
+      <mesh position={[0, 2, 5.5]} rotation={[0, Math.PI, 0]}><planeGeometry args={[12, 4]} /><meshToonMaterial map={matDinding(6)} /></mesh>
+      <mesh position={[0, 4, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[12, 12]} /><meshToonMaterial color="#f6efe0" /></mesh>
+      {/* dinding kiri dengan jendela terang */}
+      <mesh position={[-5.2, 2, 0]} rotation={[0, Math.PI / 2, 0]} receiveShadow><planeGeometry args={[12, 4]} /><meshToonMaterial map={matDinding(6)} /></mesh>
+      {[-2.6, 0, 2.6].map((z) => (
+        <group key={z} position={[-5.17, 2.2, z]} rotation={[0, Math.PI / 2, 0]}>
+          <mesh position={[0, 0, 0.01]}><planeGeometry args={[1.8, 1.5]} /><meshBasicMaterial color="#cfeeff" toneMapped={false} /></mesh>
+          <mesh position={[0, -0.25, 0.02]}><circleGeometry args={[0.45, 24]} /><meshBasicMaterial color="#8fcf7a" toneMapped={false} /></mesh>
+          <Kotak p={[0, 0, 0.04]} s={[1.9, 0.08, 0.06]} c="#ffffff" />
+          <Kotak p={[0, 0.75, 0.04]} s={[1.9, 0.08, 0.06]} c="#ffffff" />
+          <Kotak p={[0, -0.75, 0.04]} s={[1.9, 0.1, 0.12]} c="#ffffff" />
+          <Kotak p={[0, 0, 0.04]} s={[0.08, 1.5, 0.06]} c="#ffffff" />
+          <Kotak p={[-0.92, 0, 0.04]} s={[0.08, 1.5, 0.06]} c="#ffffff" />
+          <Kotak p={[0.92, 0, 0.04]} s={[0.08, 1.5, 0.06]} c="#ffffff" />
+        </group>
+      ))}
+      {/* papan tulis */}
+      <group position={[-0.6, 2.15, -4.45]}>
+        <Kotak p={[0, 0, -0.02]} s={[3.9, 1.95, 0.06]} m={matKayu} />
+        <mesh position={[0, 0, 0.015]}><planeGeometry args={[3.7, 1.8]} /><meshBasicMaterial map={papan.tex} toneMapped={false} /></mesh>
+        <Kotak p={[0, -1.0, 0.08]} s={[3.9, 0.06, 0.16]} m={matKayu} />
+      </group>
+      {/* jam dinding */}
+      <group position={[2.6, 3.0, -4.44]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.32, 0.32, 0.05, 32]} /><meshToonMaterial color="#222" /></mesh>
+        <mesh position={[0, 0, 0.03]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.28, 0.28, 0.02, 32]} /><meshToonMaterial color="#fff" /></mesh>
+        <Kotak p={[0, 0.08, 0.05]} s={[0.025, 0.18, 0.01]} c="#111" />
+        <Kotak p={[0.07, 0, 0.05]} s={[0.15, 0.025, 0.01]} c="#111" r={[0, 0, 0.3 + st.t * 0.05]} />
+      </group>
+      {/* kalender di dinding kanan */}
+      <group position={[5.15, 2.0, 1.0]} rotation={[0, -Math.PI / 2, 0]}>
+        <mesh position={[0, 0, 0.02]}><planeGeometry args={[0.8, 1.0]} /><meshToonMaterial map={kal.tex} /></mesh>
+        <Kotak p={[0, 0.52, 0.03]} s={[0.84, 0.05, 0.04]} c="#333" />
+      </group>
+      {/* podium dan mikrofon */}
+      <group position={[2.0, 0, -3.0]}>
+        <Kotak p={[0, 0.45, 0]} s={[0.75, 0.9, 0.5]} m={matKayu} />
+        <Kotak p={[0, 0.93, 0.02]} s={[0.85, 0.06, 0.6]} m={matKayu} r={[-0.2, 0, 0]} />
+        <Kotak p={[0, 0.5, 0.26]} s={[0.45, 0.25, 0.02]} c="#2f6b4f" />
+        <mesh position={[0, 1.05, 0.18]} rotation={[0.5, 0, 0]}><cylinderGeometry args={[0.012, 0.012, 0.3, 8]} /><meshToonMaterial color="#222" /></mesh>
+        <mesh position={[0, 1.2, 0.26]}><sphereGeometry args={[0.055, 20, 14]} /><meshToonMaterial color="#3a3a3a" /></mesh>
+      </group>
+      {/* meja dosen dengan properti */}
+      <group position={[-2.8, 0, -3.3]}>
+        <Kotak p={[0, 0.76, 0]} s={[1.8, 0.06, 0.8]} m={matKayu} />
+        {[[-0.82, -0.32], [0.82, -0.32], [-0.82, 0.32], [0.82, 0.32]].map(([x, z]) => <Kotak key={`${x}${z}`} p={[x, 0.38, z]} s={[0.06, 0.76, 0.06]} c="#5a3d26" />)}
+        {/* jurnal 2009 */}
+        <mesh position={[0.45, 0.795, 0.05]} rotation={[-Math.PI / 2, 0, 0.12]} receiveShadow><planeGeometry args={[0.42, 0.56]} /><meshToonMaterial map={jur.tex} /></mesh>
+        {/* tumpukan naskah */}
+        {st.tumpukan < 1 && (
+          <group position={[tumpukanX - (-2.8), 0, 0]} rotation={[0, 0, st.tumpukan * 0.6]}>
+            <mesh position={[-0.35, 0.8 + 0.12, 0]} castShadow><boxGeometry args={[0.42, 0.24, 0.56]} /><meshToonMaterial color="#f6f1e6" /></mesh>
+            <mesh position={[-0.35, 0.8 + 0.245, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.42, 0.56]} /><meshToonMaterial map={nas.tex} /></mesh>
+          </group>
+        )}
+        {/* kartu kalimat pertama */}
+        {st.kartu > 0 && (
+          <mesh position={[-0.35, 0.8 + 0.02 + st.kartu * 0.35, 0.05]} rotation={[-Math.PI / 2 + st.kartu * 0.9, 0, 0]}>
+            <planeGeometry args={[0.36, 0.22]} />
+            <meshBasicMaterial map={kar.tex} toneMapped={false} />
+          </mesh>
+        )}
+      </group>
+      {/* meja dan kursi siswa */}
+      {meja.map(([x, z]) => (
+        <group key={`${x}-${z}`} position={[x, 0, z]}>
+          <Kotak p={[0, 0.72, -0.35]} s={[0.9, 0.05, 0.5]} m={matKayu} />
+          <Kotak p={[0, 0.36, -0.55]} s={[0.85, 0.7, 0.04]} c="#6b4a30" />
+          <Kotak p={[0, 0.44, 0.15]} s={[0.5, 0.04, 0.45]} c="#c8372d" />
+          <Kotak p={[0, 0.7, 0.38]} s={[0.5, 0.5, 0.04]} c="#c8372d" />
+          {[[-0.22, -0.05], [0.22, -0.05], [-0.22, 0.35], [0.22, 0.35]].map(([a, b]) => <Kotak key={`${a}${b}`} p={[a, 0.21, b]} s={[0.03, 0.42, 0.03]} c="#333" />)}
+        </group>
+      ))}
+      {/* papan KOMEN PERTAMA, dipegang lewat Tokoh (diekspor terpisah) */}
+      <group visible={false}><mesh><planeGeometry /><meshBasicMaterial map={kom.tex} /></mesh></group>
+    </group>
+  );
+};
+
+export const PapanKomen: React.FC = () => {
+  const kom = useKanvas(700, 440);
+  useMemo(() => { gambarPapanKomen(kom.g); kom.tex.needsUpdate = true; }, [kom]);
+  return (
+    <group position={[0, 0.05, 0]}>
+      <mesh><planeGeometry args={[0.7, 0.44]} /><meshToonMaterial map={kom.tex} side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0, 0, -0.01]}><planeGeometry args={[0.74, 0.48]} /><meshBasicMaterial color="#141414" /></mesh>
+    </group>
+  );
+};
+
+export const Telepon: React.FC<{nyala: number}> = ({nyala}) => (
+  <group rotation={[-0.3, 0, 0]}>
+    <mesh castShadow><boxGeometry args={[0.16, 0.3, 0.025]} /><meshToonMaterial color="#1b1b1b" /></mesh>
+    <mesh position={[0, 0, 0.014]}><planeGeometry args={[0.14, 0.27]} /><meshBasicMaterial color={nyala > 0 ? '#8fe3ff' : '#25313f'} toneMapped={false} /></mesh>
+  </group>
+);
