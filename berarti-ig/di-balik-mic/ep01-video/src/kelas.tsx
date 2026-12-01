@@ -179,8 +179,14 @@ const dinding = () => {
   const c = document.createElement('canvas'); c.width = 512; c.height = 512;
   const g = c.getContext('2d')!;
   g.fillStyle = '#efe4cc'; g.fillRect(0, 0, 512, 512);
+  let sd = 11; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '120,100,70'},${0.03 + r() * 0.05})`; g.fillRect(r() * 512, r() * 330, 2 + r() * 4, 2 + r() * 4); }
+  for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(120,100,70,0.05)'; g.beginPath(); g.ellipse(r() * 512, r() * 300, 60 + r() * 80, 20 + r() * 40, 0, 0, Math.PI * 2); g.fill(); }
   g.fillStyle = '#2f6b4f'; g.fillRect(0, 340, 512, 172);
+  for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(0,0,0,${0.02 + r() * 0.04})`; g.fillRect(r() * 512, 340 + r() * 172, 2, 2); }
+  g.fillStyle = 'rgba(0,0,0,0.12)'; for (let x = 0; x < 512; x += 128) g.fillRect(x, 350, 4, 150);
   g.fillStyle = '#f7f1e3'; g.fillRect(0, 330, 512, 14);
+  g.fillStyle = '#244f3a'; g.fillRect(0, 496, 512, 16);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
   return t;
 };
@@ -232,13 +238,13 @@ const Dekor: React.FC = () => {
   return (
     <group>
       {/* poster dan papan gabus di dinding kanan */}
-      <mesh position={[5.17, 2.15, -1.6]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.8, 1.12]} /><meshToonMaterial map={tex.poster} /></mesh>
+      <mesh position={[5.17, 2.15, -1.6]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.8, 1.12]} /><meshStandardMaterial map={tex.poster} /></mesh>
       <group position={[5.15, 2.05, 3.3]} rotation={[0, -Math.PI / 2, 0]}>
-        <mesh position={[0, 0, -0.01]}><boxGeometry args={[1.5, 0.98, 0.03]} /><meshToonMaterial color="#6b4a30" /></mesh>
-        <mesh position={[0, 0, 0.01]}><planeGeometry args={[1.4, 0.9]} /><meshToonMaterial map={tex.gabus} /></mesh>
+        <mesh position={[0, 0, -0.01]}><boxGeometry args={[1.5, 0.98, 0.03]} /><meshStandardMaterial color="#6b4a30" /></mesh>
+        <mesh position={[0, 0, 0.01]}><planeGeometry args={[1.4, 0.9]} /><meshStandardMaterial map={tex.gabus} /></mesh>
       </group>
       {/* poster di dinding belakang */}
-      <mesh position={[-1.5, 2.2, 5.47]} rotation={[0, Math.PI, 0]}><planeGeometry args={[0.8, 1.12]} /><meshToonMaterial map={tex.poster2} /></mesh>
+      <mesh position={[-1.5, 2.2, 5.47]} rotation={[0, Math.PI, 0]}><planeGeometry args={[0.8, 1.12]} /><meshStandardMaterial map={tex.poster2} /></mesh>
       {/* lampu gantung */}
       {[[-1.6, -1.2], [1.6, -1.2], [-1.6, 2.2], [1.6, 2.2]].map(([x, z]) => (
         <group key={`${x}${z}`} position={[x, 3.75, z]}>
@@ -264,7 +270,7 @@ const Dekor: React.FC = () => {
 };
 
 const toonCache = new Map<string, THREE.Material>();
-const mtoon = (c: string) => { let m = toonCache.get(c); if (!m) { m = new THREE.MeshToonMaterial({color: c}); toonCache.set(c, m); } return m; };
+const mtoon = (c: string) => { let m = toonCache.get(c); if (!m) { m = new THREE.MeshStandardMaterial({color: c}); toonCache.set(c, m); } return m; };
 
 export type StatusKelas = {
   papan: StatusPapan; tahun: number; stempel: number; tumpukan: number; kartu: number; t: number;
@@ -274,7 +280,7 @@ export type StatusKelas = {
 const Kotak: React.FC<{p: [number, number, number]; s: [number, number, number]; c?: string; m?: THREE.Material; r?: [number, number, number]}> = ({p, s, c, m, r}) => (
   <mesh position={p} scale={s} rotation={r} castShadow receiveShadow material={m}>
     <boxGeometry />
-    {!m && <meshToonMaterial color={c} />}
+    {!m && <meshStandardMaterial color={c} />}
   </mesh>
 );
 
@@ -287,7 +293,7 @@ export const Kelas: React.FC<StatusKelas> = (st) => {
   const kom = useKanvas(700, 440);
   const texDinding = useMemo(() => dinding(), []);
   const lantai = useMemo(() => { const k = st.kayu.clone(); k.wrapS = k.wrapT = THREE.RepeatWrapping; k.repeat.set(5, 5); k.colorSpace = THREE.SRGBColorSpace; k.needsUpdate = true; return k; }, [st.kayu]);
-  const matKayu = useMemo(() => { const k = st.kayu.clone(); k.colorSpace = THREE.SRGBColorSpace; k.needsUpdate = true; return new THREE.MeshToonMaterial({map: k, color: '#e0b98a'}); }, [st.kayu]);
+  const matKayu = useMemo(() => { const k = st.kayu.clone(); k.colorSpace = THREE.SRGBColorSpace; k.needsUpdate = true; return new THREE.MeshStandardMaterial({map: k, color: '#e0b98a'}); }, [st.kayu]);
   gambarPapan(papan.g, st.papan, st.t); papan.tex.needsUpdate = true;
   gambarKalender(kal.g, st.tahun); kal.tex.needsUpdate = true;
   gambarJurnal(jur.g, st.stempel); jur.tex.needsUpdate = true;
@@ -300,13 +306,13 @@ export const Kelas: React.FC<StatusKelas> = (st) => {
   return (
     <group>
       {/* lantai dan dinding */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[12, 12]} /><meshToonMaterial map={lantai} color="#f0d2a8" /></mesh>
-      <mesh position={[0, 2, -4.5]} receiveShadow><planeGeometry args={[12, 4]} /><meshToonMaterial map={matDinding(6)} /></mesh>
-      <mesh position={[5.2, 2, 0]} rotation={[0, -Math.PI / 2, 0]} receiveShadow><planeGeometry args={[12, 4]} /><meshToonMaterial map={matDinding(6)} /></mesh>
-      <mesh position={[0, 2, 5.5]} rotation={[0, Math.PI, 0]}><planeGeometry args={[12, 4]} /><meshToonMaterial map={matDinding(6)} /></mesh>
-      <mesh position={[0, 4, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[12, 12]} /><meshToonMaterial color="#f6efe0" /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[12, 12]} /><meshStandardMaterial map={lantai} color="#f0d2a8" /></mesh>
+      <mesh position={[0, 2, -4.5]} receiveShadow><planeGeometry args={[12, 4]} /><meshStandardMaterial map={matDinding(6)} /></mesh>
+      <mesh position={[5.2, 2, 0]} rotation={[0, -Math.PI / 2, 0]} receiveShadow><planeGeometry args={[12, 4]} /><meshStandardMaterial map={matDinding(6)} /></mesh>
+      <mesh position={[0, 2, 5.5]} rotation={[0, Math.PI, 0]}><planeGeometry args={[12, 4]} /><meshStandardMaterial map={matDinding(6)} /></mesh>
+      <mesh position={[0, 4, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[12, 12]} /><meshStandardMaterial color="#f6efe0" /></mesh>
       {/* dinding kiri dengan jendela terang */}
-      <mesh position={[-5.2, 2, 0]} rotation={[0, Math.PI / 2, 0]} receiveShadow><planeGeometry args={[12, 4]} /><meshToonMaterial map={matDinding(6)} /></mesh>
+      <mesh position={[-5.2, 2, 0]} rotation={[0, Math.PI / 2, 0]} receiveShadow><planeGeometry args={[12, 4]} /><meshStandardMaterial map={matDinding(6)} /></mesh>
       {[-2.6, 0, 2.6].map((z) => (
         <group key={z} position={[-5.17, 2.2, z]} rotation={[0, Math.PI / 2, 0]}>
           <mesh position={[0, 0, 0.01]}><planeGeometry args={[1.8, 1.5]} /><meshBasicMaterial color="#cfeeff" toneMapped={false} /></mesh>
@@ -327,14 +333,14 @@ export const Kelas: React.FC<StatusKelas> = (st) => {
       </group>
       {/* jam dinding */}
       <group position={[2.6, 3.0, -4.44]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.32, 0.32, 0.05, 32]} /><meshToonMaterial color="#222" /></mesh>
-        <mesh position={[0, 0, 0.03]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.28, 0.28, 0.02, 32]} /><meshToonMaterial color="#fff" /></mesh>
+        <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.32, 0.32, 0.05, 32]} /><meshStandardMaterial color="#222" /></mesh>
+        <mesh position={[0, 0, 0.03]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.28, 0.28, 0.02, 32]} /><meshStandardMaterial color="#fff" /></mesh>
         <Kotak p={[0, 0.08, 0.05]} s={[0.025, 0.18, 0.01]} c="#111" />
         <Kotak p={[0.07, 0, 0.05]} s={[0.15, 0.025, 0.01]} c="#111" r={[0, 0, 0.3 + st.t * 0.05]} />
       </group>
       {/* kalender di dinding kanan */}
       <group position={[5.15, 2.0, 1.0]} rotation={[0, -Math.PI / 2, 0]}>
-        <mesh position={[0, 0, 0.02]}><planeGeometry args={[0.8, 1.0]} /><meshToonMaterial map={kal.tex} /></mesh>
+        <mesh position={[0, 0, 0.02]}><planeGeometry args={[0.8, 1.0]} /><meshStandardMaterial map={kal.tex} /></mesh>
         <Kotak p={[0, 0.52, 0.03]} s={[0.84, 0.05, 0.04]} c="#333" />
       </group>
       {/* podium dan mikrofon */}
@@ -342,29 +348,13 @@ export const Kelas: React.FC<StatusKelas> = (st) => {
         <Kotak p={[0, 0.45, 0]} s={[0.75, 0.9, 0.5]} m={matKayu} />
         <Kotak p={[0, 0.93, 0.02]} s={[0.85, 0.06, 0.6]} m={matKayu} r={[-0.2, 0, 0]} />
         <Kotak p={[0, 0.5, 0.26]} s={[0.45, 0.25, 0.02]} c="#2f6b4f" />
-        <mesh position={[0, 1.05, 0.18]} rotation={[0.5, 0, 0]}><cylinderGeometry args={[0.012, 0.012, 0.3, 8]} /><meshToonMaterial color="#222" /></mesh>
-        <mesh position={[0, 1.2, 0.26]}><sphereGeometry args={[0.055, 20, 14]} /><meshToonMaterial color="#3a3a3a" /></mesh>
+        <mesh position={[0, 1.05, 0.18]} rotation={[0.5, 0, 0]}><cylinderGeometry args={[0.012, 0.012, 0.3, 8]} /><meshStandardMaterial color="#222" /></mesh>
+        <mesh position={[0, 1.2, 0.26]}><sphereGeometry args={[0.055, 20, 14]} /><meshStandardMaterial color="#3a3a3a" /></mesh>
       </group>
       {/* meja dosen dengan properti */}
       <group position={[-2.8, 0, -3.3]}>
         <Kotak p={[0, 0.76, 0]} s={[1.8, 0.06, 0.8]} m={matKayu} />
         {[[-0.82, -0.32], [0.82, -0.32], [-0.82, 0.32], [0.82, 0.32]].map(([x, z]) => <Kotak key={`${x}${z}`} p={[x, 0.38, z]} s={[0.06, 0.76, 0.06]} c="#5a3d26" />)}
-        {/* jurnal 2009 */}
-        <mesh position={[0.45, 0.795, 0.05]} rotation={[-Math.PI / 2, 0, 0.12]} receiveShadow><planeGeometry args={[0.42, 0.56]} /><meshToonMaterial map={jur.tex} /></mesh>
-        {/* tumpukan naskah */}
-        {st.tumpukan < 1 && (
-          <group position={[tumpukanX - (-2.8), 0, 0]} rotation={[0, 0, st.tumpukan * 0.6]}>
-            <mesh position={[-0.35, 0.8 + 0.12, 0]} castShadow><boxGeometry args={[0.42, 0.24, 0.56]} /><meshToonMaterial color="#f6f1e6" /></mesh>
-            <mesh position={[-0.35, 0.8 + 0.245, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.42, 0.56]} /><meshToonMaterial map={nas.tex} /></mesh>
-          </group>
-        )}
-        {/* kartu kalimat pertama */}
-        {st.kartu > 0 && (
-          <mesh position={[-0.35, 0.8 + 0.02 + st.kartu * 0.35, 0.05]} rotation={[-Math.PI / 2 + st.kartu * 0.9, 0, 0]}>
-            <planeGeometry args={[0.36, 0.22]} />
-            <meshBasicMaterial map={kar.tex} toneMapped={false} />
-          </mesh>
-        )}
       </group>
       {/* meja dan kursi siswa */}
       {meja.map(([x, z]) => (
@@ -386,12 +376,66 @@ export const Kelas: React.FC<StatusKelas> = (st) => {
   );
 };
 
+
+const useKanvasTex = (w: number, h: number, gambar: (g: CanvasRenderingContext2D) => void, deps: unknown[]) => {
+  const k = useMemo(() => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return {c, g: c.getContext('2d')!, t}; }, [w, h]);
+  useMemo(() => { gambar(k.g); k.t.needsUpdate = true; }, [k, ...deps]); // eslint-disable-line react-hooks/exhaustive-deps
+  return k.t;
+};
+
+/** jurnal 2009 yang dipegang dosen; stempel 0..1 */
+export const JurnalProp: React.FC<{stempel: number}> = ({stempel}) => {
+  const tex = useKanvasTex(600, 800, (g) => gambarJurnal(g, stempel), [Math.round(stempel * 20)]);
+  return (
+    <group rotation={[-0.15, 0, 0]}>
+      <mesh><planeGeometry args={[0.42, 0.56]} /><meshStandardMaterial map={tex} roughness={0.9} side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0, 0, -0.006]}><boxGeometry args={[0.44, 0.58, 0.01]} /><meshStandardMaterial color="#1d2a44" /></mesh>
+    </group>
+  );
+};
+
+/** tumpukan naskah di pelukan; sebar 0..1 membuat lembaran berhamburan */
+export const TumpukanNaskah: React.FC<{sebar: number}> = ({sebar}) => {
+  const tex = useKanvasTex(600, 800, (g) => gambarNaskah(g), []);
+  const lembar = useMemo(() => { let sd = 21; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); return Array.from({length: 10}, () => ({vx: (r() - 0.5) * 2.2, vy: 0.8 + r() * 1.4, vz: 0.4 + r() * 1.2, rx: (r() - 0.5) * 8, rz: (r() - 0.5) * 8, d: r() * 0.15})); }, []);
+  const k = sebar;
+  return (
+    <group position={[0, 0.02, 0.05]}>
+      {k < 0.05 && (
+        <group>
+          <mesh position={[0, 0.16, 0]} castShadow><boxGeometry args={[0.34, 0.42, 0.26]} /><meshStandardMaterial color="#f6f1e6" roughness={0.9} /></mesh>
+          <mesh position={[0, 0.16, 0.131]}><planeGeometry args={[0.3, 0.4]} /><meshStandardMaterial map={tex} roughness={0.9} /></mesh>
+        </group>
+      )}
+      {k >= 0.05 && lembar.map((l, i) => {
+        const tt = Math.max(0, k - l.d) * 1.1;
+        return (
+          <mesh key={i} position={[l.vx * tt, 0.16 + l.vy * tt - 2.2 * tt * tt, l.vz * tt]} rotation={[l.rx * tt - 0.3, 0, l.rz * tt]}>
+            <planeGeometry args={[0.3, 0.4]} /><meshStandardMaterial map={tex} roughness={0.9} side={THREE.DoubleSide} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
+/** kartu KALIMAT PERTAMA yang bercahaya */
+export const KartuProp: React.FC<{nyala: number}> = ({nyala}) => {
+  const tex = useKanvasTex(600, 360, (g) => gambarKartu(g), []);
+  return (
+    <group rotation={[-0.2, 0, 0]} scale={0.9 + 0.1 * nyala}>
+      <mesh><planeGeometry args={[0.36, 0.22]} /><meshBasicMaterial map={tex} toneMapped={false} side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0, 0, -0.01]} scale={1 + 0.15 * nyala}><planeGeometry args={[0.4, 0.26]} /><meshBasicMaterial color="#ffd34d" transparent opacity={0.45 * nyala} toneMapped={false} /></mesh>
+    </group>
+  );
+};
+
 export const PapanKomen: React.FC = () => {
   const kom = useKanvas(700, 440);
   useMemo(() => { gambarPapanKomen(kom.g); kom.tex.needsUpdate = true; }, [kom]);
   return (
     <group position={[0, 0.05, 0]}>
-      <mesh><planeGeometry args={[0.7, 0.44]} /><meshToonMaterial map={kom.tex} side={THREE.DoubleSide} /></mesh>
+      <mesh><planeGeometry args={[0.7, 0.44]} /><meshStandardMaterial map={kom.tex} side={THREE.DoubleSide} /></mesh>
       <mesh position={[0, 0, -0.01]}><planeGeometry args={[0.74, 0.48]} /><meshBasicMaterial color="#141414" /></mesh>
     </group>
   );
@@ -399,7 +443,7 @@ export const PapanKomen: React.FC = () => {
 
 export const Telepon: React.FC<{nyala: number}> = ({nyala}) => (
   <group rotation={[-0.3, 0, 0]}>
-    <mesh castShadow><boxGeometry args={[0.16, 0.3, 0.025]} /><meshToonMaterial color="#1b1b1b" /></mesh>
+    <mesh castShadow><boxGeometry args={[0.16, 0.3, 0.025]} /><meshStandardMaterial color="#1b1b1b" /></mesh>
     <mesh position={[0, 0, 0.014]}><planeGeometry args={[0.14, 0.27]} /><meshBasicMaterial color={nyala > 0 ? '#8fe3ff' : '#25313f'} toneMapped={false} /></mesh>
   </group>
 );

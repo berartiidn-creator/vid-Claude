@@ -2,11 +2,11 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 
-export type Ekspresi = 'netral' | 'gugup' | 'kaget' | 'kosong' | 'lega' | 'yakin' | 'tanya' | 'senyum';
+export type Ekspresi = 'netral' | 'gugup' | 'kaget' | 'kosong' | 'lega' | 'yakin' | 'tanya' | 'senyum' | 'sinis' | 'mikir' | 'semangat' | 'paham';
 export type Rambut = 'firas' | 'poni' | 'samping' | 'panjang' | 'kuncir' | 'keriting' | 'cepak';
 export type Baju = {jenis: 'kaos' | 'hoodie' | 'jaket' | 'flanel'; warna: string; luar?: string; celana: string; garis?: string};
 export type Pose = 'berdiri' | 'duduk' | 'jalan';
-export type Lengan = 'turun' | 'angkat' | 'tunjuk' | 'pegang' | 'dagu' | 'telepon';
+export type Lengan = 'turun' | 'angkat' | 'tunjuk' | 'pegang' | 'dagu' | 'telepon' | 'pinggang' | 'rentang' | 'kepal' | 'garuk' | 'dada' | 'tenang' | 'goyang' | 'tunjukAtas' | 'peluk' | 'kapur';
 
 export type TokohProps = {
   pos: [number, number, number];
@@ -16,6 +16,9 @@ export type TokohProps = {
   rambut: Rambut;
   kacamata?: boolean;
   kedip?: boolean;
+  kumis?: boolean;
+  miring?: number; // kepala miring (radian)
+  pantul?: number; // squash dan stretch badan, -1..1
   pose: Pose;
   fase?: number; // fase langkah (radian)
   ekspresi: Ekspresi;
@@ -29,15 +32,15 @@ export type TokohProps = {
   children?: React.ReactNode; // benda yang dipegang (di depan dada)
 };
 
-const KULIT = '#f4eee4';
+const KULIT = '#f6e8cc';
 const TINTA = '#141414';
 
 // ---------- wajah (tekstur equirect, muka di u = 0.25) ----------
 const cache = new Map<string, THREE.CanvasTexture>();
-export function teksturWajah(ekspresi: Ekspresi, mulut: number, kacamata: boolean, kedip = false): THREE.CanvasTexture {
+export function teksturWajah(ekspresi: Ekspresi, mulut: number, kacamata: boolean, kedip = false, kumis = false): THREE.CanvasTexture {
   const m = Math.round(Math.min(2, Math.max(0, mulut * 2)));
-  const tutup = kedip && ekspresi !== 'lega' && ekspresi !== 'kosong';
-  const key = `${ekspresi}-${m}-${kacamata}-${tutup}`;
+  const tutup = kedip && !['lega', 'kosong', 'sinis', 'semangat'].includes(ekspresi);
+  const key = `${ekspresi}-${m}-${kacamata}-${tutup}-${kumis}`;
   const ada = cache.get(key);
   if (ada) return ada;
   const c = document.createElement('canvas');
@@ -51,50 +54,77 @@ export function teksturWajah(ekspresi: Ekspresi, mulut: number, kacamata: boolea
   const garis = (pts: number[][], w = 6) => { g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
   const busur = (x: number, y: number, r: number, a0: number, a1: number, w = 6) => { g.lineWidth = w; g.beginPath(); g.arc(x, y, r, a0, a1); g.stroke(); };
   const kilau = (x: number, y: number) => { g.fillStyle = '#fff'; oval(x + 3, y - 5, 3, 4); g.fillStyle = TINTA; };
-  // mata dan alis per ekspresi
+  // alis tebal (gaya referensi): [y kiri luar, y kiri dalam, y kanan dalam, y kanan luar]
+  const alis = (yl: number, yi: number, yr: number, yo: number, w = 11) => { garis([[cx - dx - 22, ey + yl], [cx - dx + 16, ey + yi]], w); garis([[cx + dx - 16, ey + yr], [cx + dx + 22, ey + yo]], w); };
+  const mata = (rx = 9, ry = 13, ox = 0, oy = 0) => { oval(cx - dx + ox, ey + oy, rx, ry); oval(cx + dx + ox, ey + oy, rx, ry); kilau(cx - dx + ox, ey + oy); kilau(cx + dx + ox, ey + oy); };
+  const pipi = (a = 0.4) => { g.fillStyle = `rgba(240,130,120,${a})`; oval(cx - dx - 20, ey + 40, 17, 9); oval(cx + dx + 20, ey + 40, 17, 9); g.fillStyle = TINTA; };
+  const keringat = (x: number, y: number, k = 1) => {
+    g.fillStyle = '#7fc6f0'; g.beginPath(); g.moveTo(x, y - 30 * k); g.quadraticCurveTo(x - 12 * k, y, x, y + 6 * k); g.quadraticCurveTo(x + 12 * k, y, x, y - 30 * k); g.fill();
+    g.strokeStyle = TINTA; g.lineWidth = 3; g.stroke(); g.fillStyle = TINTA;
+  };
   switch (ekspresi) {
     case 'kaget':
-      for (const s of [-1, 1]) { g.fillStyle = '#fff'; oval(cx + s * dx, ey, 17, 19); g.lineWidth = 4; g.beginPath(); g.ellipse(cx + s * dx, ey, 17, 19, 0, 0, Math.PI * 2); g.stroke(); g.fillStyle = TINTA; oval(cx + s * dx, ey + 2, 6, 7); }
-      garis([[cx - dx - 18, ey - 42], [cx - dx + 14, ey - 50]]); garis([[cx + dx - 14, ey - 50], [cx + dx + 18, ey - 42]]);
+      for (const sx of [-1, 1]) { g.fillStyle = '#fff'; oval(cx + sx * dx, ey, 17, 19); g.lineWidth = 4; g.beginPath(); g.ellipse(cx + sx * dx, ey, 17, 19, 0, 0, Math.PI * 2); g.stroke(); g.fillStyle = TINTA; oval(cx + sx * dx, ey + 2, 6, 7); }
+      alis(-44, -54, -54, -44); keringat(cx + 108, ey - 30, 0.9);
+      break;
+    case 'paham':
+      for (const sx of [-1, 1]) { g.fillStyle = '#fff'; oval(cx + sx * dx, ey, 15, 17); g.lineWidth = 4; g.beginPath(); g.ellipse(cx + sx * dx, ey, 15, 17, 0, 0, Math.PI * 2); g.stroke(); g.fillStyle = TINTA; oval(cx + sx * dx, ey + 1, 7, 8); kilau(cx + sx * dx, ey + 1); }
+      alis(-40, -50, -50, -40); pipi(0.3);
       break;
     case 'kosong':
       oval(cx - dx, ey, 4, 4); oval(cx + dx, ey, 4, 4);
       break;
     case 'lega':
-      busur(cx - dx, ey + 8, 15, Math.PI * 1.1, Math.PI * 1.9, 6); busur(cx + dx, ey + 8, 15, Math.PI * 1.1, Math.PI * 1.9, 6);
-      g.fillStyle = 'rgba(240,140,140,0.45)'; oval(cx - dx - 18, ey + 34, 16, 8); oval(cx + dx + 18, ey + 34, 16, 8); g.fillStyle = TINTA;
+      busur(cx - dx, ey + 8, 15, Math.PI * 1.1, Math.PI * 1.9, 7); busur(cx + dx, ey + 8, 15, Math.PI * 1.1, Math.PI * 1.9, 7);
+      alis(-26, -32, -32, -26, 9); pipi();
+      break;
+    case 'semangat':
+      busur(cx - dx, ey + 8, 15, Math.PI * 1.1, Math.PI * 1.9, 7); busur(cx + dx, ey + 8, 15, Math.PI * 1.1, Math.PI * 1.9, 7);
+      alis(-40, -46, -46, -40); pipi(0.5);
       break;
     case 'gugup':
-      oval(cx - dx, ey + 2, 8, 11); oval(cx + dx, ey + 2, 8, 11); kilau(cx - dx, ey + 2); kilau(cx + dx, ey + 2);
-      garis([[cx - dx - 18, ey - 26], [cx - dx + 12, ey - 36]]); garis([[cx + dx - 12, ey - 36], [cx + dx + 18, ey - 26]]);
-      // keringat
-      g.fillStyle = '#7fc6f0'; g.beginPath(); g.moveTo(cx + 104, ey - 52); g.quadraticCurveTo(cx + 92, ey - 22, cx + 104, ey - 16); g.quadraticCurveTo(cx + 116, ey - 22, cx + 104, ey - 52); g.fill();
-      g.strokeStyle = TINTA; g.lineWidth = 3; g.stroke(); g.fillStyle = TINTA;
+      mata(8, 11, 0, 2);
+      alis(-24, -38, -38, -24, 10);
+      keringat(cx + 104, ey - 24); keringat(cx - 112, ey - 8, 0.6);
       break;
     case 'tanya':
-      oval(cx - dx, ey, 9, 13); oval(cx + dx, ey, 9, 13); kilau(cx - dx, ey); kilau(cx + dx, ey);
-      garis([[cx - dx - 18, ey - 44], [cx - dx + 14, ey - 50]]); garis([[cx + dx - 14, ey - 30], [cx + dx + 18, ey - 30]]);
+      mata();
+      alis(-44, -54, -32, -32);
+      break;
+    case 'mikir':
+      mata(9, 12, 10, -4);
+      alis(-34, -36, -48, -40);
+      break;
+    case 'sinis':
+      oval(cx - dx, ey + 5, 9, 9); oval(cx + dx, ey + 5, 9, 9);
+      garis([[cx - dx - 17, ey - 4], [cx - dx + 17, ey - 4]], 8); garis([[cx + dx - 17, ey - 4], [cx + dx + 17, ey - 4]], 8);
+      alis(-26, -22, -22, -26);
       break;
     case 'senyum':
       oval(cx - dx, ey + 4, 9, 9); oval(cx + dx, ey + 4, 9, 9);
       garis([[cx - dx - 16, ey - 6], [cx - dx + 16, ey - 6]], 7); garis([[cx + dx - 16, ey - 6], [cx + dx + 16, ey - 6]], 7);
-      garis([[cx - dx - 18, ey - 30], [cx - dx + 14, ey - 28]]); garis([[cx + dx - 14, ey - 28], [cx + dx + 18, ey - 30]]);
+      alis(-30, -28, -28, -30);
       break;
     case 'yakin':
-      oval(cx - dx, ey, 9, 12); oval(cx + dx, ey, 9, 12); kilau(cx - dx, ey); kilau(cx + dx, ey);
-      garis([[cx - dx - 18, ey - 30], [cx - dx + 14, ey - 34]]); garis([[cx + dx - 14, ey - 34], [cx + dx + 18, ey - 30]]);
+      mata(9, 12);
+      alis(-30, -36, -36, -30);
       break;
     default:
-      oval(cx - dx, ey, 9, 13); oval(cx + dx, ey, 9, 13); kilau(cx - dx, ey); kilau(cx + dx, ey);
-      garis([[cx - dx - 16, ey - 32], [cx - dx + 14, ey - 34]]); garis([[cx + dx - 14, ey - 34], [cx + dx + 16, ey - 32]]);
+      mata();
+      alis(-32, -36, -36, -32);
   }
   if (tutup) {
-    g.fillStyle = KULIT; g.fillRect(cx - dx - 32, ey - 30, 64, 52); g.fillRect(cx + dx - 32, ey - 30, 64, 52);
-    garis([[cx - dx - 14, ey + 2], [cx - dx + 14, ey + 2]], 6); garis([[cx + dx - 14, ey + 2], [cx + dx + 14, ey + 2]], 6);
+    g.fillStyle = KULIT; g.fillRect(cx - dx - 32, ey - 24, 64, 46); g.fillRect(cx + dx - 32, ey - 24, 64, 46);
+    garis([[cx - dx - 14, ey + 2], [cx - dx + 14, ey + 2]], 7); garis([[cx + dx - 14, ey + 2], [cx + dx + 14, ey + 2]], 7);
   }
   if (kacamata) {
-    g.lineWidth = 5; for (const s of [-1, 1]) { g.beginPath(); g.arc(cx + s * dx, ey, 27, 0, Math.PI * 2); g.stroke(); }
+    g.lineWidth = 5; for (const sx of [-1, 1]) { g.beginPath(); g.arc(cx + sx * dx, ey, 27, 0, Math.PI * 2); g.stroke(); }
     garis([[cx - dx + 27, ey - 4], [cx + dx - 27, ey - 4]], 5);
+  }
+  if (kumis) {
+    g.fillStyle = '#d9d4cc'; g.strokeStyle = TINTA; g.lineWidth = 4;
+    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(cx + sx * 20, 276, 24, 10, sx * 0.25, 0, Math.PI * 2); g.fill(); g.stroke(); }
+    g.fillStyle = TINTA;
   }
   // mulut
   const my = 300;
@@ -105,11 +135,13 @@ export function teksturWajah(ekspresi: Ekspresi, mulut: number, kacamata: boolea
   } else {
     switch (ekspresi) {
       case 'kaget': g.fillStyle = '#3a1414'; oval(cx, my, 11, 15); g.fillStyle = TINTA; break;
+      case 'paham': g.fillStyle = '#3a1414'; oval(cx, my + 2, 9, 9); g.fillStyle = TINTA; break;
       case 'gugup': garis([[cx - 24, my], [cx - 12, my - 6], [cx, my], [cx + 12, my - 6], [cx + 24, my]], 5); break;
       case 'kosong': garis([[cx - 10, my], [cx + 10, my]], 5); break;
-      case 'lega': g.fillStyle = '#3a1414'; g.beginPath(); g.moveTo(cx - 30, my - 8); g.quadraticCurveTo(cx, my + 34, cx + 30, my - 8); g.closePath(); g.fill(); g.fillStyle = TINTA; break;
-      case 'senyum': busur(cx + 6, my - 26, 26, Math.PI * 0.25, Math.PI * 0.75, 6); break;
+      case 'lega': case 'semangat': g.fillStyle = '#3a1414'; g.beginPath(); g.moveTo(cx - 32, my - 8); g.quadraticCurveTo(cx, my + 38, cx + 32, my - 8); g.closePath(); g.fill(); g.fillStyle = '#d9666f'; oval(cx, my + 12, 12, 6); g.fillStyle = TINTA; break;
+      case 'senyum': case 'sinis': busur(cx + 8, my - 26, 26, Math.PI * 0.25, Math.PI * 0.72, 6); break;
       case 'tanya': garis([[cx - 14, my], [cx + 14, my - 3]], 5); break;
+      case 'mikir': garis([[cx - 12, my + 2], [cx + 14, my - 4]], 5); break;
       case 'yakin': busur(cx, my - 30, 30, Math.PI * 0.25, Math.PI * 0.75, 6); break;
       default: busur(cx, my - 24, 22, Math.PI * 0.3, Math.PI * 0.7, 6);
     }
@@ -144,11 +176,11 @@ const geo = {
   kancing: new THREE.SphereGeometry(0.012, 8, 6),
 };
 const TUTUP = {pendek: geo.tutup(1.22), sedang: geo.tutup(1.32), panjang: geo.tutup(1.42)};
-const hitam = new THREE.MeshToonMaterial({color: TINTA});
+const hitam = new THREE.MeshStandardMaterial({color: TINTA, roughness: 0.6});
 const garisLuar = new THREE.MeshBasicMaterial({color: TINTA, side: THREE.BackSide});
-const matKulit = new THREE.MeshToonMaterial({color: KULIT});
+const matKulit = new THREE.MeshStandardMaterial({color: KULIT, roughness: 0.65});
 const toon = new Map<string, THREE.Material>();
-const mt = (c: string) => { let m = toon.get(c); if (!m) { m = new THREE.MeshToonMaterial({color: c}); toon.set(c, m); } return m; };
+const mt = (c: string) => { let m = toon.get(c); if (!m) { m = new THREE.MeshStandardMaterial({color: c, roughness: 0.72}); toon.set(c, m); } return m; };
 const gelap = (hex: string, k = 0.72) => { const c = new THREE.Color(hex); c.multiplyScalar(k); return `#${c.getHexString()}`; };
 
 // motif kotak-kotak flanel
@@ -165,7 +197,7 @@ const matFlanel = (dasar: string, garis: string) => {
     g.globalAlpha = 0.35; g.fillStyle = '#ffffff';
     for (let i = 30; i < 256; i += 64) { g.fillRect(i, 0, 4, 256); g.fillRect(0, i, 256, 4); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 2);
-    m = new THREE.MeshToonMaterial({map: t}); kotak.set(key, m);
+    m = new THREE.MeshStandardMaterial({map: t, roughness: 0.8}); kotak.set(key, m);
   }
   return m;
 };
@@ -280,9 +312,11 @@ const RambutMesh: React.FC<{jenis: Rambut; m: THREE.Material}> = ({jenis, m}) =>
   }
 };
 
-// sudut lengan (dari bahu): [maju, keluar] dalam radian, panjang 0.42
-const SUDUT: Record<Lengan, [number, number]> = {
-  turun: [0.05, 0.18], angkat: [0.2, 2.6], tunjuk: [1.45, 0.25], pegang: [1.15, -0.15], dagu: [2.3, -0.35], telepon: [1.9, -0.05],
+// arah lengan dari bahu (x dikali sisi: -1 kanan tokoh, +1 kiri tokoh), panjang 0.42
+const ARAH: Record<Lengan, [number, number, number]> = {
+  turun: [0.18, -0.98, 0.05], angkat: [0.35, 0.94, 0.1], tunjuk: [0.25, -0.05, 0.97], pegang: [-0.15, -0.4, 0.9], dagu: [-0.35, 0.55, 0.75],
+  telepon: [-0.05, 0.33, 0.94], pinggang: [0.8, -0.6, -0.05], rentang: [0.95, -0.12, 0.28], kepal: [0.22, 0.95, 0.22], garuk: [0.32, 0.94, -0.05],
+  dada: [-0.6, 0.05, 0.8], tenang: [0.45, -0.38, 0.81], goyang: [0.15, 0.62, 0.77], tunjukAtas: [0.12, 0.86, 0.5], peluk: [-0.3, -0.2, 0.93], kapur: [0.6, 0.45, 0.66],
 };
 
 export const Tokoh: React.FC<TokohProps> = (p) => {
@@ -291,8 +325,8 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
   const matLuar = mt(b.luar || b.warna);
   const matCelana = mt(b.celana);
   const matRambut = mt(p.warnaRambut);
-  const wajah = teksturWajah(p.ekspresi, p.mulut || 0, !!p.kacamata, !!p.kedip);
-  const matWajah = useMemo(() => new THREE.MeshToonMaterial({map: wajah}), [wajah]);
+  const wajah = teksturWajah(p.ekspresi, p.mulut || 0, !!p.kacamata, !!p.kedip, !!p.kumis);
+  const matWajah = useMemo(() => new THREE.MeshStandardMaterial({map: wajah, roughness: 0.6}), [wajah]);
   const fase = p.fase || 0;
   const duduk = p.pose === 'duduk';
   const jalan = p.pose === 'jalan';
@@ -322,13 +356,11 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
   const panjangLenganBaju = b.jenis === 'kaos' ? 0.13 : b.jenis === 'flanel' ? 0.24 : 0.33;
   const matLenganBaju = b.jenis === 'kaos' || b.jenis === 'flanel' ? matBaju : matLuar;
   const lengan = (s: number, jenis: Lengan) => {
-    const [maju, keluar] = SUDUT[jenis];
+    const [ax, ay0, az] = ARAH[jenis];
     const ay = jalan && jenis === 'turun' ? -s * ayun * 0.6 : 0;
     const L = 0.42;
-    const dir = new THREE.Vector3(s * Math.sin(keluar), -Math.cos(keluar) * Math.cos(maju + ay), Math.sin(maju + ay) * Math.cos(keluar * 0.5));
-    if (jenis === 'angkat') dir.set(s * 0.35, 0.94, 0.1);
-    if (jenis === 'dagu') dir.set(-s * 0.35, 0.55, 0.75);
-    dir.normalize();
+    const goyang = jenis === 'goyang' ? Math.sin(fase * 3.5) * 0.35 : 0;
+    const dir = new THREE.Vector3(s * ax + goyang, ay0, az + ay).normalize();
     const a: [number, number, number] = [s * 0.19, bahuY, 0.02];
     const e: [number, number, number] = [a[0] + dir.x * L, a[1] + dir.y * L, a[2] + dir.z * L];
     const lb: [number, number, number] = [a[0] + dir.x * panjangLenganBaju, a[1] + dir.y * panjangLenganBaju, a[2] + dir.z * panjangLenganBaju];
@@ -337,7 +369,7 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
         <Stik a={a} b={e} r={0.85} />
         <Stik a={[a[0] - dir.x * 0.03, a[1] - dir.y * 0.03, a[2] - dir.z * 0.03]} b={lb} g={geo.lengan} m={matLenganBaju} garis />
         <mesh geometry={geo.tangan} material={matKulit} position={e} />
-        <Garis g={geo.tangan} pos={e} s={1.18} />
+        <Garis g={geo.tangan} pos={e} s={1.12} />
       </group>
     );
   };
@@ -346,10 +378,10 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
   return (
     <group position={[p.pos[0] + gx, p.pos[1], p.pos[2] + gz]} rotation={[0, p.rotY, 0]}>
       {kaki}
-      <group position={[0, y0, 0]} scale={sz}>
+      <group position={[0, y0, 0]} scale={[sz[0] * (1 - (p.pantul || 0) * 0.5), sz[1] * (1 + (p.pantul || 0)), sz[2] * (1 - (p.pantul || 0) * 0.5)]}>
         <mesh geometry={geo.celana} material={matCelana} castShadow receiveShadow />
         <mesh geometry={geo.baju} material={matBaju} castShadow receiveShadow />
-        <Garis g={geo.badan} s={1.05} />
+        <Garis g={geo.badan} s={1.032} />
         {/* ikat pinggang */}
         <mesh material={mt('#2a2a2a')} position={[0, 0.24, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.236, 0.012, 6, 40]} /></mesh>
         {/* kerah */}
@@ -374,9 +406,9 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
       </group>
       {lengan(-1, p.lenganKiri || 'turun')}
       {lengan(1, p.lenganKanan || 'turun')}
-      <group position={[0, hY, 0.02]} rotation={[p.angguk || 0, p.tolehY || 0, 0]}>
+      <group position={[0, hY + (p.pantul || 0) * 0.06, 0.02]} rotation={[p.angguk || 0, p.tolehY || 0, p.miring || 0]}>
         <mesh geometry={geo.kepala} material={matWajah} castShadow />
-        <Garis g={geo.kepala} s={1.04} />
+        <Garis g={geo.kepala} s={1.028} />
         <RambutMesh jenis={p.rambut} m={matRambut} />
       </group>
       <group position={[0, bahuY - 0.05, 0.42]}>{p.children}</group>
