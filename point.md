@@ -10,6 +10,8 @@ Terakhir diperbarui: 1 Desember 2026.
 
 ## 1. Aturan tetap
 
+- Memotong jeda VO hanya di sunyi murni berdasarkan energi audio, jangan berdasarkan waktu kata dari transkripsi. Selalu bandingkan detik bersuara sebelum dan sesudah.
+
 - Balas dalam bahasa Indonesia.
 - Jangan pakai em dash dan simbol "&" di teks yang terlihat.
 - Jangan mengarang data, angka, testimoni, atau klien. Klaim yang belum terverifikasi harus ditandai.
@@ -79,6 +81,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 1 Desember 2026
 
+- **EP 01 v5 (masukan Firas: suara "1999" hilang sebagian).** Penyebab: jeda dipotong berdasarkan waktu kata dari transkripsi, padahal transkripsi salah menaruh akhir "1999" (diucapkan 0,1 sampai 2,7 detik, terbaca selesai 1,1). Potongan v3 dan v4 memakan 1,35 detik "1999" plus 9 ujung kata lain. Aturan baru: VO hanya dipotong di sunyi murni menurut energi audio (di bawah -50 dBFS), lalu dicek detik bersuara sebelum dan sesudah sama (50,00 lawan 49,99) dan semua 532 frame bicara terdengar di file akhir. VO kini praktis tempo asli, 63,8 detik. Detak pembuka dipelankan. Preview `out/preview-reels.mp4` lolos check.py reels 13/13 (peringatan: resolusi preview, subtitle opsional), -14,1 LUFS.
 - **EP 01 v4 (masukan Firas: kecepatan, noise).** Atempo 1,1x dibatalkan; VO tempo asli, jeda dirapatkan wajar (antar kata 0,26, koma 0,34, titik 0,45, "kosong." 0,75 detik), 61 detik, 117 kata per menit. Diagnosa noise (ffmpeg-skill): VO ElevenLabs bersih (-86 dBFS di jeda); sumbernya room tone `ruang.wav` (desis rendah terus-menerus) yang diangkat loudnorm satu tahap. Perbaikan: room tone dibuang, musik ducking 50% saat VO, detak jantung -40%, shaker musik dikurangi, loudness dua tahap linear lewat `loudness.py` (-14,3 LUFS, -1,4 dBTP). check.py reels: format piksel yuvj420p harus diekspor ulang dengan `export.py --preset reels` saat final.
 - **EP 01 v3 (setelah penilaian kritis).** VO Nathan dirapatkan (jeda dipotong, 6,8 detik) dan dipercepat 1,1x: 64,5 jadi 52,5 detik, kata kedua di detik 1,3 (sebelumnya 3,1). Frame pertama: wajah kaget 0,5 detik plus kartu hook "1999 · DIUKUR 3 KALI / KAPAN KAMU PALING GUGUP?" sampai "Kamu mungkin". Shot reaksi tokoh (kamu-mikir) di "Jadi, bagian terberat itu" menambal lubang tengah. Sampul utama v3: label KAPAN KAMU PALING GUGUP?, judul BUKAN, pil "saat kamu bicara", mic, panel hijau (jawaban ditahan). Caption v2: frasa "cara mengatasi gugup saat presentasi", nama peneliti lengkap, tanpa janji "2 menit". VO asli v2 di `public/ep01/vo/arsip/vo_v2_asli.mp3`. Preview 54,1 detik dikirim, menunggu "render final".
 - **Sampul dan caption EP 01.** Sampul: wajah kaget saat dipanggil, logo DI BALIK MIC, label PENELITIAN 1999, judul GUGUP kuning, pil oranye "Paling parah justru SEBELUM kamu bicara" (komposisi `Sampul` di `ep01-video/src/Sampul.tsx`). Caption job A (Reels sudah membawa hook), baris pertama ajakan komen PERTAMA, 4 hashtag, kata kunci pencarian gugup presentasi, grogi, public speaking. File: `berarti-ig/di-balik-mic/ep01-caption.md`.
