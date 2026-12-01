@@ -337,10 +337,10 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
   }
   // jantung berdebar di dada
   if (s.nama === 'dada') {
-    const p0 = proyek(cam, [2.0, 1.02, -3.4]); const p = {x: p0.x + 30, y: p0.y + 40};
+    const p0 = proyek(cam, [2.0, 1.02, -3.4]); const p = {x: p0.x + 30, y: 1335};
     const fase = ((t - T.jantung) * 128) / 60;
     const pul = Math.exp(-Math.pow(((fase % 1) - 0.08) / 0.07, 2)) + 0.6 * Math.exp(-Math.pow(((fase % 1) - 0.3) / 0.07, 2));
-    const sc = 2.3 * (1 + 0.22 * pul) * outBack(prog(t, T.jantung - 0.1, T.jantung + 0.2));
+    const sc = 1.9 * (1 + 0.22 * pul) * outBack(prog(t, T.jantung - 0.1, T.jantung + 0.2));
     const cincin: React.ReactNode[] = [];
     for (let i = 0; i < 4; i++) { const tb = T.jantung + i * (60 / 128); const kk = (t - tb) / 0.6; if (kk > 0 && kk < 1) cincin.push(<circle key={i} cx={p.x} cy={p.y} r={110 + 140 * kk} fill="none" stroke="#ff6b6b" strokeWidth={10 * (1 - kk)} opacity={1 - kk} />); }
     el.push(
@@ -392,9 +392,9 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     const k = outBack(prog(t, T.lewat, T.lewat + 0.25));
     el.push(
       <g key="lewat" transform={`translate(${W / 2} 330) scale(${k})`}>
-        <rect x={-210} y={-62} width={420} height={124} rx={62} fill="#2fb35a" stroke="#111" strokeWidth={8} />
-        <path d="M-150,0 l35,35 l70,-75" fill="none" stroke="#fff" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" />
-        <text x={40} y={24} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={70} fill="#fff">LEWAT</text>
+        <rect x={-250} y={-62} width={500} height={124} rx={62} fill="#2fb35a" stroke="#111" strokeWidth={8} />
+        <path d="M-200,0 l32,32 l64,-70" fill="none" stroke="#fff" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" />
+        <text x={55} y={24} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={70} fill="#fff">LEWAT</text>
       </g>,
     );
   }
