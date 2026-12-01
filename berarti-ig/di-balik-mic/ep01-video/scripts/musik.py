@@ -6,7 +6,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SR = 44100
-DUR = 64.0
+DUR = 67.0
 BPM = 100
 BEAT = 60 / BPM
 rng = np.random.default_rng(5)
@@ -14,7 +14,7 @@ W = json.load(open(ROOT / 'scripts' / 'words.json'))
 def w(kata, ke=1):
     hits = [x['s'] for x in W if ''.join(c for c in x['w'].lower() if c.isalnum() or c == '-') == kata]
     return hits[ke - 1]
-T_BUKAN0, T_BALIK, T_KOSONG, T_LALU, T_PERTAMAMU, T_END = w('ternyata') - 0.1, w('balik') - 0.2, w('kosong') - 0.25, w('lalu') - 0.05, w('pertamamu') - 0.05, 61.3
+T_BUKAN0, T_BALIK, T_KOSONG, T_LALU, T_PERTAMAMU, T_END = w('ternyata') - 0.1, w('balik') - 0.2, w('kosong') - 0.25, w('lalu') - 0.05, w('pertamamu') - 0.05, 64.6
 
 n = int(SR * DUR)
 mix = np.zeros(n)

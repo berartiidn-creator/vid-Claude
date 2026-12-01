@@ -87,7 +87,7 @@ write('tepuk.wav', y)
 t = np.arange(int(SR * 1.8)) / SR
 write('dengung.wav', (np.sin(2 * np.pi * 3100 * t) * 0.5 + np.sin(2 * np.pi * 3170 * t) * 0.3) * np.minimum(1, t / 0.4) * np.minimum(1, (1.8 - t) / 0.6))
 # suasana kelas: room tone + gumaman jauh
-n = int(SR * 64); x = rng.normal(0, 1, n)
+n = int(SR * 68); x = rng.normal(0, 1, n)
 tone = lowpass(x, 400) * 0.6
 mur = lowpass(rng.normal(0, 1, n), 700) - lowpass(rng.normal(0, 1, n), 200)
 modl = lowpass((rng.random(n) < 0.0006).astype(float), 3) * 300
