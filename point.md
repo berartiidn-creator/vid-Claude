@@ -68,7 +68,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 1. Durasi VO ekspresif 66,7 detik: tetap, atau dipangkas ke sekitar 58 detik? Caranya: tahun 1999 tidak diucapkan, jeda dikurangi, tempo dipercepat 5 persen.
 2. Suara mana yang dipakai: kloning Firas (`vo-v2-saya` atau `vo-v2-ekspresif`), Firas dari ElevenLabs IVC (`vo-v2`), atau Nuha (`vo-v2-nuha`)? Untuk suara Nuha, perlu izin pemilik suaranya.
 3. Bagian 11 blueprint (rencana 30 hari) perlu diperbarui ke urutan "konten dulu"?
-4. EP 01 GUGUP: video sudah dirender (`berarti-ig/di-balik-mic/ep01-video/out/video.mp4`). Perlu review Firas: gaya, tempo, dan apakah tokoh perlu dibuat lebih mirip referensi.
+4. EP 01 GUGUP: preview setengah resolusi sudah ada (`berarti-ig/di-balik-mic/ep01-video/out/preview.mp4`). Menunggu review Firas, lalu render final 1080x1920.
 5. Nama dan handle Di Balik Mic belum dicek ketersediaannya di IG dan YouTube.
 6. Higgsfield: kunci API masih ditolak (401). Mau perbaiki kunci atau pakai aplikasi webnya?
 7. Hal lama yang belum dijawab: PIC EP28, desainer Canva untuk e-book, LYNK_URL, Paket Sidang.
@@ -79,6 +79,13 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 1 Desember 2026
 
+- **Polesan rasa, suara, dan detail EP 01 (masukan Firas: detail masih ada yang miss, tambah suara jantung berdebar).**
+  - Suara jantung (lub-dub) mulai saat tokoh berjalan ke podium, makin cepat (96 ke 118 bpm), puncak 132 bpm di "jantung" sampai "kepala kosong", lalu melambat ke 62 bpm saat lega. Layar ikut berdenyut, ada vinyet merah di shot dada.
+  - Guncangan kamera di momen kejut: BUKAN, dipanggil, semuanya, habituasi, kalimat pertama.
+  - SFX baru disintesis sendiri (tanpa pop dan whip): halaman kalender berbalik, ding, kilau, notif DM, kertas berhamburan, tepuk tangan kecil, dengung saat kepala kosong, room tone kelas.
+  - Musik latar orisinal (marimba, bas, shaker, glockenspiel) mengikuti alur: penasaran, tegang, groove, hening total saat kepala kosong, pelan naik, cerah di kalimat pertama. File `scripts/musik.py`.
+  - Visual: kapur bergerak di ujung kurva saat grafik digambar, halaman kalender terlipat mengikuti posisi kalender 3D dengan angka tahun lama, stempel BUKAN diturunkan supaya tidak menutup wajah.
+  - Preview setengah resolusi dirender ulang ke `ep01-video/out/preview.mp4`.
 - **Kenapa kurang seperti referensi (diagnosis).** Tempo potongan sudah setara (1,85 dtk/shot, referensi 1,8 sampai 2,6). Yang kurang: (1) akting tokoh, referensi ganti ekspresi dan gestur hampir per kata, kita nyaris diam; (2) cerita lewat tokoh dan interaksi, kita terlalu banyak shot papan tanpa tokoh; (3) render dunia (tekstur nyata, cahaya terang, blur latar); (4) desain tokoh (outline tipis, kulit hangat, alis tebal, ciri khas); (5) variasi sudut kamera.
 - **Penyempurnaan visual EP 01 (dikerjakan).** Akting per kata (ketukan ekspresi dan gestur, efek memantul, kepala miring), ekspresi baru (sinis, mikir, semangat, paham), pose tangan baru (garuk, rentang, kepal, goyang, peluk, kapur, dll.), dosen berkumis dan menggambar di papan, dosen memegang jurnal 2009, tokoh memeluk tumpukan naskah yang berhamburan lalu memegang kartu bercahaya, siswa menoleh saat tokoh dipanggil dan mengangguk saat ia bicara, garis kejut dan bola lampu ide, material halus (bukan toon), kulit hangat, outline tipis, alis tebal, dinding plester, blur latar (depth of field) dan vinyet, sudut rendah dan miring (dutch), caption lebih kecil. 31 shot.
 - **Rambut tokoh utama mengikuti karakter Firas** (rig `berarti-reels/template/public/rig3`): hitam tebal, belahan di satu sisi, volume naik dan disisir menyamping, helai ikal di dahi, sisi pendek, dengan outline hitam. Preview baru: `ep01-video/out/preview.mp4`.

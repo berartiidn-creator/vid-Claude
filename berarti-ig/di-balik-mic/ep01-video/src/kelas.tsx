@@ -21,7 +21,7 @@ export const X_MULAI = 0.63;
 export const U_PUNCAK = 0.55;
 export const TITIK_NOMOR: [number, number, string][] = [[0.3, 0.4, 'DIPANGGIL'], [0.44, 0.6, 'JALAN'], [0.6, 0.86, 'SEBELUM MULAI'], [0.84, 0.42, 'SETELAH MULAI']];
 
-const catmull = (pts: [number, number][], u: number): [number, number] => {
+export const catmull = (pts: [number, number][], u: number): [number, number] => {
   const n = pts.length - 1, f = Math.min(n - 1e-6, Math.max(0, u * n)), i = Math.floor(f), t = f - i;
   const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n, i + 2)];
   const c = (a: number, b: number, cc: number, d: number) => 0.5 * (2 * b + (-a + cc) * t + (2 * a - 5 * b + 4 * cc - d) * t * t + (-a + 3 * b - 3 * cc + d) * t * t * t);

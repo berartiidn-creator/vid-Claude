@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import WORDS from '../scripts/words.json';
 import ENV from '../scripts/env.json';
 import {Tokoh, Ekspresi, Lengan, Pose, Rambut, Baju} from './tokoh';
-import {Kelas, PapanKomen, Telepon, StatusPapan, JurnalProp, TumpukanNaskah, KartuProp} from './kelas';
+import {Kelas, PapanKomen, Telepon, StatusPapan, JurnalProp, TumpukanNaskah, KartuProp, KURVA, U_PUNCAK, catmull} from './kelas';
 import {EffectComposer, DepthOfField, Vignette} from '@react-three/postprocessing';
 
 export const FPS = 24, W = 1080, H = 1920;
@@ -389,7 +389,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     const k = prog(t, T.bukan1, T.bukan1 + 4 / FPS);
     const sc = lerp(2.2, 1, ease(k)), goyang = k < 1 ? 0 : Math.sin((t - T.bukan1) * 60) * 4 * Math.max(0, 1 - (t - T.bukan1) * 4);
     el.push(
-      <g key="stempel" transform={`translate(${W / 2 + goyang} 640) rotate(-9) scale(${sc})`} opacity={clamp(k * 2)}>
+      <g key="stempel" transform={`translate(${W / 2 + goyang} 1000) rotate(-9) scale(${sc * 0.9})`} opacity={clamp(k * 2)}>
         <rect x={-290} y={-95} width={580} height={190} rx={18} fill="#fff4ef" stroke="#d23b2f" strokeWidth={14} />
         <text x={0} y={42} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={128} fill="#d23b2f">BUKAN!</text>
       </g>,
@@ -547,6 +547,51 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
       </g>,
     );
   }
+  // kapur di ujung garis saat dosen menggambar
+  {
+    const st = papanAt(t);
+    let u = -1;
+    if (s.nama === 'papan-dosen' && st.naik > 0 && st.naik < 1) u = U_PUNCAK * (0.5 * st.naik + 0.5 * (st.naik));
+    if (s.nama === 'papan-dosen' && st.naik > 0 && st.naik < 1) u = U_PUNCAK * ease(prog(t, T.gugup2, T.sebelum1));
+    if (s.nama === 'papan-turun' && st.turun > 0 && st.turun < 1) u = U_PUNCAK + (1 - U_PUNCAK) * st.turun;
+    if (u >= 0) {
+      const p = proyek(cam, papanKeDunia(u));
+      const debu: React.ReactNode[] = [];
+      for (let i = 0; i < 5; i++) { const a = t * 9 + i * 1.3; debu.push(<circle key={i} cx={p.x + Math.cos(a) * (10 + i * 5)} cy={p.y + 10 + ((t * 60 + i * 17) % 40)} r={2.5} fill="#fff" opacity={0.6} />); }
+      el.push(<g key="kapur">{debu}<g transform={`translate(${p.x} ${p.y}) rotate(-35)`}><rect x={-6} y={-46} width={14} height={50} rx={5} fill="#fafafa" stroke="#555" strokeWidth={2} /></g></g>);
+    }
+  }
+  // halaman kalender berbalik saat tahun berputar
+  if (s.nama === 'kalender' && t > 0.15 && t < 1.5) {
+    const fase = ((t - 0.15) % 0.14) / 0.14;
+    const lipat = Math.max(0.02, 1 - fase);
+    // sudut kertas kalender di dunia: bidang 0.8 x 1.0 di x 5.13, menghadap kamera
+    const [tl, tr, bl, br] = ([[5.12, 2.5, 0.6], [5.12, 2.5, 1.4], [5.12, 1.5, 0.6], [5.12, 1.5, 1.4]] as V3[]).map((v) => proyek(cam, v));
+    const lp = (a: {x: number; y: number}, b: {x: number; y: number}, k: number) => ({x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k});
+    const kiri = lp(tl, bl, lipat), kanan = lp(tr, br, lipat);
+    const hk = lp(tl, bl, Math.min(lipat, 0.234)), hn = lp(tr, br, Math.min(lipat, 0.234));
+    const poly = (q: {x: number; y: number}[]) => q.map((o) => `${o.x.toFixed(1)},${o.y.toFixed(1)}`).join(' ');
+    el.push(
+      <g key="halaman">
+        <polygon points={poly([tl, tr, kanan, kiri])} fill="#fbf7ef" stroke="#b8b0a2" strokeWidth={3} />
+        <polygon points={poly([tl, tr, hn, hk])} fill="#c8372d" />
+        {lipat > 0.5 && (() => {
+          // angka tahun lama di halaman yang sedang terlipat (posisi kanvas 290/640)
+          const kT = 290 / 640 / lipat;
+          const ki = lp(tl, bl, 290 / 640), ka = lp(tr, br, 290 / 640);
+          const c = lp(lp(tl, tr, 0.5), lp(bl, br, 0.5), 290 / 640 * lipat);
+          const lebar = Math.hypot(ka.x - ki.x, ka.y - ki.y);
+          const thn = Math.round(lerp(2026, 1999, ease(prog(t - 0.14, 0.15, 1.45))));
+          const ch = lp(lp(tl, tr, 0.5), lp(bl, br, 0.5), 95 / 640 * lipat);
+          return kT <= 1 ? <><text x={ch.x} y={ch.y} fontSize={lebar * 0.105} fontWeight={800} fontFamily="Inter, sans-serif" textAnchor="middle" dominantBaseline="middle" fill="#fff"
+            transform={`translate(${ch.x} ${ch.y}) scale(1 ${lipat.toFixed(3)}) translate(${-ch.x} ${-ch.y})`}>TAHUN</text><text x={c.x} y={c.y} fontSize={lebar * 0.33} fontWeight={900} fontFamily="Inter, sans-serif" textAnchor="middle" dominantBaseline="middle" fill="#1b1b1b"
+            transform={`translate(${c.x} ${c.y}) scale(1 ${lipat.toFixed(3)}) translate(${-c.x} ${-c.y})`}>{thn}</text></> : null;
+        })()}
+        <polygon points={poly([tl, tr, kanan, kiri])} fill="#000" opacity={0.2 * fase} />
+        <polygon points={poly([kiri, kanan, lp(kanan, br, 0.04), lp(kiri, bl, 0.04)])} fill="#000" opacity={0.25} />
+      </g>,
+    );
+  }
   // kilatan putih
   const kilat = [T.balik + 0.38, T.sebelum1, T.pertamamu].map((tf) => { const fr = (t - tf) * FPS; return fr < 0 || fr >= 5 ? 0 : fr < 1 ? 0.9 : 0.9 * Math.pow(1 - (fr - 1) / 4, 1.5); }).reduce((a, b) => Math.max(a, b), 0);
   return (
@@ -558,36 +603,73 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
   );
 };
 
+// ---------- detak jantung: tempo naik saat berjalan, kencang di 'jantung berdebar', melambat di 'kepala kosong' ----------
+const DETAK: {t: number; v: number}[] = (() => {
+  const out: {t: number; v: number}[] = [];
+  let t = T.badan - 0.3;
+  while (t < T.lalu - 0.2) {
+    const bpm = t < T.jantung - 0.15 ? lerp(96, 118, prog(t, T.badan, T.jantung)) : t < T.kepala ? 132 : lerp(110, 62, prog(t, T.kepala, T.lalu));
+    const v = t < T.jantung - 0.15 ? lerp(0.35, 0.6, prog(t, T.badan, T.jantung)) : t < T.kepala ? 1.0 : lerp(0.85, 0.5, prog(t, T.kepala, T.lalu));
+    out.push({t, v});
+    t += 60 / bpm;
+  }
+  return out;
+})();
+const denyutLayar = (t: number) => {
+  let d = 0;
+  for (const b of DETAK) { const x = t - b.t; if (x >= 0 && x < 0.35) d = Math.max(d, b.v * (Math.exp(-x * 14) + 0.5 * Math.exp(-Math.pow((x - 0.19) * 18, 2)))); }
+  return d;
+};
+// guncangan kamera saat kaget dan hentakan stempel
+const GUNCANG: {t: number; a: number}[] = [
+  {t: T.bukan1, a: 14}, {t: T.dipanggil, a: 10}, {t: T.semuanya, a: 9}, {t: T.habituasi, a: 8}, {t: T.sebelum1, a: 6}, {t: T.pertamamu, a: 6},
+];
+const guncang = (t: number) => {
+  let x = 0, y = 0;
+  for (const g of GUNCANG) { const d = t - g.t; if (d >= 0 && d < 0.4) { const k = g.a * Math.exp(-d * 9); x += k * Math.sin(d * 83); y += k * Math.cos(d * 71); } }
+  return {x, y};
+};
+// titik ujung kapur di papan (koordinat dunia)
+const papanKeDunia = (u: number): V3 => {
+  const [x, y] = catmull(KURVA, u);
+  const CW = 1536, CH = 768, X0 = CW * 0.355, X1 = CW * 0.665, Y0 = CH - 120, Y1 = 110;
+  const cx = X0 + x * (X1 - X0), cy = Y0 - y * (Y0 - Y1);
+  return [-0.6 + (cx / CW - 0.5) * 3.7, 2.15 + (0.5 - cy / CH) * 1.8, -4.42];
+};
+
 // ---------- audio ----------
 type Sfx = {t: number; f: string; v: number};
 const sfx: Sfx[] = [
-  {t: 0.05, f: 'whoosh.wav', v: 0.3},
-  ...Array.from({length: 9}, (_, i) => ({t: 0.2 + i * 0.14, f: 'tik.wav', v: 0.25})),
-  {t: pre(T.mahasiswa), f: 'whoosh.wav', v: 0.3},
-  {t: T.mahasiswa, f: 'swish.wav', v: 0.25},
-  {t: T.pas, f: 'swish.wav', v: 0.25},
-  {t: T.bukan1, f: 'stempel.wav', v: 0.7},
-  {t: T.balik - 0.12, f: 'whoosh_cepat.wav', v: 0.6},
+  {t: 0.05, f: 'whoosh.wav', v: 0.25},
+  ...Array.from({length: 9}, (_, i) => ({t: 0.2 + i * 0.14, f: 'halaman.wav', v: 0.35})),
+  {t: pre(T.mahasiswa), f: 'whoosh.wav', v: 0.25},
+  {t: T.mahasiswa, f: 'swish.wav', v: 0.2},
+  {t: T.pas, f: 'swish.wav', v: 0.2},
+  {t: T.bukan1, f: 'stempel.wav', v: 0.8},
+  {t: T.balik - 0.12, f: 'whoosh_cepat.wav', v: 0.55},
   {t: T.gugup2, f: 'kapur.wav', v: 0.12},
   {t: T.gugup2 + 1.1, f: 'kapur.wav', v: 0.1},
-  {t: T.sebelum1, f: 'boom.wav', v: 0.75},
+  {t: T.sebelum1, f: 'boom.wav', v: 0.7},
   {t: T.dipanggil, f: 'swish.wav', v: 0.35},
-  {t: T.adrenalin - 0.3, f: 'swish.wav', v: 0.3},
-  ...Array.from({length: 4}, (_, i) => ({t: T.jantung + i * (60 / 128), f: 'detak.wav', v: 0.7})),
-  {t: T.kosong - 0.2, f: 'swish.wav', v: 0.2},
-  {t: T.mulai2, f: 'swish.wav', v: 0.3},
+  {t: T.dipanggil + 0.02, f: 'ding.wav', v: 0.12},
+  {t: T.adrenalin - 0.3, f: 'swish.wav', v: 0.25},
+  ...DETAK.map((d) => ({t: d.t, f: 'detak2.wav', v: d.v})),
+  {t: T.kosong - 0.2, f: 'dengung.wav', v: 0.05},
+  {t: T.mulai2, f: 'swish.wav', v: 0.25},
   {t: T.gugupnya, f: 'kapur.wav', v: 0.1},
-  {t: T.habituasi, f: 'stempel.wav', v: 0.6},
+  {t: T.habituasi, f: 'stempel.wav', v: 0.65},
   {t: T.bukan2, f: 'kapur.wav', v: 0.1},
   {t: T.kalimat1, f: 'kapur.wav', v: 0.1},
-  {t: T.pertamamu, f: 'boom.wav', v: 0.7},
-  {t: T.semuanya, f: 'whoosh.wav', v: 0.35},
-  {t: T.hafalin2, f: 'swish.wav', v: 0.3},
-  {t: T.keluar - 0.1, f: 'swish.wav', v: 0.3},
-  {t: T.lewat, f: 'swish.wav', v: 0.3},
-  ...Array.from({length: 4}, (_, i) => ({t: T.kamu_akhir + i * 0.45, f: 'tik.wav', v: 0.3})),
-  {t: T.komen, f: 'swish.wav', v: 0.3},
-  {t: T.dm, f: 'whoosh.wav', v: 0.3},
+  {t: T.pertamamu - 0.25, f: 'ding.wav', v: 0.5},
+  {t: T.pertamamu, f: 'boom.wav', v: 0.55},
+  {t: T.semuanya, f: 'kertas.wav', v: 0.6},
+  {t: pre(T.hafalin2), f: 'kilau.wav', v: 0.4},
+  {t: T.keluar - 0.1, f: 'swish.wav', v: 0.25},
+  {t: T.lewat - 0.1, f: 'tepuk.wav', v: 0.35},
+  ...Array.from({length: 4}, (_, i) => ({t: T.kamu_akhir + i * 0.45, f: 'tik.wav', v: 0.25})),
+  {t: T.komen, f: 'swish.wav', v: 0.25},
+  {t: T.dm - 0.1, f: 'whoosh.wav', v: 0.25},
+  {t: T.dm + 0.55, f: 'notif.wav', v: 0.45},
 ];
 
 export const Video: React.FC = () => {
@@ -595,17 +677,21 @@ export const Video: React.FC = () => {
   const t = f / FPS;
   const s = shotAt(t);
   const sat = s.nama === 'wajah-kosong' ? lerp(1, 0.18, prog(t, T.kosong - 0.1, T.kosong + 0.3)) : s.nama === 'podium-bicara' ? lerp(0.18, 1, prog(t, s.t0, s.t0 + 0.5)) : 1;
+  const dn = ['jalan-depan', 'dada', 'wajah-kosong'].includes(s.nama) ? denyutLayar(t) : 0;
+  const gc = guncang(t);
   const blur = t >= T.balik - 0.06 && t < T.balik + 0.44 ? Math.sin(Math.PI * prog(t, T.balik - 0.06, T.balik + 0.44)) * 6 : 0;
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
-      <AbsoluteFill style={{filter: `saturate(${sat}) blur(${blur.toFixed(2)}px)`}}>
+      <AbsoluteFill style={{filter: `saturate(${sat}) blur(${blur.toFixed(2)}px)`, transform: `translate(${gc.x.toFixed(1)}px, ${gc.y.toFixed(1)}px) scale(${(1 + 0.022 * dn).toFixed(4)})`}}>
         <ThreeCanvas width={W} height={H} shadows gl={{antialias: true}} camera={{fov: 40, near: 0.05, far: 60}} onCreated={({gl}) => { gl.toneMappingExposure = 1.12; }}>
           <Dunia t={t} />
         </ThreeCanvas>
       </AbsoluteFill>
-      <Overlay t={t} f={f} />
+      {s.nama === 'dada' && <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(200,0,20,0) 50%, rgba(200,0,20,0.45) 100%)', opacity: dn}} />}
+      <AbsoluteFill style={{transform: `translate(${gc.x.toFixed(1)}px, ${gc.y.toFixed(1)}px)`}}><Overlay t={t} f={f} /></AbsoluteFill>
       <Audio src={staticFile(`${P}/vo/vo.mp3`)} />
-      <Audio src={staticFile(`${P}/sfx/musik_latar.wav`)} loop volume={(fr) => { const tt = fr / FPS; return tt >= T.kosong && tt < T.lalu ? 0.03 : tt > VO_DUR ? 0.13 * (1 - prog(tt, VO_DUR, DURASI)) : 0.13; }} />
+      <Audio src={staticFile(`${P}/sfx/musik_ceria.wav`)} volume={(fr) => { const tt = fr / FPS; return tt > VO_DUR ? 0.13 * (1 - prog(tt, VO_DUR, DURASI)) : 0.13; }} />
+      <Audio src={staticFile(`${P}/sfx/ruang.wav`)} volume={(fr) => { const tt = fr / FPS; return tt >= T.kosong - 0.2 && tt < T.lalu ? 0 : 0.05 * clamp(tt / 1.5) * (1 - prog(tt, VO_DUR, DURASI)); }} />
       {sfx.map((x, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(x.t * FPS))} layout="none">
           <Audio src={staticFile(`${P}/sfx/${x.f}`)} volume={x.v} />
