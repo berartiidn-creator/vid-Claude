@@ -180,8 +180,9 @@ const dinding = () => {
   const g = c.getContext('2d')!;
   g.fillStyle = '#efe4cc'; g.fillRect(0, 0, 512, 512);
   let sd = 11; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '120,100,70'},${0.03 + r() * 0.05})`; g.fillRect(r() * 512, r() * 330, 2 + r() * 4, 2 + r() * 4); }
-  for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(120,100,70,0.05)'; g.beginPath(); g.ellipse(r() * 512, r() * 300, 60 + r() * 80, 20 + r() * 40, 0, 0, Math.PI * 2); g.fill(); }
+  for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '120,100,70'},${0.03 + r() * 0.05})`; g.fillRect(r() * 512, r() * 330, 1 + r() * 2, 1 + r() * 2); }
+  // plester halus: serat tipis horizontal, tanpa bercak besar
+  for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(150,130,100,0.035)'; g.fillRect(0, r() * 330, 512, 1 + r() * 2); }
   g.fillStyle = '#2f6b4f'; g.fillRect(0, 340, 512, 172);
   for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(0,0,0,${0.02 + r() * 0.04})`; g.fillRect(r() * 512, 340 + r() * 172, 2, 2); }
   g.fillStyle = 'rgba(0,0,0,0.12)'; for (let x = 0; x < 512; x += 128) g.fillRect(x, 350, 4, 150);
@@ -284,7 +285,24 @@ const Kotak: React.FC<{p: [number, number, number]; s: [number, number, number];
   </mesh>
 );
 
+// pemandangan di luar jendela: langit cerah, awan, gedung, pohon
+function gambarLuar() {
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 800;
+  const g = c.getContext('2d')!;
+  const lg = g.createLinearGradient(0, 0, 0, 800); lg.addColorStop(0, '#4aa8ea'); lg.addColorStop(0.6, '#a9dcfb'); lg.addColorStop(1, '#e6f6ff');
+  g.fillStyle = lg; g.fillRect(0, 0, 2048, 800);
+  let a = 7; const r = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
+  g.fillStyle = 'rgba(255,255,255,0.92)';
+  for (let i = 0; i < 9; i++) { const x = r() * 2048, y = 60 + r() * 220; for (let k = 0; k < 5; k++) { g.beginPath(); g.ellipse(x + k * 38, y + Math.sin(k) * 10, 60 + r() * 30, 30 + r() * 12, 0, 0, Math.PI * 2); g.fill(); } }
+  const warnaG = ['#f2e2c4', '#e9c9a0', '#d8e4ea', '#f6d7c0', '#cfd9c4'];
+  for (let i = 0; i < 14; i++) { const w = 120 + r() * 180, h = 160 + r() * 260, x = i * 150 + r() * 40; g.fillStyle = warnaG[i % 5]; g.fillRect(x, 620 - h, w, h + 200); g.fillStyle = 'rgba(70,110,150,0.55)'; for (let yy = 640 - h; yy < 600; yy += 42) for (let xx = x + 14; xx < x + w - 24; xx += 36) g.fillRect(xx, yy, 18, 22); }
+  for (let i = 0; i < 26; i++) { const x = r() * 2048, y = 560 + r() * 120, rr = 70 + r() * 70; g.fillStyle = i % 3 ? '#4f9a46' : '#3c7f37'; g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(140,200,110,0.6)'; g.beginPath(); g.arc(x - rr * 0.3, y - rr * 0.35, rr * 0.45, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = '#d9c9a8'; g.fillRect(0, 700, 2048, 100);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
 export const Kelas: React.FC<StatusKelas> = (st) => {
+  const luar = useMemo(() => gambarLuar(), []);
   const papan = useKanvas(1536, 768);
   const kal = useKanvas(512, 640);
   const jur = useKanvas(600, 800);
@@ -311,18 +329,22 @@ export const Kelas: React.FC<StatusKelas> = (st) => {
       <mesh position={[5.2, 2, 0]} rotation={[0, -Math.PI / 2, 0]} receiveShadow><planeGeometry args={[12, 4]} /><meshStandardMaterial map={matDinding(6)} /></mesh>
       <mesh position={[0, 2, 5.5]} rotation={[0, Math.PI, 0]}><planeGeometry args={[12, 4]} /><meshStandardMaterial map={matDinding(6)} /></mesh>
       <mesh position={[0, 4, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[12, 12]} /><meshStandardMaterial color="#f6efe0" /></mesh>
-      {/* dinding kiri dengan jendela terang */}
-      <mesh position={[-5.2, 2, 0]} rotation={[0, Math.PI / 2, 0]} receiveShadow><planeGeometry args={[12, 4]} /><meshStandardMaterial map={matDinding(6)} /></mesh>
+      {/* dinding kiri berlubang jendela: matahari masuk lewat jendela, membentuk kolam cahaya di lantai */}
+      {([[0.725, 1.45, -6, 6], [3.475, 1.05, -6, 6], [2.2, 1.5, -6, -3.5], [2.2, 1.5, -1.7, -0.9], [2.2, 1.5, 0.9, 1.7], [2.2, 1.5, 3.5, 6]] as number[][]).map(([y, h, z0, z1], i) => (
+        <mesh key={i} position={[-5.2, y, (z0 + z1) / 2]} rotation={[0, Math.PI / 2, 0]} castShadow receiveShadow>
+          <planeGeometry args={[z1 - z0, h]} />
+          <meshStandardMaterial map={matDinding((z1 - z0) / 2)} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+      <mesh position={[-9, 3, 0]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[26, 10]} /><meshBasicMaterial map={luar} toneMapped={false} /></mesh>
       {[-2.6, 0, 2.6].map((z) => (
         <group key={z} position={[-5.17, 2.2, z]} rotation={[0, Math.PI / 2, 0]}>
-          <mesh position={[0, 0, 0.01]}><planeGeometry args={[1.8, 1.5]} /><meshBasicMaterial color="#cfeeff" toneMapped={false} /></mesh>
-          <mesh position={[0, -0.25, 0.02]}><circleGeometry args={[0.45, 24]} /><meshBasicMaterial color="#8fcf7a" toneMapped={false} /></mesh>
-          <Kotak p={[0, 0, 0.04]} s={[1.9, 0.08, 0.06]} c="#ffffff" />
-          <Kotak p={[0, 0.75, 0.04]} s={[1.9, 0.08, 0.06]} c="#ffffff" />
-          <Kotak p={[0, -0.75, 0.04]} s={[1.9, 0.1, 0.12]} c="#ffffff" />
-          <Kotak p={[0, 0, 0.04]} s={[0.08, 1.5, 0.06]} c="#ffffff" />
-          <Kotak p={[-0.92, 0, 0.04]} s={[0.08, 1.5, 0.06]} c="#ffffff" />
-          <Kotak p={[0.92, 0, 0.04]} s={[0.08, 1.5, 0.06]} c="#ffffff" />
+          <Kotak p={[0, 0, 0.04]} s={[1.9, 0.07, 0.08]} c="#ffffff" />
+          <Kotak p={[0, 0.75, 0.04]} s={[1.9, 0.08, 0.1]} c="#ffffff" />
+          <Kotak p={[0, -0.75, 0.04]} s={[1.9, 0.1, 0.16]} c="#ffffff" />
+          <Kotak p={[0, 0, 0.04]} s={[0.07, 1.5, 0.08]} c="#ffffff" />
+          <Kotak p={[-0.92, 0, 0.04]} s={[0.08, 1.5, 0.1]} c="#ffffff" />
+          <Kotak p={[0.92, 0, 0.04]} s={[0.08, 1.5, 0.1]} c="#ffffff" />
         </group>
       ))}
       {/* papan tulis */}

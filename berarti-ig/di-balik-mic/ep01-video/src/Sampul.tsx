@@ -21,7 +21,7 @@ const Mic: React.FC = () => (
 
 export const SampulV2: React.FC<{t: number; label: string; judul: string; pil1: string; tag: string}> = ({t, label, judul, pil1, tag}) => (
   <AbsoluteFill style={{backgroundColor: '#000'}}>
-    <ThreeCanvas width={W} height={H} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 40, near: 0.05, far: 60}} onCreated={({gl}) => { gl.toneMappingExposure = 1.12; }}>
+    <ThreeCanvas width={W} height={H} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 40, near: 0.05, far: 60}} onCreated={({gl}) => { gl.toneMappingExposure = 1.32; }}>
       <Dunia t={t} />
     </ThreeCanvas>
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute'}}>
@@ -65,7 +65,7 @@ export const SampulV2: React.FC<{t: number; label: string; judul: string; pil1: 
 
 export const Sampul: React.FC<{t: number; label: string; judul: string; pil1: string; pil2: string}> = ({t, label, judul, pil1, pil2}) => (
   <AbsoluteFill style={{backgroundColor: '#000'}}>
-    <ThreeCanvas width={W} height={H} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 40, near: 0.05, far: 60}} onCreated={({gl}) => { gl.toneMappingExposure = 1.12; }}>
+    <ThreeCanvas width={W} height={H} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 40, near: 0.05, far: 60}} onCreated={({gl}) => { gl.toneMappingExposure = 1.32; }}>
       <Dunia t={t} />
     </ThreeCanvas>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 48%, rgba(10,14,12,0.55) 64%, rgba(10,14,12,0.8) 100%)'}} />

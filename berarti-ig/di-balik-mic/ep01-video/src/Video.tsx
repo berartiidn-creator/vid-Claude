@@ -67,36 +67,36 @@ const pre = (x: number) => x - 0.12; // potong sedikit sebelum kata
 const PAPAN_CAM: V3 = [-0.78, 1.95, -1.45];
 const PAPAN_LIHAT: V3 = [-0.72, 1.92, -4.45];
 export const SHOTS: Shot[] = [
-  {t0: 0, t1: BUKA, nama: 'buka-kaget', pos: [0.78, 1.5, -0.62], pos2: [0.79, 1.5, -0.5], lihat: 'P', fov: 50},
+  {t0: 0, t1: BUKA, nama: 'buka-kaget', pos: [0.74, 1.55, -0.85], pos2: [0.76, 1.55, -0.72], lihat: 'P', fov: 54},
   {t0: BUKA, t1: pre(T.mahasiswa), nama: 'kalender', pos: [2.75, 1.95, 1.0], pos2: [3.15, 1.97, 1.0], lihat: [5.15, 2.0, 1.0], fov: 42},
   {t0: pre(T.mahasiswa), t1: pre(T.kapan), nama: 'kelas-lebar', pos: [3.9, 2.7, 4.7], pos2: [3.4, 2.5, 4.0], lihat: [-0.6, 1.1, -2.8], fov: 50},
-  {t0: pre(T.kapan), t1: pre(T.kamu1), nama: 'dosen-dekat', pos: [-0.85, 1.35, -1.6], pos2: [-0.95, 1.35, -1.85], lihat: 'L', fov: 36},
-  {t0: pre(T.kamu1), t1: pre(T.pas), nama: 'kamu-duduk', pos: [0.72, 1.45, -0.55], pos2: [0.76, 1.47, -0.4], lihat: 'P', fov: 46, roll: -4},
+  {t0: pre(T.kapan), t1: pre(T.kamu1), nama: 'dosen-dekat', pos: [-0.75, 1.45, -1.3], pos2: [-0.85, 1.45, -1.55], lihat: 'L', fov: 48},
+  {t0: pre(T.kamu1), t1: pre(T.pas), nama: 'kamu-duduk', pos: [0.62, 1.55, -1.2], pos2: [0.66, 1.57, -1.05], lihat: 'P', fov: 50, roll: -3},
   {t0: pre(T.pas), t1: pre(T.ternyata1), nama: 'bayangan-podium', pos: [1.6, 1.35, -1.3], pos2: [1.65, 1.35, -1.6], lihat: [2.0, 1.4, -3.45], fov: 40, roll: 7},
-  {t0: pre(T.ternyata1), t1: pre(T.balik) - 0.06, nama: 'dosen-bukan', pos: [-0.9, 1.5, -1.75], pos2: [-1.05, 1.5, -2.05], lihat: 'L', fov: 34},
+  {t0: pre(T.ternyata1), t1: pre(T.balik) - 0.06, nama: 'dosen-bukan', pos: [-0.8, 1.55, -1.5], pos2: [-0.95, 1.55, -1.8], lihat: 'L', fov: 46},
   {t0: pre(T.balik) - 0.06, t1: T.balik + 0.44, nama: 'mic-crash', pos: [2.06, 1.3, -2.15], lihat: MIC, fov: 30, fov2: 5},
   {t0: T.balik + 0.44, t1: pre(T.waktu1), nama: 'papan-dosen', pos: PAPAN_CAM, pos2: [-0.8, 2.08, -1.95], lihat: PAPAN_LIHAT, fov: 56},
-  {t0: pre(T.waktu1), t1: T.dipanggil - 0.1, nama: 'dosen-panggil', pos: [-0.7, 1.45, -1.6], pos2: [-0.85, 1.45, -1.8], lihat: 'L', fov: 40, roll: -3},
-  {t0: T.dipanggil - 0.1, t1: pre(T.waktu2), nama: 'kamu-kaget', pos: [0.78, 1.5, -0.65], lihat: 'P', fov: 50},
+  {t0: pre(T.waktu1), t1: T.dipanggil - 0.1, nama: 'dosen-panggil', pos: [-0.6, 1.5, -1.35], pos2: [-0.75, 1.5, -1.55], lihat: 'L', fov: 50, roll: -3},
+  {t0: T.dipanggil - 0.1, t1: pre(T.waktu2), nama: 'kamu-kaget', pos: [0.72, 1.55, -1.05], lihat: 'P', fov: 54},
   {t0: pre(T.waktu2), t1: pre(T.badan), nama: 'jalan-samping', pos: [1.6, 1.6, -1.6], lihat: 'P', fov: 50, ikutP: [0, 1.6, -2.6], ikutX: 1.6},
   {t0: pre(T.badan), t1: pre(T.jantung), nama: 'jalan-depan', pos: [0.45, 1.7, -4.1], lihat: 'P', fov: 52},
   {t0: pre(T.jantung), t1: pre(T.kepala), nama: 'dada', pos: [1.5, 1.55, -2.05], lihat: [2.0, 1.15, -3.55], fov: 36},
-  {t0: pre(T.kepala), t1: pre(T.lalu), nama: 'wajah-kosong', pos: [1.7, 1.62, -1.45], pos2: [1.75, 1.6, -1.7], lihat: 'P', fov: 40, roll: 9},
+  {t0: pre(T.kepala), t1: pre(T.lalu), nama: 'wajah-kosong', pos: [1.7, 1.62, -1.45], pos2: [1.75, 1.6, -1.7], lihat: 'P', fov: 48, roll: 7},
   {t0: pre(T.lalu), t1: pre(T.pelan), nama: 'podium-bicara', pos: [1.55, 0.95, -1.6], pos2: [1.6, 0.98, -1.85], lihat: [2.0, 1.55, -3.55], fov: 46},
   {t0: pre(T.pelan), t1: pre(T.gugupnya), nama: 'pov-penonton', pos: [1.6, 1.85, 3.4], pos2: [1.6, 1.8, 2.9], lihat: [2.0, 1.35, -3.4], fov: 30},
   {t0: pre(T.gugupnya), t1: pre(T.penelitian), nama: 'papan-turun', pos: [-0.6, 2.1, -1.7], lihat: [-0.55, 2.05, -4.45], fov: 48},
   {t0: pre(T.penelitian), t1: T.habituasi - 0.35, nama: 'dosen-jurnal', pos: [-1.0, 1.45, -1.85], pos2: [-1.1, 1.45, -2.1], lihat: [-1.55, 1.3, -3.6], fov: 40},
   {t0: T.habituasi - 0.35, t1: pre(T.penelitian2), nama: 'jurnal-dekat', pos: [-1.32, 1.32, -2.45], pos2: [-1.35, 1.32, -2.6], lihat: [-1.48, 1.25, -3.2], fov: 48},
   {t0: pre(T.penelitian2), t1: pre(T.jadi), nama: 'papan-menit', pos: [-0.62, 2.12, -1.75], pos2: [-0.55, 2.18, -2.1], lihat: [-0.5, 2.2, -4.45], fov: 52},
-  {t0: pre(T.jadi), t1: pre(T.bukan2), nama: 'kamu-mikir', pos: [2.3, 1.56, -1.7], pos2: [2.25, 1.56, -1.95], lihat: 'P', fov: 38, roll: 4},
+  {t0: pre(T.jadi), t1: pre(T.bukan2), nama: 'kamu-mikir', pos: [2.3, 1.56, -1.7], pos2: [2.25, 1.56, -1.95], lihat: 'P', fov: 48, roll: 3},
   {t0: pre(T.bukan2), t1: pre(T.bagian2), nama: 'papan-presentasi', pos: PAPAN_CAM, pos2: [-0.78, 2.05, -1.8], lihat: PAPAN_LIHAT, fov: 56},
   {t0: pre(T.bagian2), t1: T.pertamamu - 0.3, nama: 'papan-kuning', pos: [-0.5, 2.3, -2.1], pos2: [-0.47, 2.4, -2.5], lihat: [-0.44, 2.45, -4.45], fov: 54},
-  {t0: T.pertamamu - 0.3, t1: pre(T.gak), nama: 'kamu-paham', pos: [0.74, 1.42, -0.5], pos2: [0.76, 1.44, -0.35], lihat: 'P', fov: 46},
-  {t0: pre(T.gak), t1: pre(T.hafalin2), nama: 'naskah-peluk', pos: [0.8, 1.5, -0.75], lihat: [0.8, 1.15, 0.8], fov: 52},
-  {t0: pre(T.hafalin2), t1: pre(T.sampai), nama: 'kartu-kamu', pos: [0.74, 1.4, -0.7], pos2: [0.76, 1.4, -0.55], lihat: [0.8, 1.2, 0.8], fov: 48},
+  {t0: T.pertamamu - 0.3, t1: pre(T.gak), nama: 'kamu-paham', pos: [0.62, 1.55, -1.2], pos2: [0.66, 1.57, -1.05], lihat: 'P', fov: 50},
+  {t0: pre(T.gak), t1: pre(T.hafalin2), nama: 'naskah-peluk', pos: [0.72, 1.62, -1.15], lihat: [0.8, 1.15, 0.8], fov: 54},
+  {t0: pre(T.hafalin2), t1: pre(T.sampai), nama: 'kartu-kamu', pos: [0.7, 1.5, -1.1], pos2: [0.72, 1.5, -0.95], lihat: [0.8, 1.2, 0.8], fov: 52},
   {t0: pre(T.sampai), t1: pre(T.begitu), nama: 'jalan-kartu', pos: [1.6, 1.0, 0], lihat: 'P', fov: 48, ikutP: [0, 1.0, -2.4], ikutX: 1.75},
   {t0: pre(T.begitu), t1: pre(T.titik1), nama: 'podium-keluar', pos: [1.55, 0.95, -1.6], pos2: [1.62, 0.98, -1.9], lihat: [2.0, 1.55, -3.55], fov: 46},
-  {t0: pre(T.titik1), t1: pre(T.mau), nama: 'wajah-lega', pos: [1.65, 1.5, -1.5], lihat: 'P', fov: 42, roll: -5},
+  {t0: pre(T.titik1), t1: pre(T.mau), nama: 'wajah-lega', pos: [1.6, 1.55, -1.3], lihat: 'P', fov: 50, roll: -4},
   {t0: pre(T.mau), t1: pre(T.komen), nama: 'papan-nomor', pos: PAPAN_CAM, lihat: PAPAN_LIHAT, fov: 56},
   {t0: pre(T.komen), t1: pre(T.aku), nama: 'papan-komen', pos: [1.6, 1.5, 1.0], pos2: [1.6, 1.5, 0.8], lihat: [1.6, 1.3, -1.4], fov: 38},
   {t0: pre(T.aku), t1: VO_DUR + 0.15, nama: 'telepon', pos: [1.65, 1.5, 1.15], pos2: [1.65, 1.5, 0.95], lihat: [1.65, 1.35, -1.4], fov: 38},
@@ -298,12 +298,11 @@ const Fokus: React.FC<{t: number}> = ({t}) => {
   const c = kameraAt(t);
   const f = c.userData.fokus as V3;
   const s = shotAt(t);
-  const kuat = ['kalender', 'kalender-akhir', 'papan-dosen', 'papan-turun', 'papan-presentasi', 'papan-nomor', 'mic-crash'].includes(s.nama) ? 1.2 : 3.2;
+  const kuat = ['kalender', 'kalender-akhir', 'papan-dosen', 'papan-turun', 'papan-presentasi', 'papan-nomor', 'mic-crash'].includes(s.nama) ? 0.6 : 1.4;
   return (
     <EffectComposer multisampling={4}>
       <DepthOfField target={new THREE.Vector3(...f)} focalLength={0.04} bokehScale={kuat} height={960} />
-      <Bloom intensity={0.5} luminanceThreshold={0.8} luminanceSmoothing={0.25} mipmapBlur />
-      <Vignette offset={0.32} darkness={0.42} />
+      <Vignette offset={0.35} darkness={0.22} />
     </EffectComposer>
   );
 };
@@ -344,14 +343,14 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
     <>
       <color attach="background" args={['#cfe9ff']} />
       <KameraRig t={t} />
-      <hemisphereLight args={['#e6f3ff', '#a07a52', 1.05]} />
-      <ambientLight intensity={0.28} />
-      <directionalLight position={[-7, 7.5, 2.5]} intensity={3.4} color="#fff0d2" castShadow
-        shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-bias={-0.0004} shadow-radius={4} />
+      <hemisphereLight args={['#eaf5ff', '#b08a60', 1.05]} />
+      <ambientLight intensity={0.32} />
+      <directionalLight position={[4, 5, 6]} intensity={0.9} color="#fff6e8" />
+      <directionalLight position={[-7, 6.2, 2.0]} intensity={5.2} color="#fff1d6" castShadow
+        shadow-mapSize-width={4096} shadow-mapSize-height={4096} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-bias={-0.0003} shadow-radius={1.2} />
       <directionalLight position={[2, 4.5, -8]} intensity={1.5} color="#dfeeff" />
       <pointLight position={[1.5, 3.6, -1]} intensity={5} distance={9} color="#ffe2b0" />
       <Kelas papan={papanAt(t)} tahun={tahun} stempel={0} tumpukan={0} kartu={0} t={t} kayu={kayu} />
-      <Debu t={t} />
       <Tokoh pos={kp.pos} rotY={kp.rotY} baju={BAJU_KAMU} warnaRambut="#141414" rambut="firas" kedip={kedip(t, 1)} pose={kp.pose} fase={kp.fase} ekspresi={kp.ekspresi}
         mulut={kp.mulut} lenganKiri={kp.lk} lenganKanan={kp.lr} gemetar={kp.gemetar} lompat={kp.lompat} miring={kp.miring} pantul={kp.pantul}>{pegang}</Tokoh>
       <Tokoh pos={ds.pos} rotY={ds.rotY} baju={BAJU_DOSEN} warnaRambut="#cfcfcf" rambut="samping" kacamata kumis kedip={kedip(t, 2)} pose="berdiri" ekspresi={ds.ekspresi}
@@ -613,7 +612,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
   };
   if (t >= T.diukur - 0.1 && t < pre(T.kamu1)) {
     kartuBukti('bukti99', 'Behnke dan Sawyer, 1999', 'Communication Education', T.diukur - 0.1);
-    for (let i = 0; i < 3 && t < pre(T.kapan); i++) {
+    for (let i = 0; i < 0; i++) {
       const k = outBack(prog(t, T.tiga + i * 0.15, T.tiga + i * 0.15 + 0.25), 2.4);
       if (k <= 0) continue;
       el.push(
@@ -709,7 +708,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     );
   }
   // konfeti saat berhasil lewat
-  if (s.nama === 'wajah-lega' && t >= T.lewat - 0.05 && t < T.lewat + 1.8) {
+  if (false && t >= T.lewat - 0.05 && t < T.lewat + 1.8) {
     const dt = t - T.lewat + 0.05;
     const warnaK = ['#F55000', KUNING, '#2fb36d', '#4b7bd1', '#e57aa0', '#ffffff'];
     const pk: React.ReactNode[] = [];
@@ -721,7 +720,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     el.push(<g key="konfeti">{pk}</g>);
   }
   // kilau bintang di sekitar kartu saat muncul
-  if (s.nama === 'kartu-kamu' && t < pre(T.hafalin2) + 1.4) {
+  if (false && t < pre(T.hafalin2) + 1.4) {
     const dt = t - pre(T.hafalin2);
     const bt: React.ReactNode[] = [];
     for (let i = 0; i < 10; i++) {
@@ -830,12 +829,12 @@ export const Video: React.FC = () => {
   const gc = guncang(t);
   // hentakan di setiap potongan shot: zoom kecil dan blur yang langsung reda
   const dcut = t - s.t0;
-  const hentak = s.t0 > 0.01 && !['mic-crash', 'kalender', 'kalender-akhir'].includes(s.nama) && dcut < 0.2 ? Math.pow(1 - dcut / 0.2, 2) : 0;
+  const hentak = 0 * dcut;
   const blur = (t >= T.balik - 0.06 && t < T.balik + 0.44 ? Math.sin(Math.PI * prog(t, T.balik - 0.06, T.balik + 0.44)) * 6 : 0) + 2.5 * hentak;
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <AbsoluteFill style={{filter: `saturate(${sat}) blur(${blur.toFixed(2)}px)`, transform: `translate(${gc.x.toFixed(1)}px, ${gc.y.toFixed(1)}px) scale(${(1 + 0.022 * dn + 0.07 * hentak).toFixed(4)})`}}>
-        <ThreeCanvas width={W} height={H} shadows gl={{antialias: true}} camera={{fov: 40, near: 0.05, far: 60}} onCreated={({gl}) => { gl.toneMappingExposure = 1.12; }}>
+        <ThreeCanvas width={W} height={H} shadows gl={{antialias: true}} camera={{fov: 40, near: 0.05, far: 60}} onCreated={({gl}) => { gl.toneMappingExposure = 1.32; }}>
           <Dunia t={t} />
         </ThreeCanvas>
       </AbsoluteFill>

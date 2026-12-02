@@ -32,7 +32,7 @@ export type TokohProps = {
   children?: React.ReactNode; // benda yang dipegang (di depan dada)
 };
 
-const KULIT = '#f6e8cc';
+const KULIT = '#fbfaf5'; // kepala putih seperti referensi
 const TINTA = '#141414';
 
 // ---------- wajah (tekstur equirect, muka di u = 0.25) ----------
@@ -176,11 +176,14 @@ const geo = {
   kancing: new THREE.SphereGeometry(0.012, 8, 6),
 };
 const TUTUP = {pendek: geo.tutup(1.22), sedang: geo.tutup(1.32), panjang: geo.tutup(1.42)};
-const hitam = new THREE.MeshStandardMaterial({color: TINTA, roughness: 0.6});
+// shading kartun datar: dua nada (terang dan bayangan lembut), tanpa kilau plastik
+const GRADASI = (() => { const d = new Uint8Array([178, 178, 178, 255, 255, 255, 255, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const toonMat = (p: THREE.MeshToonMaterialParameters) => new THREE.MeshToonMaterial({gradientMap: GRADASI, ...p});
+const hitam = new THREE.MeshBasicMaterial({color: TINTA});
 const garisLuar = new THREE.MeshBasicMaterial({color: TINTA, side: THREE.BackSide});
-const matKulit = new THREE.MeshStandardMaterial({color: KULIT, roughness: 0.65});
+const matKulit = toonMat({color: KULIT});
 const toon = new Map<string, THREE.Material>();
-const mt = (c: string) => { let m = toon.get(c); if (!m) { m = new THREE.MeshStandardMaterial({color: c, roughness: 0.72}); toon.set(c, m); } return m; };
+const mt = (c: string) => { let m = toon.get(c); if (!m) { m = toonMat({color: c}); toon.set(c, m); } return m; };
 const gelap = (hex: string, k = 0.72) => { const c = new THREE.Color(hex); c.multiplyScalar(k); return `#${c.getHexString()}`; };
 
 // motif kotak-kotak flanel
@@ -197,7 +200,7 @@ const matFlanel = (dasar: string, garis: string) => {
     g.globalAlpha = 0.35; g.fillStyle = '#ffffff';
     for (let i = 30; i < 256; i += 64) { g.fillRect(i, 0, 4, 256); g.fillRect(0, i, 256, 4); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 2);
-    m = new THREE.MeshStandardMaterial({map: t, roughness: 0.8}); kotak.set(key, m);
+    m = toonMat({map: t}); kotak.set(key, m);
   }
   return m;
 };
@@ -231,7 +234,7 @@ const dikepala = (polar: number, az: number, r = 0.312): [number, number, number
 const Jumbai: React.FC<{m: THREE.Material; p: [number, number, number]; s: [number, number, number]; r?: [number, number, number]; g?: THREE.BufferGeometry}> = ({m, p, s, r = [0, 0, 0], g = geo.jumbai}) => (
   <group position={p} rotation={r}>
     <mesh geometry={g} material={m} scale={s} castShadow />
-    <mesh geometry={g} material={garisLuar} scale={[s[0] * 1.08, s[1] * 1.1, s[2] * 1.08]} />
+    <mesh geometry={g} material={garisLuar} scale={[s[0] * 1.13, s[1] * 1.15, s[2] * 1.13]} />
   </group>
 );
 
@@ -326,7 +329,7 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
   const matCelana = mt(b.celana);
   const matRambut = mt(p.warnaRambut);
   const wajah = teksturWajah(p.ekspresi, p.mulut || 0, !!p.kacamata, !!p.kedip, !!p.kumis);
-  const matWajah = useMemo(() => new THREE.MeshStandardMaterial({map: wajah, roughness: 0.6}), [wajah]);
+  const matWajah = useMemo(() => toonMat({map: wajah}), [wajah]);
   const fase = p.fase || 0;
   const duduk = p.pose === 'duduk';
   const jalan = p.pose === 'jalan';
@@ -369,7 +372,7 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
         <Stik a={a} b={e} r={0.85} />
         <Stik a={[a[0] - dir.x * 0.03, a[1] - dir.y * 0.03, a[2] - dir.z * 0.03]} b={lb} g={geo.lengan} m={matLenganBaju} garis />
         <mesh geometry={geo.tangan} material={matKulit} position={e} />
-        <Garis g={geo.tangan} pos={e} s={1.12} />
+        <Garis g={geo.tangan} pos={e} s={1.22} />
       </group>
     );
   };
@@ -381,7 +384,7 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
       <group position={[0, y0, 0]} scale={[sz[0] * (1 - (p.pantul || 0) * 0.5), sz[1] * (1 + (p.pantul || 0)), sz[2] * (1 - (p.pantul || 0) * 0.5)]}>
         <mesh geometry={geo.celana} material={matCelana} castShadow receiveShadow />
         <mesh geometry={geo.baju} material={matBaju} castShadow receiveShadow />
-        <Garis g={geo.badan} s={1.032} />
+        <Garis g={geo.badan} s={1.06} />
         {/* ikat pinggang */}
         <mesh material={mt('#2a2a2a')} position={[0, 0.24, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.236, 0.012, 6, 40]} /></mesh>
         {/* kerah */}
@@ -408,7 +411,7 @@ export const Tokoh: React.FC<TokohProps> = (p) => {
       {lengan(1, p.lenganKanan || 'turun')}
       <group position={[0, hY + (p.pantul || 0) * 0.06, 0.02]} rotation={[p.angguk || 0, p.tolehY || 0, p.miring || 0]}>
         <mesh geometry={geo.kepala} material={matWajah} castShadow />
-        <Garis g={geo.kepala} s={1.028} />
+        <Garis g={geo.kepala} s={1.055} />
         <RambutMesh jenis={p.rambut} m={matRambut} />
       </group>
       <group position={[0, bahuY - 0.05, 0.42]}>{p.children}</group>
