@@ -13,7 +13,7 @@ import WORDS from '../scripts/words.json';
 import ENV from '../scripts/env.json';
 import {Tokoh, Ekspresi, Lengan, Pose, Rambut, Baju} from './tokoh';
 import {Kelas, PapanKomen, Telepon, StatusPapan, JurnalProp, TumpukanNaskah, KartuProp, KURVA, U_PUNCAK, catmull} from './kelas';
-import {EffectComposer, DepthOfField, Vignette} from '@react-three/postprocessing';
+import {EffectComposer, DepthOfField, Vignette, Bloom} from '@react-three/postprocessing';
 
 export const FPS = 24, W = 1080, H = 1920;
 const VO_DUR = 63.78;
@@ -302,8 +302,29 @@ const Fokus: React.FC<{t: number}> = ({t}) => {
   return (
     <EffectComposer multisampling={4}>
       <DepthOfField target={new THREE.Vector3(...f)} focalLength={0.04} bokehScale={kuat} height={960} />
+      <Bloom intensity={0.5} luminanceThreshold={0.8} luminanceSmoothing={0.25} mipmapBlur />
       <Vignette offset={0.32} darkness={0.42} />
     </EffectComposer>
+  );
+};
+
+// debu halus yang melayang di cahaya kelas (posisi deterministik dari t)
+const DEBU_N = 320;
+const DEBU_DASAR = (() => { const r: number[] = []; let a = 12345; const acak = () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; for (let i = 0; i < DEBU_N; i++) r.push(acak() * 10 - 5, 0.3 + acak() * 3.2, acak() * 8.4 - 4.4, acak() * 6.28); return r; })();
+const Debu: React.FC<{t: number}> = ({t}) => {
+  const geo = useMemo(() => new THREE.BufferGeometry(), []);
+  const pos = new Float32Array(DEBU_N * 3);
+  for (let i = 0; i < DEBU_N; i++) {
+    const [x, y, z, f] = DEBU_DASAR.slice(i * 4, i * 4 + 4);
+    pos[i * 3] = x + 0.18 * Math.sin(t * 0.21 + f);
+    pos[i * 3 + 1] = 0.3 + ((y - 0.3 + t * 0.035 + 0.1 * Math.sin(t * 0.4 + f * 2)) % 3.2);
+    pos[i * 3 + 2] = z + 0.15 * Math.cos(t * 0.17 + f);
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  return (
+    <points geometry={geo}>
+      <pointsMaterial size={0.022} color="#fff1cf" transparent opacity={0.7} depthWrite={false} blending={THREE.AdditiveBlending} sizeAttenuation />
+    </points>
   );
 };
 
@@ -330,6 +351,7 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
       <directionalLight position={[2, 4.5, -8]} intensity={1.5} color="#dfeeff" />
       <pointLight position={[1.5, 3.6, -1]} intensity={5} distance={9} color="#ffe2b0" />
       <Kelas papan={papanAt(t)} tahun={tahun} stempel={0} tumpukan={0} kartu={0} t={t} kayu={kayu} />
+      <Debu t={t} />
       <Tokoh pos={kp.pos} rotY={kp.rotY} baju={BAJU_KAMU} warnaRambut="#141414" rambut="firas" kedip={kedip(t, 1)} pose={kp.pose} fase={kp.fase} ekspresi={kp.ekspresi}
         mulut={kp.mulut} lenganKiri={kp.lk} lenganKanan={kp.lr} gemetar={kp.gemetar} lompat={kp.lompat} miring={kp.miring} pantul={kp.pantul}>{pegang}</Tokoh>
       <Tokoh pos={ds.pos} rotY={ds.rotY} baju={BAJU_DOSEN} warnaRambut="#cfcfcf" rambut="samping" kacamata kumis kedip={kedip(t, 2)} pose="berdiri" ekspresi={ds.ekspresi}
@@ -351,6 +373,12 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+// ---------- hentakan kata besar ----------
+const SLAM: {t: number; d: number; teks: string; kata: string[]; y?: number}[] = [
+  {t: T.sebelum1, d: 1.0, teks: 'SEBELUM', kata: ['sebelum']},
+  {t: T.pertamamu, d: 1.1, teks: 'KALIMAT|PERTAMA', kata: ['pertamamu'], y: 1230},
+];
+const slamAt = (t: number) => SLAM.find((x) => t >= x.t - 0.04 && t < x.t + x.d);
 // ---------- overlay 2D ----------
 const proyek = (cam: THREE.Camera, v: V3) => { const p = new THREE.Vector3(...v).project(cam); return {x: ((p.x + 1) / 2) * W, y: ((1 - p.y) / 2) * H}; };
 const KUNING = '#ffd34d', ES = '#8fe3ff';
@@ -371,7 +399,8 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
   const s = shotAt(t);
   // caption kata demi kata
   const kata = KATA.find((k, i) => t >= k.s - 0.05 && t < (KATA[i + 1]?.s ?? k.e + 0.6) - 0.05 && t < k.e + 0.7);
-  if (kata && t < VO_DUR + 0.1 && s.nama !== 'papan-komen') {
+  const sl = slamAt(t);
+  if (kata && t < VO_DUR + 0.1 && s.nama !== 'papan-komen' && !(sl && sl.kata.includes(norm(kata.w)))) {
     const n = norm(kata.w);
     const tampil = n === 'pertama' && t > T.komen ? 'PERTAMA' : kata.w.replace(/^-/, '');
     const kk = outBack(prog(t, kata.s - 0.05, kata.s + 0.08), 2.2);
@@ -661,6 +690,48 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
       </g>,
     );
   }
+  // kata besar menghentak, dengan sinar di belakang
+  if (sl) {
+    const k = prog(t, sl.t - 0.04, sl.t + 0.18), keluar = prog(t, sl.t + sl.d - 0.2, sl.t + sl.d);
+    const sc = lerp(1.9, 1, outBack(k, 2.2)) * (1 - 0.15 * keluar);
+    const sinar: React.ReactNode[] = [];
+    for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + t * 0.6; sinar.push(<path key={i} d={`M0,0 L${Math.cos(a - 0.09) * 620},${Math.sin(a - 0.09) * 620} L${Math.cos(a + 0.09) * 620},${Math.sin(a + 0.09) * 620} Z`} fill="#F55000" opacity={0.22} />); }
+    el.push(
+      <g key="slam" opacity={1 - keluar}>
+        <g transform={`translate(${W / 2} ${sl.y ?? 1000}) scale(${(0.6 + 0.4 * k).toFixed(3)})`}>{sinar}</g>
+        <g transform={`translate(${W / 2} ${sl.y ?? 1000}) rotate(-5) scale(${sc.toFixed(3)})`}>
+          {sl.teks.split('|').map((baris, i, semua) => (
+            <text key={i} x={0} y={(i - (semua.length - 1) / 2) * 175} textAnchor="middle" dominantBaseline="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={170}
+              fill={KUNING} stroke="#171A18" strokeWidth={20} paintOrder="stroke" strokeLinejoin="round" style={{filter: 'drop-shadow(0 12px 0 rgba(0,0,0,0.4))'}}>{baris}</text>
+          ))}
+        </g>
+      </g>,
+    );
+  }
+  // konfeti saat berhasil lewat
+  if (t >= T.lewat - 0.05 && t < T.lewat + 1.8) {
+    const dt = t - T.lewat + 0.05;
+    const warnaK = ['#F55000', KUNING, '#2fb36d', '#4b7bd1', '#e57aa0', '#ffffff'];
+    const pk: React.ReactNode[] = [];
+    for (let i = 0; i < 46; i++) {
+      const a = -Math.PI / 2 + ((i * 137.5) % 360 - 180) * (Math.PI / 180) * 0.45, v = 900 + ((i * 53) % 500);
+      const x = W / 2 + Math.cos(a) * v * dt, y = 520 + Math.sin(a) * v * dt + 1300 * dt * dt;
+      pk.push(<rect key={i} x={-13} y={-7} width={26} height={14} rx={3} fill={warnaK[i % 6]} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(i * 47 + dt * 540 * (i % 2 ? 1 : -1)) % 360})`} opacity={clamp(1.8 - dt)} />);
+    }
+    el.push(<g key="konfeti">{pk}</g>);
+  }
+  // kilau bintang di sekitar kartu saat muncul
+  if (s.nama === 'kartu-kamu' && t < pre(T.hafalin2) + 1.4) {
+    const dt = t - pre(T.hafalin2);
+    const bt: React.ReactNode[] = [];
+    for (let i = 0; i < 10; i++) {
+      const fase = prog(dt, i * 0.09, i * 0.09 + 0.6), r = 26 * Math.sin(Math.PI * fase);
+      if (r <= 0) continue;
+      const x = 190 + ((i * 263) % 700), y = 1080 + ((i * 151) % 330);
+      bt.push(<path key={i} d={`M${x},${y - r} Q${x},${y} ${x + r},${y} Q${x},${y} ${x},${y + r} Q${x},${y} ${x - r},${y} Q${x},${y} ${x},${y - r} Z`} fill="#fff6c8" opacity={0.95} />);
+    }
+    el.push(<g key="kilauKartu">{bt}</g>);
+  }
   // kilatan putih
   const kilat = [T.balik + 0.38, T.sebelum1, T.pertamamu].map((tf) => { const fr = (t - tf) * FPS; return fr < 0 || fr >= 5 ? 0 : fr < 1 ? 0.9 : 0.9 * Math.pow(1 - (fr - 1) / 4, 1.5); }).reduce((a, b) => Math.max(a, b), 0);
   return (
@@ -757,10 +828,13 @@ export const Video: React.FC = () => {
   const sat = s.nama === 'wajah-kosong' ? lerp(1, 0.18, prog(t, T.kosong - 0.1, T.kosong + 0.3)) : s.nama === 'podium-bicara' ? lerp(0.18, 1, prog(t, s.t0, s.t0 + 0.5)) : 1;
   const dn = ['jalan-depan', 'dada', 'wajah-kosong', 'podium-bicara'].includes(s.nama) ? denyutLayar(t) : 0;
   const gc = guncang(t);
-  const blur = t >= T.balik - 0.06 && t < T.balik + 0.44 ? Math.sin(Math.PI * prog(t, T.balik - 0.06, T.balik + 0.44)) * 6 : 0;
+  // hentakan di setiap potongan shot: zoom kecil dan blur yang langsung reda
+  const dcut = t - s.t0;
+  const hentak = s.t0 > 0.01 && !['mic-crash', 'kalender', 'kalender-akhir'].includes(s.nama) && dcut < 0.2 ? Math.pow(1 - dcut / 0.2, 2) : 0;
+  const blur = (t >= T.balik - 0.06 && t < T.balik + 0.44 ? Math.sin(Math.PI * prog(t, T.balik - 0.06, T.balik + 0.44)) * 6 : 0) + 2.5 * hentak;
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
-      <AbsoluteFill style={{filter: `saturate(${sat}) blur(${blur.toFixed(2)}px)`, transform: `translate(${gc.x.toFixed(1)}px, ${gc.y.toFixed(1)}px) scale(${(1 + 0.022 * dn).toFixed(4)})`}}>
+      <AbsoluteFill style={{filter: `saturate(${sat}) blur(${blur.toFixed(2)}px)`, transform: `translate(${gc.x.toFixed(1)}px, ${gc.y.toFixed(1)}px) scale(${(1 + 0.022 * dn + 0.07 * hentak).toFixed(4)})`}}>
         <ThreeCanvas width={W} height={H} shadows gl={{antialias: true}} camera={{fov: 40, near: 0.05, far: 60}} onCreated={({gl}) => { gl.toneMappingExposure = 1.12; }}>
           <Dunia t={t} />
         </ThreeCanvas>
