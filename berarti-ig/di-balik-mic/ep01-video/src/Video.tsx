@@ -373,10 +373,7 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---------- hentakan kata besar ----------
-const SLAM: {t: number; d: number; teks: string; kata: string[]; y?: number}[] = [
-  {t: T.sebelum1, d: 1.0, teks: 'SEBELUM', kata: ['sebelum']},
-  {t: T.pertamamu, d: 1.1, teks: 'KALIMAT|PERTAMA', kata: ['pertamamu'], y: 1230},
-];
+const SLAM: {t: number; d: number; teks: string; kata: string[]; y?: number}[] = [];
 const slamAt = (t: number) => SLAM.find((x) => t >= x.t - 0.04 && t < x.t + x.d);
 // ---------- overlay 2D ----------
 const proyek = (cam: THREE.Camera, v: V3) => { const p = new THREE.Vector3(...v).project(cam); return {x: ((p.x + 1) / 2) * W, y: ((1 - p.y) / 2) * H}; };
