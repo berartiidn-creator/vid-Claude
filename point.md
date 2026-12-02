@@ -79,6 +79,10 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ## 6. Log diskusi (terbaru di atas)
 
+### 2 Desember 2026
+
+- **EP 01 v6 (masukan Firas: SFX masih kasar, visual kurang wow).** SFX: `scripts/halus.py` (jalankan setelah sfx.py) memotong frekuensi tinggi landai, serangan lembut tanpa klik, ekor memudar, gema ruang pendek; energi di atas 5 kHz turun dari 22 sampai 48% jadi 1 sampai 8% per efek, mix total 5,5%. Visual: bloom, 320 partikel debu berkilau, hentakan zoom dan blur di setiap potongan, kata besar SEBELUM (17,5 dtk) dan KALIMAT PERTAMA (45,7 dtk) dengan sinar oranye, konfeti saat "lewat", kilau bintang di kartu. Preview `out/preview-reels.mp4` lolos check.py reels 13/13, -14,3 LUFS, 532 frame VO utuh.
+
 ### 1 Desember 2026
 
 - **EP 01 v5 (masukan Firas: suara "1999" hilang sebagian).** Penyebab: jeda dipotong berdasarkan waktu kata dari transkripsi, padahal transkripsi salah menaruh akhir "1999" (diucapkan 0,1 sampai 2,7 detik, terbaca selesai 1,1). Potongan v3 dan v4 memakan 1,35 detik "1999" plus 9 ujung kata lain. Aturan baru: VO hanya dipotong di sunyi murni menurut energi audio (di bawah -50 dBFS), lalu dicek detik bersuara sebelum dan sesudah sama (50,00 lawan 49,99) dan semua 532 frame bicara terdengar di file akhir. VO kini praktis tempo asli, 63,8 detik. Detak pembuka dipelankan. Preview `out/preview-reels.mp4` lolos check.py reels 13/13 (peringatan: resolusi preview, subtitle opsional), -14,1 LUFS.

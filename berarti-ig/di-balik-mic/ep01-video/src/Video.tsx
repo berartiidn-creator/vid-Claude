@@ -709,7 +709,7 @@ const Overlay: React.FC<{t: number; f: number}> = ({t, f}) => {
     );
   }
   // konfeti saat berhasil lewat
-  if (t >= T.lewat - 0.05 && t < T.lewat + 1.8) {
+  if (s.nama === 'wajah-lega' && t >= T.lewat - 0.05 && t < T.lewat + 1.8) {
     const dt = t - T.lewat + 0.05;
     const warnaK = ['#F55000', KUNING, '#2fb36d', '#4b7bd1', '#e57aa0', '#ffffff'];
     const pk: React.ReactNode[] = [];
