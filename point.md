@@ -81,6 +81,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 3 Desember 2026
 
+- **EP 02 naskah versi 2 (Firas minta buat ulang).** Hook adegan "Slide ke-3, dosen natap kamu, kalimatmu hilang." (80,0), lalu balikan "Kamu bukan lupa 10 slide yang kamu hafal semalam", bukti Arnsten Yale 2009 di detik 8, loop penutup kembali ke slide ke-3. 112 kata, sekitar 41 detik pada 165 kata per menit, semua tanda beats.py bersih. Ditolak: hook "stres ringan bisa bikin otakmu blank" karena melebihkan sumber.
 - **E-book Kalimat Pertama jadi (dari Firas, 13 halaman PDF), lanjut EP 02 BLANK.** Naskah Reels dan Story di `berarti-ig/di-balik-mic/ep02-blank.md`. Hook "Kamu bukan lupa materi. Semalam hafal 10 slide, pas maju kepalamu kosong." (80,0 STRONG; kalimat asli Firas 52,2). Sumber diganti dari de Quervain ke Arnsten 2009 (stres ringan tak terkendali melemahkan prefrontal dengan cepat). Teknik dari e-book hal. 13: diam 3 detik, napas, "Intinya begini". CTA komen PERTAMA. Story 5 frame: poll, skenario blank, quiz kalimat penyelamat, jawaban, link sticker e-book Rp19.000. Catatan: e-book hal. 2 menulis "bukan obat blank", jadi materi jualan tidak boleh menjanjikan blank hilang.
 
 ### 2 Desember 2026

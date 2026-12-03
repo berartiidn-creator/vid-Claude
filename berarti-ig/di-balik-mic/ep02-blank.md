@@ -1,65 +1,44 @@
 # Di Balik Mic · EP 02: BLANK
 
-Pilar Ternyata Tubuhmu · intro LPBK · sekitar 44 detik pada 165 kata per menit (Nathan sekitar 117 kata per menit, jadi sekitar 60 detik) · kata kunci PERTAMA ke e-book Kalimat Pertama.
+Pilar Ternyata Tubuhmu · intro LPBK · sekitar 41 detik pada 165 kata per menit (Nathan sekitar 117 kata per menit, jadi sekitar 57 detik) · kata kunci PERTAMA ke e-book Kalimat Pertama.
 
-Sampul: label **SEMALAM UDAH HAFAL**, judul besar **BLANK**, pil **Bukan lupa materi**.
+Sampul: label **SLIDE KE-3**, judul besar **BLANK**, pil **Bukan lupa materi**.
 
-## 1. Hook (hookscore.py)
+## 1. Hook (hookscore.py), versi 2
 
 | Skor | Rumus | Diucapkan | Di layar |
 |---|---|---|---|
-| **80,0 STRONG** | #22 Contrarian Flip + situasi | Kamu bukan lupa materi. Semalam hafal 10 slide, pas maju kepalamu kosong. | BUKAN LUPA MATERI / HAFAL 10 SLIDE, MAJU KOSONG |
-| 81,6 STRONG | #16 Verbatim Question | "Semalam udah hafal 10 slide, kok pas maju kosong?" Kamu bukan lupa materi. | KOK PAS MAJU KOSONG? |
-| 52,2 OK | #22 Contrarian Flip (kalimat asli) | Kamu bukan lupa materi. Bisa jadi otakmu sedang tertekan. | BUKAN LUPA MATERI |
+| **80,0 STRONG** | #21 Mid-Sentence Start, adegan | Slide ke-3, dosen natap kamu, kalimatmu hilang. | SLIDE KE-3. KALIMATMU HILANG. |
+| 80,0 STRONG | #25 label LPBK | Yale, 2009. Kalau kamu blank pas presentasi, kamu bukan lupa materi. | YALE 2009 / BUKAN LUPA MATERI |
+| 56,4 OK | #3 Nobody Tells You | Nggak ada yang bilang ini: blank di depan kelas bukan tanda kamu lupa 10 slide yang kamu hafal. | BLANK BUKAN LUPA |
 
-Dipakai yang pertama: kalimat pembuka dari Firas tetap di depan, situasi "10 slide" memberi kekonkretan yang membuat skornya naik dari 52 ke 80. Selisih dengan yang kedua hanya 1,6 poin.
+Dipakai adegan: penonton langsung masuk ke momen blank (gaya cerita Ternyata Begini), lalu kalimat Firas "kamu bukan lupa" jadi balikannya di detik 3. Bukti Yale 2009 tetap di detik 8. Ditolak: "Yale, 2009: stres ringan bisa bikin otakmu blank" (80) karena Arnsten tidak menulis "blank", itu melebih-lebihkan sumber.
 
-## 2. Naskah VO
+## 2. Naskah VO, versi 2
 
-```
-Kamu bukan lupa materi.
-Semalam hafal 10 slide, pas maju kepalamu kosong.
-Di balik mic-nya, ternyata...
-otakmu lagi tertekan.
-Tahun 2009, Amy Arnsten dari Yale merangkum banyak penelitian soal stres.
-Stres yang ringan pun, kalau terasa di luar kendali,
-bisa melemahkan prefrontal, otak bagian depan, dengan cepat.
-Itu bagian yang memegang apa yang mau kamu ucapkan berikutnya.
-Jadi materinya masih ada.
-Jalan untuk mengambilnya yang lagi macet.
-Makanya jangan dikejar.
-Diam 3 detik.
-Tarik napas pelan.
-Lalu pakai 1 kalimat penyelamat:
-"Intinya begini."
-Sambung dengan satu kalimat inti presentasimu.
-Siapkan kalimat itu sebelum maju, jangan dicari saat panik.
-Mau 6 kalimat penyelamat dan 100 pembuka anti blank?
-Komen PERTAMA, aku kirim link-nya lewat DM.
-Materinya udah kamu punya. Tinggal jalan kembalinya.
-```
 
-Untuk VO: "dua ribu sembilan", "sepuluh slide", "tiga detik", "satu kalimat", "enam kalimat", "seratus pembuka". "Arnsten" dibaca "arn-sten".
 
-Struktur: **Hook** (bukan lupa, kepala kosong) · **Bukti** (Arnsten 2009) · **Reframe** (materinya masih ada, jalannya yang macet) · **Teknik** (diam 3 detik, napas, "Intinya begini") · **Penutup** (komen PERTAMA).
+Untuk VO: "slide ketiga", "dua ribu sembilan", "sepuluh slide", "tiga detik", "satu kalimat", "enam kalimat", "seratus pembuka", "dua puluh situasi". "Arnsten" dibaca "arn-sten".
+
+Struktur: **Hook** (adegan blank di slide ke-3) · **Balikan** (bukan lupa 10 slide) · **Bukti** (Arnsten, Yale 2009) · **Reframe** (10 slide masih tersimpan, jalannya yang macet) · **Teknik** (diam 3 detik, napas, "Intinya begini") · **Penutup** (komen PERTAMA, loop ke slide ke-3).
 
 ## 3. Teks di layar
 
 | Perkiraan detik | Kartu |
 |---|---|
-| 0,0 | BUKAN LUPA MATERI (sudah tampil di frame 1) + label HAFAL 10 SLIDE, MAJU KOSONG |
-| 4,4 | DI BALIK MIC-NYA... |
-| 5,8 | OTAKMU TERTEKAN |
-| 6,9 | Kartu bukti: Arnsten, Yale · 2009 · Nature Reviews Neuroscience |
-| 10,9 | STRES RINGAN PUN |
-| 14,2 | PREFRONTAL MELEMAH |
-| 20,8 | MATERI MASIH ADA |
-| 25,5 | DIAM 3 DETIK |
-| 26,6 | TARIK NAPAS |
-| 29,5 | "INTINYA BEGINI." |
-| 32,4 | SIAPKAN SEBELUM MAJU |
-| 35,7 | 6 PENYELAMAT + 100 PEMBUKA, plus kartu contoh dari e-book: "Selamat pagi, Bapak dan Ibu penguji. Saya [nama], dan hari ini saya paparkan penelitian tentang [topik]." (sidang skripsi, 1.1) |
-| 38,9 | KOMEN: PERTAMA |
+| 0,0 | SLIDE KE-3. KALIMATMU HILANG. (frame 1) |
+| 2,5 | BUKAN LUPA 10 SLIDE |
+| 5,8 | DI BALIK MIC-NYA... |
+| 7,3 | OTAKMU TERTEKAN |
+| 8,4 | Kartu bukti: Arnsten, Yale · 2009 · Nature Reviews Neuroscience |
+| 12,0 | STRES RINGAN PUN |
+| 15,6 | OTAK DEPAN MELEMAH |
+| 20,4 | 10 SLIDE MASIH ADA |
+| 24,7 | DIAM 3 DETIK |
+| 25,8 | TARIK NAPAS |
+| 26,6 | "INTINYA BEGINI." |
+| 31,3 | 6 PENYELAMAT + 100 PEMBUKA, plus kartu contoh dari e-book: "Selamat pagi, Bapak dan Ibu penguji. Saya [nama], dan hari ini saya paparkan penelitian tentang [topik]." (sidang skripsi, 1.1) |
+| 35,3 | KOMEN: PERTAMA |
 
 Timing dihitung ulang dari VO asli setelah direkam.
 
@@ -67,7 +46,7 @@ Timing dihitung ulang dari VO asli setelah direkam.
 
 | Bagian | Di layar |
 |---|---|
-| Hook | Arti di podium, slide ke-3 di layar belakang, wajah berubah kosong, kartu catatan melayang menjauh |
+| Hook | Kamu di depan kelas, layar menampilkan slide ke-3, dosen menatap dari meja, wajah berubah kosong |
 | Bukti | Papan tulis: gambar otak sederhana, bagian depan menyala lalu meredup; kartu bukti Arnsten 2009 |
 | Reframe | Rak berisi 10 slide masih rapi, pintunya macet (visual "materi masih ada, jalannya macet") |
 | Teknik | Hitungan 3 detik di jam dinding, napas (bahu turun), balon kata "Intinya begini." |
@@ -81,7 +60,7 @@ Timing dihitung ulang dari VO asli setelah direkam.
 | "Itu bagian yang memegang apa yang mau kamu ucapkan berikutnya" | Arnsten 2009 (working memory prefrontal) | Penyederhanaan. Review ini sebagian besar dari penelitian hewan; jangan sebut "terbukti pada pembicara" |
 | "Materinya masih ada, jalan mengambilnya yang lagi macet" | Analogi. Sejalan dengan de Quervain dkk. 2000 (Nature Neuroscience): kortison mengganggu pemanggilan ingatan, bukan menghapusnya | Disampaikan sebagai analogi. De Quervain tidak dikutip di VO karena dosis diberikan 1 jam sebelum tes, bukan blank dalam hitungan detik |
 | "Diam 3 detik, tarik napas, Intinya begini" | E-book Kalimat Pertama hal. 13 | Teknik, bukan temuan riset |
-| "Semalam hafal 10 slide" | Skenario ilustrasi | Bukan data |
+| "Slide ke-3", "10 slide yang kamu hafal semalam" | Skenario ilustrasi | Bukan data |
 
 Catatan: blueprint lama menulis BLANK dengan sumber de Quervain. Diganti ke Arnsten karena de Quervain mengukur efek kortison 1 jam setelah diberikan, sedangkan blank saat presentasi terjadi dalam hitungan detik.
 
