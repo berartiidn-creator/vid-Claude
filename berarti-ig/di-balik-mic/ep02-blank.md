@@ -58,7 +58,7 @@ Struktur: **Hook** (bukan lupa, kepala kosong) · **Bukti** (Arnsten 2009) · **
 | 26,6 | TARIK NAPAS |
 | 29,5 | "INTINYA BEGINI." |
 | 32,4 | SIAPKAN SEBELUM MAJU |
-| 35,7 | 6 PENYELAMAT + 100 PEMBUKA |
+| 35,7 | 6 PENYELAMAT + 100 PEMBUKA, plus kartu contoh dari e-book: "Selamat pagi, Bapak dan Ibu penguji. Saya [nama], dan hari ini saya paparkan penelitian tentang [topik]." (sidang skripsi, 1.1) |
 | 38,9 | KOMEN: PERTAMA |
 
 Timing dihitung ulang dari VO asli setelah direkam.
@@ -85,7 +85,7 @@ Timing dihitung ulang dari VO asli setelah direkam.
 
 Catatan: blueprint lama menulis BLANK dengan sumber de Quervain. Diganti ke Arnsten karena de Quervain mengukur efek kortison 1 jam setelah diberikan, sedangkan blank saat presentasi terjadi dalam hitungan detik.
 
-## 6. Story (5 frame)
+## 6. Story (6 frame)
 
 Satu ajakan saja: link sticker ke Lynk di frame 5.
 
@@ -95,7 +95,8 @@ Satu ajakan saja: link sticker ke Lynk di frame 5.
 | 2 | Slide ke-3. Dosen lagi natap kamu. Kalimat berikutnya hilang. 3 detik rasanya kayak 3 menit. | Emoji slider 😵 "Seberapa relate?" |
 | 3 | Kalau itu terjadi, kalimat mana yang paling aman? | Quiz: A. "Maaf, saya lupa." · B. "Intinya begini: ..." · C. "Eee..." (jawaban B) |
 | 4 | Diam 3 detik. Tarik napas pelan. Lalu: "Intinya begini: [satu kalimat inti]." Kamu balik ke pesan utama, dan terdengar seperti sengaja merangkum. | Tidak ada |
-| 5 | Ada 5 kalimat penyelamat lain + 100 pembuka anti blank untuk 20 situasi. Bukan obat blank, tapi pegangan supaya kamu bisa mulai dan kembali. Rp19.000. | Link sticker: "Ambil Kalimat Pertama" ke Lynk |
+| 5 | Biar nggak blank dari awal, siapkan kalimat pertamamu. Contoh dari e-book, sidang skripsi: "Selamat pagi, Bapak dan Ibu penguji. Saya [nama], dan hari ini saya paparkan penelitian tentang [topik]." Lanjut alasan: "Masalah ini penting karena [dampaknya]." Lalu janji: "Saya paparkan latar belakang, metode, hasil, dan kesimpulan dalam [lima belas] menit." | Question sticker: "Kamu presentasi apa minggu ini?" |
+| 6 | Ada 99 pembuka lain untuk 20 situasi + 5 kalimat penyelamat lain. Bukan obat blank, tapi pegangan supaya kamu bisa mulai dan kembali. Rp19.000. | Link sticker: "Ambil Kalimat Pertama" ke Lynk |
 
 Frame 2 memakai skenario umum. Kalau Firas punya cerita blank sendiri, ganti dengan versi asli: {{kapan, di acara apa, kalimat apa yang hilang}}. Jangan pakai cerita karangan atas nama Firas.
 
