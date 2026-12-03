@@ -79,6 +79,10 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ## 6. Log diskusi (terbaru di atas)
 
+### 3 Desember 2026
+
+- **E-book Kalimat Pertama jadi (dari Firas, 13 halaman PDF), lanjut EP 02 BLANK.** Naskah Reels dan Story di `berarti-ig/di-balik-mic/ep02-blank.md`. Hook "Kamu bukan lupa materi. Semalam hafal 10 slide, pas maju kepalamu kosong." (80,0 STRONG; kalimat asli Firas 52,2). Sumber diganti dari de Quervain ke Arnsten 2009 (stres ringan tak terkendali melemahkan prefrontal dengan cepat). Teknik dari e-book hal. 13: diam 3 detik, napas, "Intinya begini". CTA komen PERTAMA. Story 5 frame: poll, skenario blank, quiz kalimat penyelamat, jawaban, link sticker e-book Rp19.000. Catatan: e-book hal. 2 menulis "bukan obat blank", jadi materi jualan tidak boleh menjanjikan blank hilang.
+
 ### 2 Desember 2026
 
 - **EP 01 v7 (masukan Firas: v6 makin jelek, buat mirip kualitas referensi).** Dibandingkan berdampingan dengan 4 video referensi. Perubahan: tokoh kartun datar (MeshToonMaterial dua nada) kepala putih #fbfaf5, garis tepi dua kali lebih tebal; cahaya lebih terang, matahari kuat dengan bayangan tajam (shadow map 4096), exposure 1,32; dinding kiri berlubang jendela dengan pemandangan langit, gedung, pohon; bercak dinding dihapus; kamera close-up diganti setengah badan; DOF dan vinyet dikurangi. Dibuang dari v6: bloom, debu, hentakan potongan, kata besar SEBELUM dan KALIMAT PERTAMA, konfeti, kilau, titik 1-2-3. Render 1080x1920 `ep01-video/out/ep01-v7.mp4`, lolos check.py reels 13/13, -14,3 LUFS, VO utuh. Banding: `out/banding-v7.png`. Pelajaran: efek tambahan (glow, partikel, teks besar) tidak membuat lebih bagus; yang membuat referensi bagus adalah gaya tokoh datar bergaris tebal dan cahaya terang tajam.
