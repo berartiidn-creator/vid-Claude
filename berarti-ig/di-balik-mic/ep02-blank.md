@@ -8,7 +8,7 @@ Sampul: label **SLIDE KE-3**, judul besar **BLANK**, pil **Bukan lupa materi**.
 
 | Skor | Rumus | Diucapkan | Di layar |
 |---|---|---|---|
-| **80,0 STRONG** | #21 Mid-Sentence Start, adegan | Slide ke-3, dosen natap kamu, kalimatmu hilang. | SLIDE KE-3. KALIMATMU HILANG. |
+| **77,8 STRONG** | #21 Mid-Sentence Start, adegan | Slide ke-3, dosen natap kamu, kalimatmu hilang. | SLIDE KE-3. KALIMATMU HILANG. |
 | 80,0 STRONG | #25 label LPBK | Yale, 2009. Kalau kamu blank pas presentasi, kamu bukan lupa materi. | YALE 2009 / BUKAN LUPA MATERI |
 | 56,4 OK | #3 Nobody Tells You | Nggak ada yang bilang ini: blank di depan kelas bukan tanda kamu lupa 10 slide yang kamu hafal. | BLANK BUKAN LUPA |
 
@@ -16,7 +16,26 @@ Dipakai adegan: penonton langsung masuk ke momen blank (gaya cerita Ternyata Beg
 
 ## 2. Naskah VO, versi 2
 
-
+```
+Slide ke-3, dosen natap kamu, kalimatmu hilang.
+Kamu bukan lupa 10 slide yang kamu hafal semalam.
+Di balik mic-nya, ternyata...
+otakmu lagi tertekan.
+Yale, 2009. Amy Arnsten merangkum riset soal stres dan otak.
+Menurut Arnsten, stres ringan pun, kalau terasa di luar kendali,
+bisa melemahkan otak bagian depan dengan cepat.
+Itu bagian yang menyiapkan kalimat berikutnya.
+10 slide-mu masih tersimpan.
+Yang macet, jalan untuk mengambilnya.
+Jadi jangan dikejar.
+Diam 3 detik.
+Tarik napas.
+Lalu bilang: "Intinya begini."
+Sambung dengan 1 kalimat inti yang udah kamu siapkan.
+Aku tulis 6 kalimat penyelamat dan 100 pembuka buat 20 situasi.
+Komen PERTAMA, aku kirim lewat DM.
+Biar di slide ke-3, kamu tahu harus bilang apa.
+```
 
 Untuk VO: "slide ketiga", "dua ribu sembilan", "sepuluh slide", "tiga detik", "satu kalimat", "enam kalimat", "seratus pembuka", "dua puluh situasi". "Arnsten" dibaca "arn-sten".
 
