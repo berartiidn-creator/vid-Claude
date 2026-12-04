@@ -94,7 +94,7 @@ export const SHOTS: Shot[] = [
   {t0: pre(T.yang3), t1: pre(T.adalah), nama: 'papan-otomatis', pos: [-0.45, 2.02, -1.7], pos2: [-0.55, 2.04, -1.85], lihat: PAPAN_LIHAT, fov: 56},
   {t0: pre(T.adalah), t1: T.latih1 + 0.3, nama: 'kamu-rakit', pos: [1.35, 1.55, -1.65], pos2: [1.45, 1.55, -1.9], lihat: 'P', fov: 52},
   {t0: T.latih1 + 0.3, t1: pre(T.makanya), nama: 'papan-otomatis2', pos: [-0.55, 2.04, -1.85], pos2: [-0.6, 2.06, -1.95], lihat: PAPAN_LIHAT, fov: 56},
-  {t0: pre(T.makanya), t1: pre(T.ucapkan), nama: 'rumah-lebar', pos: R([0.9, 1.6, 2.9]), pos2: R([0.6, 1.55, 2.5]), lihat: R([-0.1, 1.25, -0.6]), fov: 52},
+  {t0: pre(T.makanya), t1: pre(T.ucapkan), nama: 'rumah-lebar', pos: R([0.55, 1.5, 2.1]), pos2: R([0.42, 1.48, 1.85]), lihat: R([-0.1, 1.28, -0.6]), fov: 52},
   {t0: pre(T.ucapkan), t1: pre(T.contohnya), nama: 'rumah-dekat', pos: R([0.25, 1.55, 2.35]), pos2: R([0.2, 1.55, 2.1]), lihat: 'P', fov: 50},
   {t0: pre(T.contohnya), t1: pre(T.selamat), nama: 'sidang-tadi', pos: [3.4, 2.3, 0.6], pos2: [3.25, 2.25, 0.35], lihat: [2.1, 1.3, -3.4], fov: 52},
   {t0: pre(T.selamat), t1: pre(T.saya), nama: 'kamu-salam', pos: [2.0, 1.62, -1.55], pos2: [2.0, 1.6, -1.75], lihat: [2.0, 1.72, -3.55], fov: 54},
@@ -553,7 +553,7 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const tampil = n === 'pertama' && t > T.komen ? 'PERTAMA' : kata.w;
     const kk = outBack(prog(t, kata.s - 0.05, kata.s + 0.08), 2.2);
     const warna = SOROT.has(n) || tampil === 'PERTAMA' ? KUNING : '#ffffff';
-    const capY = t < pre(T.kamu2) ? 1120 : s.nama.startsWith('papan') || s.nama.includes('jurnal') ? 1420 : 1210;
+    const capY = t < pre(T.kamu2) ? 1120 : s.nama.startsWith('papan') || s.nama.includes('jurnal') ? 1420 : s.nama === 'rumah-lebar' ? 1060 : 1210;
     el.push(
       <text key="cap" x={W / 2} y={capY} textAnchor="middle" fontFamily="Inter, DejaVu Sans, sans-serif" fontWeight={900} fontSize={88}
         fill={warna} stroke="#111" strokeWidth={11} paintOrder="stroke" strokeLinejoin="round"
@@ -766,12 +766,12 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const baris: [string, number][] = [['Selamat pagi, Bapak dan Ibu penguji.', T.selamat], ['Hari ini saya akan memaparkan', T.hari], ['penelitian tentang jam tidur dan', T.tentang2 - 0.5], ['fokus belajar mahasiswa.', T.belajar - 0.4]];
     el.push(
       <g key="kutip" opacity={1 - keluar} transform={`translate(${W / 2} ${470 - 60 * keluar}) scale(${k.toFixed(3)})`}>
-        <rect x={-505} y={-210} width={1010} height={440} rx={30} fill="#fffaf0" stroke={GELAP} strokeWidth={7} />
+        <rect x={-505} y={-210} width={1010} height={110 + 78 * Math.max(1, baris.reduce((a, [, tb]) => a + ease(prog(t, tb - 0.42, tb - 0.14)), 0))} rx={30} fill="#fffaf0" stroke={GELAP} strokeWidth={7} />
         <rect x={-505} y={-210} width={1010} height={74} rx={30} fill="#0F3822" />
         <rect x={-505} y={-160} width={1010} height={24} fill="#0F3822" />
         <text x={-470} y={-160} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={32} fill={KUNING} letterSpacing={2}>CONTOH KALIMAT PERTAMA · SIDANG SKRIPSI</text>
         {baris.map(([b, tb], i) => (
-          <text key={i} x={-470} y={-62 + i * 78} fontFamily="Inter, sans-serif" fontWeight={i === 0 ? 900 : 800} fontSize={51} fill={GELAP} opacity={prog(t, tb - 0.15, tb + 0.15)}>{b}</text>
+          <text key={i} x={-470} y={-62 + i * 78} fontFamily="Inter, sans-serif" fontWeight={i === 0 ? 900 : 800} fontSize={51} fill={GELAP} opacity={prog(t, tb - 0.12, tb + 0.15)}>{b}</text>
         ))}
       </g>,
     );

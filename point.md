@@ -91,6 +91,11 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
   - E-book: setelah sampul dan angka 100 serta 20, muncul 4 kartu contoh (Sidang skripsi, Rapat mingguan, Interview kerja, MC acara formal) satu per satu sesuai ucapan. Teksnya persis dari e-book (bagian LANGSUNG). Kalimatnya disapu stabilo.
   - Kartu kutipan diperbesar (font 46 menjadi 51, lebar kartu 1010).
   - Arahan per frame ditulis ulang menjadi 29 shot.
+  - Polesan sebelum render final:
+    - kartu kutipan memanjang mengikuti baris yang muncul, tanpa ruang kosong;
+    - adegan kamar lebih dekat sehingga kaki garis tidak terlihat;
+    - subtitle di adegan kamar dinaikkan supaya tidak menimpa kartu KALIMAT PERTAMA.
+    - Jeda VO diukur: hanya 0,7 detik yang bisa dirapatkan, jadi durasi 71 detik dibiarkan.
   - Preview v3 `ep02-video/out/preview-reels.mp4` (540x960, 71,17 detik).
     - check.py reels: 13/13 lolos.
     - Loudness -14,0 LUFS.
