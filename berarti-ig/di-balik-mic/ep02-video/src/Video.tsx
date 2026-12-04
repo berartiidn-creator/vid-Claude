@@ -92,7 +92,7 @@ export const SHOTS: Shot[] = [
   {t0: pre(T.ucapkan), t1: pre(T.contohnya), nama: 'rumah-dekat', pos: R([0.25, 1.55, 2.35]), pos2: R([0.2, 1.55, 2.1]), lihat: 'P', fov: 50},
   {t0: pre(T.contohnya), t1: pre(T.selamat), nama: 'sidang-tadi', pos: [3.5, 2.3, 0.7], pos2: [3.3, 2.25, 0.4], lihat: [1.6, 1.25, -3.2], fov: 52},
   {t0: pre(T.selamat), t1: pre(T.saya), nama: 'kamu-salam', pos: [2.0, 1.55, -1.6], pos2: [2.0, 1.53, -1.8], lihat: 'P', fov: 52},
-  {t0: pre(T.saya), t1: pre(T.jam), nama: 'penguji-angguk', pos: [1.1, 1.38, -2.25], pos2: [1.1, 1.38, -2.05], lihat: LIHAT_PENGUJI, fov: 54},
+  {t0: pre(T.saya), t1: pre(T.jam), nama: 'penguji-angguk', pos: [1.1, 1.4, -2.5], pos2: [1.1, 1.4, -2.3], lihat: [1.1, 1.22, -0.5], fov: 70},
   {t0: pre(T.jam), t1: pre(T.aku), nama: 'kamu-yakin', pos: [-0.6, 2.3, 0.4], pos2: [-0.45, 2.25, 0.1], lihat: [1.9, 1.45, -3.5], fov: 46},
   {t0: pre(T.aku), t1: pre(T.komen), nama: 'ebook', pos: [3.5, 2.3, 0.7], pos2: [3.3, 2.25, 0.4], lihat: [1.6, 1.25, -3.2], fov: 52},
   {t0: pre(T.komen), t1: pre(T.aku2), nama: 'komen', pos: [2.65, 2.0, -1.55], pos2: [2.6, 1.98, -1.7], lihat: [2.0, 1.32, -3.55], fov: 50},
@@ -728,9 +728,9 @@ const LapisEbook: React.FC<{t: number}> = ({t}) => {
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #fffaf0 0%, #F5F2EA 60%, #e9e2d2 100%)'}} />
       {halaman.map((h, i) => {
         const rot = (i - 1) * 14 * fan, dx = (i - 1) * 300 * fan, dy = 40 + Math.abs(i - 1) * 50 * fan;
-        return <Img key={h} src={staticFile(`${P}/img/${h}.png`)} style={{position: 'absolute', left: W / 2 - 190 + dx, top: 360 + dy, width: 380, borderRadius: 14, boxShadow: '0 18px 40px rgba(0,0,0,0.25)', transform: `rotate(${rot}deg)`, opacity: fan}} />;
+        return <Img key={h} src={staticFile(`${P}/img/${h}.png`)} style={{position: 'absolute', left: W / 2 - 210 + dx, top: 400 + dy, width: 420, borderRadius: 14, boxShadow: '0 18px 40px rgba(0,0,0,0.25)', transform: `rotate(${rot}deg)`, opacity: fan}} />;
       })}
-      <Img src={staticFile(`${P}/img/ebook-01.png`)} style={{position: 'absolute', left: W / 2 - 215, top: lerp(1400, 300, ka) - 160 * fan, width: 430, borderRadius: 18, boxShadow: '0 24px 60px rgba(0,0,0,0.35)', transform: `scale(${lerp(1, 0.78, fan)}) rotate(${-3 + 3 * fan}deg)`, transformOrigin: '50% 0%'}} />
+      <Img src={staticFile(`${P}/img/ebook-01.png`)} style={{position: 'absolute', left: W / 2 - 280, top: lerp(1400, 290, ka) - 110 * fan, width: 560, borderRadius: 18, boxShadow: '0 24px 60px rgba(0,0,0,0.35)', transform: `scale(${lerp(1, 0.66, fan)}) rotate(${-3 + 3 * fan}deg)`, transformOrigin: '50% 0%'}} />
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute'}}>
         {t >= T.seratus - 0.1 && (
           <g transform={`translate(190 ${300 + 520 * (1 - fan)}) scale(${outBack(prog(t, T.seratus - 0.1, T.seratus + 0.2))})`}>
