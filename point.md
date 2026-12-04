@@ -79,6 +79,10 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ## 6. Log diskusi (terbaru di atas)
 
+### 4 Desember 2026
+
+- **EP 02 BLANK: arahan animasi dan animasi dibuat.** VO Nathan (71,08 detik, naskah v4 dengan sedikit perubahan kata). Arahan per frame: `berarti-ig/di-balik-mic/ep02-animation-direction.md` (24 shot). Proyek: `berarti-ig/di-balik-mic/ep02-video/` (salinan sistem EP 01 v7; kelas.tsx ditambah papan khusus dan opsi tanpa meja siswa, jurnal bisa diisi teks lain). Set: ruang sidang (3 penguji, meja taplak hijau, slide di papan), gambar kapur otak dan jalan macet di papan, kamar malam H-1. Sampul e-book dan halaman 5 sampai 7 diambil dari PDF dengan pdftoppm ke `public/ep02/img/` (tidak di-commit). Kata kunci PERTAMA.
+
 ### 3 Desember 2026
 
 - **Kritik naskah EP 02 versi Firas.** Hook "Kamu bukan lupa materi. Bisa jadi otakmu sedang tertekan." 52,2 (tidak konkret, jawaban dibocorkan di detik 2); adegan "Giliranmu maju..." 35,8. Celah logika: adegan bilang kalimat pertama yang hilang, solusinya menyiapkan kalimat pertama, tanpa menjelaskan kenapa yang disiapkan bisa bertahan. Kata kunci KALIMAT ditolak (kata umum, memicu DM salah, beda dengan EP 01 dan blueprint); tetap PERTAMA. Versi perbaikan `berarti-ig/di-balik-mic/ep02-naskah-v4.txt`: hook "Sidang, 3 penguji natap kamu, kalimat pertamamu hilang." (81,4) yang menyambung ke contoh Dita (sidang), penghubung "kalimat yang terlatih sampai otomatis biasanya tetap keluar" (sejalan dengan review Arnsten soal respons kebiasaan saat stres, perlu dibaca penuh).
