@@ -6,7 +6,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SR = 44100
-DUR = 73.0
+DUR = 72.0
 BPM = 100
 BEAT = 60 / BPM
 rng = np.random.default_rng(5)
@@ -42,8 +42,8 @@ MELODI = [72, 74, 76, 79, 76, 74, 72, 69]
 
 # EP 02: tegang (sidang, blank) -> hening saat kalimat hilang -> tegang -> groove (penjelasan otak) -> pelan (latihan di rumah dan contoh) -> cerah (e-book dan ajakan)
 BAG = [(0.0, 'tegang'), (w('hilang') - 0.05, 'hening'), (w('kamu', 2) - 0.1, 'tegang'), (w('di') - 0.1, 'groove'),
-       (w('makanya') - 0.1, 'pelan'), (w('aku') - 0.1, 'cerah'), (71.2, 'akhir')]
-T_END = 71.2
+       (w('makanya') - 0.1, 'pelan'), (w('aku') - 0.1, 'cerah'), (70.05, 'akhir')]
+T_END = 70.05
 def bagian(t):
     nama = BAG[0][1]
     for t0, b in BAG:

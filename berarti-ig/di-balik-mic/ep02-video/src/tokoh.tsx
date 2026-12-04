@@ -3,7 +3,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 
 export type Ekspresi = 'netral' | 'gugup' | 'kaget' | 'kosong' | 'lega' | 'yakin' | 'tanya' | 'senyum' | 'sinis' | 'mikir' | 'semangat' | 'paham';
-export type Rambut = 'firas' | 'poni' | 'samping' | 'panjang' | 'kuncir' | 'keriting' | 'cepak';
+export type Rambut = 'firas' | 'poni' | 'samping' | 'panjang' | 'kuncir' | 'keriting' | 'cepak' | 'kerudung';
 export type Baju = {jenis: 'kaos' | 'hoodie' | 'jaket' | 'flanel'; warna: string; luar?: string; celana: string; garis?: string};
 export type Pose = 'berdiri' | 'duduk' | 'jalan';
 export type Lengan = 'turun' | 'angkat' | 'tunjuk' | 'pegang' | 'dagu' | 'telepon' | 'pinggang' | 'rentang' | 'kepal' | 'garuk' | 'dada' | 'tenang' | 'goyang' | 'tunjukAtas' | 'peluk' | 'kapur';
@@ -101,9 +101,8 @@ export function teksturWajah(ekspresi: Ekspresi, mulut: number, kacamata: boolea
       alis(-26, -22, -22, -26);
       break;
     case 'senyum':
-      oval(cx - dx, ey + 4, 9, 9); oval(cx + dx, ey + 4, 9, 9);
-      garis([[cx - dx - 16, ey - 6], [cx - dx + 16, ey - 6]], 7); garis([[cx + dx - 16, ey - 6], [cx + dx + 16, ey - 6]], 7);
-      alis(-30, -28, -28, -30);
+      busur(cx - dx, ey + 10, 14, Math.PI * 1.12, Math.PI * 1.88, 7); busur(cx + dx, ey + 10, 14, Math.PI * 1.12, Math.PI * 1.88, 7);
+      alis(-34, -38, -38, -34, 10); pipi(0.45);
       break;
     case 'yakin':
       mata(9, 12);
@@ -139,10 +138,11 @@ export function teksturWajah(ekspresi: Ekspresi, mulut: number, kacamata: boolea
       case 'gugup': garis([[cx - 24, my], [cx - 12, my - 6], [cx, my], [cx + 12, my - 6], [cx + 24, my]], 5); break;
       case 'kosong': garis([[cx - 10, my], [cx + 10, my]], 5); break;
       case 'lega': case 'semangat': g.fillStyle = '#3a1414'; g.beginPath(); g.moveTo(cx - 32, my - 8); g.quadraticCurveTo(cx, my + 38, cx + 32, my - 8); g.closePath(); g.fill(); g.fillStyle = '#d9666f'; oval(cx, my + 12, 12, 6); g.fillStyle = TINTA; break;
-      case 'senyum': case 'sinis': busur(cx + 8, my - 26, 26, Math.PI * 0.25, Math.PI * 0.72, 6); break;
+      case 'senyum': g.fillStyle = '#3a1414'; g.beginPath(); g.moveTo(cx - 26, my - 2); g.quadraticCurveTo(cx, my + 28, cx + 26, my - 2); g.closePath(); g.fill(); g.fillStyle = '#d9666f'; oval(cx, my + 9, 9, 4); g.fillStyle = TINTA; break;
+      case 'sinis': busur(cx + 10, my - 22, 24, Math.PI * 0.28, Math.PI * 0.7, 6); break;
       case 'tanya': garis([[cx - 14, my], [cx + 14, my - 3]], 5); break;
       case 'mikir': garis([[cx - 12, my + 2], [cx + 14, my - 4]], 5); break;
-      case 'yakin': busur(cx, my - 30, 30, Math.PI * 0.25, Math.PI * 0.75, 6); break;
+      case 'yakin': busur(cx, my - 34, 36, Math.PI * 0.22, Math.PI * 0.78, 7); break;
       default: busur(cx, my - 24, 22, Math.PI * 0.3, Math.PI * 0.7, 6);
     }
   }
@@ -296,6 +296,23 @@ const RambutMesh: React.FC<{jenis: Rambut; m: THREE.Material}> = ({jenis, m}) =>
           {jumbai(0.9, [-0.35, 0, 0.35])}
         </group>
       );
+    case 'kerudung': {
+      // kerudung: menutup kepala dan sisi, wajah terbuka di depan (+z), kain menjuntai ke bahu
+      const r = 0.322;
+      const atas = new THREE.SphereGeometry(r, 48, 16, 0, Math.PI * 2, 0, 0.66);
+      const sisi = new THREE.SphereGeometry(r, 48, 28, Math.PI / 2 + 0.98, Math.PI * 2 - 1.96, 0.6, Math.PI - 0.72);
+      const juntai = new THREE.CylinderGeometry(0.25, 0.43, 0.42, 40, 1, true);
+      return (
+        <group>
+          <mesh geometry={atas} material={m} castShadow /><mesh geometry={atas} material={garisLuar} scale={1.045} />
+          <mesh geometry={sisi} material={m} castShadow /><mesh geometry={sisi} material={garisLuar} scale={1.045} />
+          <mesh geometry={juntai} material={m} position={[0, -0.37, -0.01]} castShadow />
+          <mesh geometry={juntai} material={garisLuar} position={[0, -0.37, -0.01]} scale={[1.05, 1.0, 1.05]} />
+          <mesh material={m} position={[0, -0.215, 0.215]} scale={[0.2, 0.05, 0.07]}><sphereGeometry args={[1, 20, 12]} /></mesh>
+          <mesh material={mt('#f2d27a')} position={[0, -0.24, 0.27]}><sphereGeometry args={[0.022, 12, 10]} /></mesh>
+        </group>
+      );
+    }
     case 'keriting':
       return (
         <group>

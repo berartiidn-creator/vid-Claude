@@ -16,7 +16,7 @@ import {Kelas, JurnalProp, KartuProp, PapanKomen, Telepon, StatusPapan} from './
 import {EffectComposer, DepthOfField, Vignette} from '@react-three/postprocessing';
 
 export const FPS = 24, W = 1080, H = 1920;
-const VO_DUR = 71.08;
+const VO_DUR = 69.94;
 export const DURASI = VO_DUR + 1.2;
 const P = 'ep02';
 
@@ -47,7 +47,7 @@ export const T = {
   menyusun: w('menyusun'), kalimat2: w('kalimat', 2), hafalan: w('hafalanmu'), ada: w('ada'), tapi: w('tapi'), jalan: w('jalan'), mengaksesnya: w('mengaksesnya'), macet: w('macet'),
   yang3: w('yang', 3), keluar: w('keluar'), latih1: w('latih'), otomatis: w('otomatis'), makanya: w('makanya'), latih2: w('latih', 2),
   rumah: w('rumah'), ucapkan: w('ucapkan'), keras: w('keras-keras'), tiga2: w('3', 2), contohnya: w('contohnya'), selamat: w('selamat'),
-  saya: w('saya'), jam: w('jam'), mahasiswa: w('mahasiswa'), aku: w('aku'), seratus: w('100'), duapuluh: w('20'), mulai: w('mulai'),
+  saya: w('saya'), hari: w('hari'), tentang2: w('tentang', 2), belajar: w('belajar'), jam: w('jam'), mahasiswa: w('mahasiswa'), aku: w('aku'), seratus: w('100'), duapuluh: w('20'), mulai: w('mulai'),
   sidang3: w('sidang', 3), rapat: w('rapat'), interview: w('interview'), mc: w('mc'), komen: w('komen'), aku2: w('aku', 2), dm: w('dm'),
   biar: w('biar'), kamuAkhir: w('kamu', 5), apa: w('apa'),
 };
@@ -58,7 +58,7 @@ const SPOT_PODIUM: V3 = [2.0, 0, -3.55];
 const MIC: V3 = [2.0, 1.2, -2.74];
 const KEPALA_KAMU: V3 = [2.0, 1.47, -3.55];
 const PENGUJI: {x: number; z: number; rambut: Rambut; wr: string; baju: Baju; kacamata?: boolean; kumis?: boolean}[] = [
-  {x: 0.1, z: -0.5, rambut: 'panjang', wr: '#2a1a12', baju: {jenis: 'jaket', warna: '#ffffff', luar: '#8a2f3d', celana: '#2f3b52'}, kacamata: true},
+  {x: 0.1, z: -0.5, rambut: 'kerudung', wr: '#7d6a8f', baju: {jenis: 'jaket', warna: '#ffffff', luar: '#8a2f3d', celana: '#2f3b52'}, kacamata: true},
   {x: 1.1, z: -0.5, rambut: 'samping', wr: '#cfcfcf', baju: {jenis: 'jaket', warna: '#ffffff', luar: '#1d2a44', celana: '#2a2f3a'}, kacamata: true, kumis: true},
   {x: 2.1, z: -0.5, rambut: 'cepak', wr: '#1b1b1b', baju: {jenis: 'flanel', warna: '#8a5a2b', garis: '#3b2412', celana: '#3a3a3a'}},
 ];
@@ -71,11 +71,11 @@ const BAJU_RUMAH: Baju = {jenis: 'hoodie', warna: '#f3efe6', luar: '#22a39a', ce
 type Shot = {t0: number; t1: number; nama: string; pos: V3; pos2?: V3; lihat: V3 | 'P'; fov: number; fov2?: number; roll?: number};
 const PAPAN_CAM: V3 = [-0.6, 2.05, -1.55];
 const PAPAN_LIHAT: V3 = [-0.6, 2.08, -4.45];
-const POV: V3 = [2.0, 1.52, -3.1];
+const POV: V3 = [1.1, 1.62, -3.75];
 const LIHAT_PENGUJI: V3 = [1.1, 1.18, -0.5];
 const R = (v: V3): V3 => [RUMAH[0] + v[0], RUMAH[1] + v[1], RUMAH[2] + v[2]];
 export const SHOTS: Shot[] = [
-  {t0: 0, t1: pre(T.natap), nama: 'pov-penguji', pos: POV, pos2: [1.9, 1.5, -2.85], lihat: LIHAT_PENGUJI, fov: 74},
+  {t0: 0, t1: pre(T.natap), nama: 'pov-penguji', pos: POV, pos2: [1.1, 1.6, -3.45], lihat: LIHAT_PENGUJI, fov: 72},
   {t0: pre(T.natap), t1: pre(T.kalimat1), nama: 'penguji-tatap', pos: [1.1, 1.38, -2.55], pos2: [1.1, 1.36, -2.3], lihat: KEPALA_PENGUJI(1), fov: 46},
   {t0: pre(T.kalimat1), t1: T.kamu2 - 0.1, nama: 'kamu-blank', pos: [2.0, 1.55, -1.55], pos2: [2.0, 1.52, -1.85], lihat: 'P', fov: 50},
   {t0: T.kamu2 - 0.1, t1: pre(T.di), nama: 'kamu-materi', pos: [1.15, 1.55, -1.75], pos2: [1.25, 1.55, -1.9], lihat: 'P', fov: 52},
@@ -91,14 +91,14 @@ export const SHOTS: Shot[] = [
   {t0: pre(T.makanya), t1: pre(T.ucapkan), nama: 'rumah-lebar', pos: R([0.9, 1.6, 2.9]), pos2: R([0.6, 1.55, 2.5]), lihat: R([-0.1, 1.25, -0.6]), fov: 52},
   {t0: pre(T.ucapkan), t1: pre(T.contohnya), nama: 'rumah-dekat', pos: R([0.25, 1.55, 2.35]), pos2: R([0.2, 1.55, 2.1]), lihat: 'P', fov: 50},
   {t0: pre(T.contohnya), t1: pre(T.selamat), nama: 'sidang-tadi', pos: [3.5, 2.3, 0.7], pos2: [3.3, 2.25, 0.4], lihat: [1.6, 1.25, -3.2], fov: 52},
-  {t0: pre(T.selamat), t1: pre(T.saya), nama: 'kamu-salam', pos: [2.0, 1.55, -1.6], pos2: [2.0, 1.53, -1.8], lihat: 'P', fov: 52},
+  {t0: pre(T.selamat), t1: pre(T.saya), nama: 'kamu-salam', pos: [2.0, 1.62, -1.55], pos2: [2.0, 1.6, -1.75], lihat: [2.0, 1.72, -3.55], fov: 54},
   {t0: pre(T.saya), t1: pre(T.jam), nama: 'penguji-angguk', pos: [1.1, 1.4, -2.5], pos2: [1.1, 1.4, -2.3], lihat: [1.1, 1.22, -0.5], fov: 70},
-  {t0: pre(T.jam), t1: pre(T.aku), nama: 'kamu-yakin', pos: [-0.6, 2.3, 0.4], pos2: [-0.45, 2.25, 0.1], lihat: [1.9, 1.45, -3.5], fov: 46},
+  {t0: pre(T.jam), t1: pre(T.aku), nama: 'kamu-yakin', pos: [3.4, 2.45, 0.2], pos2: [3.25, 2.4, -0.05], lihat: [1.9, 1.4, -3.5], fov: 46},
   {t0: pre(T.aku), t1: pre(T.komen), nama: 'ebook', pos: [3.5, 2.3, 0.7], pos2: [3.3, 2.25, 0.4], lihat: [1.6, 1.25, -3.2], fov: 52},
   {t0: pre(T.komen), t1: pre(T.aku2), nama: 'komen', pos: [2.65, 2.0, -1.55], pos2: [2.6, 1.98, -1.7], lihat: [2.0, 1.32, -3.55], fov: 50},
   {t0: pre(T.aku2), t1: pre(T.biar), nama: 'telepon', pos: [2.0, 1.55, -1.6], pos2: [2.0, 1.55, -1.75], lihat: 'P', fov: 50},
   {t0: pre(T.biar), t1: pre(T.kamuAkhir), nama: 'akhir-kamu', pos: [1.3, 1.55, -1.6], pos2: [1.45, 1.55, -1.8], lihat: 'P', fov: 52},
-  {t0: pre(T.kamuAkhir), t1: DURASI + 1, nama: 'akhir-pov', pos: [1.9, 1.5, -2.85], pos2: POV, lihat: LIHAT_PENGUJI, fov: 74},
+  {t0: pre(T.kamuAkhir), t1: DURASI + 1, nama: 'akhir-pov', pos: [1.1, 1.6, -3.45], pos2: POV, lihat: LIHAT_PENGUJI, fov: 72},
 ];
 const shotAt = (t: number) => SHOTS.find((s) => t >= s.t0 && t < s.t1) || SHOTS[SHOTS.length - 1];
 const DI_RUMAH = (n: string) => n.startsWith('rumah');
@@ -114,27 +114,38 @@ const ketukAt = (list: Ketuk[], t: number) => {
   const acc: Ketuk = {...list[0], lk: 'turun', lr: 'turun', m: 0};
   for (const k of list) { if (k.t > t) break; tb = k.t; if (k.lk) acc.lk = k.lk; if (k.lr) acc.lr = k.lr; if (k.m !== undefined) acc.m = k.m; acc.e = k.e; }
   const dt = t - tb;
-  return {...acc, pantul: 0.07 * Math.exp(-dt * 7) * Math.sin(dt * 24)};
+  return {...acc, pantul: 0.11 * Math.exp(-dt * 6) * Math.sin(dt * 22)};
 };
 const KETUK_K: Ketuk[] = [
-  {t: 0, e: 'gugup', lk: 'pegang', lr: 'pegang'},
-  {t: pre(T.kalimat1), e: 'tanya', lk: 'pegang', lr: 'tenang', m: 0.04},
-  {t: T.hilang - 0.05, e: 'kosong', lk: 'turun', lr: 'turun', m: 0.12},
+  {t: 0, e: 'gugup', lk: 'pegang', lr: 'pegang', m: -0.04},
+  {t: T.natap - 0.05, e: 'kaget', lk: 'pegang', lr: 'pegang', m: 0.06},
+  {t: T.natap + 0.5, e: 'gugup', lk: 'pegang', lr: 'garuk', m: -0.06},
+  {t: pre(T.kalimat1), e: 'tanya', lk: 'pegang', lr: 'tenang', m: 0.05},
+  {t: T.pertamamu, e: 'gugup', lk: 'pegang', lr: 'tenang', m: -0.04},
+  {t: T.hilang - 0.05, e: 'kosong', lk: 'turun', lr: 'turun', m: 0.14},
   {t: T.kamu2 - 0.1, e: 'gugup', lk: 'pegang', lr: 'garuk', m: -0.08},
-  {t: T.materi, e: 'mikir', lk: 'pegang', lr: 'dagu', m: 0.06},
-  {t: pre(T.bagian2), e: 'mikir', lk: 'pegang', lr: 'dagu', m: 0.05},
+  {t: T.materi - 0.1, e: 'mikir', lk: 'pegang', lr: 'dagu', m: 0.08},
+  {t: T.materi + 0.45, e: 'paham', lk: 'pegang', lr: 'tunjukAtas', m: -0.04},
+  {t: pre(T.bagian2), e: 'mikir', lk: 'pegang', lr: 'dagu', m: 0.07},
+  {t: T.menyusun, e: 'tanya', lk: 'pegang', lr: 'tenang', m: -0.05},
   {t: T.kalimat2 + 0.3, e: 'kaget', lk: 'rentang', lr: 'rentang', m: 0},
-  {t: pre(T.makanya), e: 'semangat', lk: 'pegang', lr: 'pegang', m: 0.05},
-  {t: T.ucapkan, e: 'yakin', lk: 'pegang', lr: 'pegang', m: 0},
-  {t: T.tiga2, e: 'semangat', lk: 'pegang', lr: 'kepal', m: -0.05},
-  {t: pre(T.contohnya), e: 'yakin', lk: 'pegang', lr: 'tenang', m: 0},
-  {t: T.saya, e: 'senyum', lk: 'pegang', lr: 'tunjuk', m: 0.04},
-  {t: T.jam, e: 'yakin', lk: 'pegang', lr: 'tenang', m: 0},
-  {t: pre(T.komen), e: 'senyum', lk: 'pegang', lr: 'pegang', m: 0.05},
+  {t: pre(T.makanya), e: 'semangat', lk: 'pegang', lr: 'pegang', m: 0.06},
+  {t: T.latih2, e: 'yakin', lk: 'pegang', lr: 'pegang', m: -0.04},
+  {t: T.rumah, e: 'senyum', lk: 'pegang', lr: 'pegang', m: 0.05},
+  {t: T.ucapkan, e: 'yakin', lk: 'pegang', lr: 'tenang', m: 0},
+  {t: T.keras, e: 'semangat', lk: 'pegang', lr: 'tunjuk', m: 0.05},
+  {t: T.tiga2, e: 'semangat', lk: 'pegang', lr: 'kepal', m: -0.06},
+  {t: pre(T.contohnya), e: 'yakin', lk: 'pegang', lr: 'pegang', m: 0},
+  {t: T.selamat, e: 'senyum', lk: 'pegang', lr: 'tenang', m: 0.04},
+  {t: T.hari, e: 'yakin', lk: 'pegang', lr: 'tunjuk', m: -0.03},
+  {t: T.tentang2, e: 'yakin', lk: 'pegang', lr: 'dada', m: 0.04},
+  {t: T.belajar, e: 'senyum', lk: 'pegang', lr: 'tenang', m: 0},
+  {t: pre(T.komen), e: 'semangat', lk: 'pegang', lr: 'pegang', m: 0.05},
   {t: pre(T.aku2), e: 'senyum', lk: 'turun', lr: 'telepon', m: 0},
   {t: T.dm + 0.5, e: 'semangat', lk: 'turun', lr: 'telepon', m: 0.06},
   {t: pre(T.biar), e: 'yakin', lk: 'pegang', lr: 'tenang', m: 0},
-  {t: T.kamuAkhir, e: 'senyum', lk: 'pegang', lr: 'tunjuk', m: 0.04},
+  {t: T.biar + 0.8, e: 'yakin', lk: 'pegang', lr: 'tunjuk', m: -0.04},
+  {t: T.kamuAkhir, e: 'senyum', lk: 'pegang', lr: 'tenang', m: 0.05},
 ];
 const BICARA: [number, number][] = [[T.selamat, T.mahasiswa + 0.7], [pre(T.biar), VO_DUR]];
 const kamu = (t: number) => {
@@ -147,20 +158,29 @@ const kamu = (t: number) => {
   for (const [a, b] of BICARA) if (t >= a && t < b) mulut = clamp(vo(t) * 1.3);
   const pegang = rumah ? 'kartu' : s.nama === 'komen' ? 'komen' : s.nama === 'telepon' ? 'telepon' : undefined;
   return {
-    pos: (rumah ? R([0, 0, 0.1]) : SPOT_PODIUM) as V3, rotY: 0, ekspresi: k.e, mulut, lk: k.lk!, lr: k.lr!, miring: k.m || 0, pantul: k.pantul,
+    pos: (rumah ? R([0, 0, 0.1]) : SPOT_PODIUM) as V3, rotY: 0.04 * Math.sin(t * 0.8), ekspresi: k.e, mulut, lk: k.lk!, lr: k.lr!, miring: (k.m || 0) + 0.025 * Math.sin(t * 1.7) + (mulut > 0.05 ? 0.04 * Math.sin(t * 4.3) : 0), pantul: k.pantul,
     gemetar: t >= T.natap && t < T.materi ? 1 : 0, baju: rumah ? BAJU_RUMAH : BAJU_SIDANG, pegang,
   };
 };
 const pengujiAt = (i: number, t: number) => {
   const s = shotAt(t);
-  let e: Ekspresi = i === 1 ? 'sinis' : 'netral', angguk = 0, lk: Lengan = 'pegang', lr: Lengan = 'pegang', miring = 0;
-  if (t >= T.hilang && t < T.kamu2) { e = i === 0 ? 'tanya' : i === 1 ? 'sinis' : 'mikir'; miring = i === 0 ? 0.12 : 0; }
+  // dasar: P1 (kerudung) menulis catatan, P2 tegas, P3 berpikir
+  let e: Ekspresi = (['netral', 'sinis', 'mikir'] as Ekspresi[])[i], angguk = i === 0 ? 0.18 : 0, toleh = 0, miring = 0, pantul = 0;
+  let lk: Lengan = 'pegang', lr: Lengan = (['pegang', 'pegang', 'dagu'] as Lengan[])[i];
+  const lihat = (tb: number) => { const k = prog(t, tb, tb + 0.25); angguk *= 1 - k; return k; };
+  if (t < T.natap + 0.3) { const k = lihat(T.tiga + i * 0.16); if (k > 0 && k < 1) pantul = 0.4 * Math.sin(k * Math.PI); if (i === 2 && k > 0.5) lr = 'pegang'; }
+  if (t >= T.natap && t < T.hilang) { e = i === 1 ? 'sinis' : i === 0 ? 'netral' : 'mikir'; angguk = i === 1 ? -0.06 : 0; miring = i === 1 ? -0.06 : 0; }
+  if (t >= T.hilang && t < T.kamu2) { e = (['tanya', 'sinis', 'mikir'] as Ekspresi[])[i]; miring = i === 0 ? 0.14 : i === 2 ? -0.1 : 0; lr = i === 2 ? 'dagu' : lr; }
   const jurnal = i === 1 && (s.nama === 'penguji-jurnal' || s.nama === 'jurnal-dekat');
   if (jurnal) { e = 'yakin'; lk = 'pegang'; lr = 'pegang'; }
-  if (t >= T.saya && t < pre(T.aku)) { e = 'senyum'; angguk = 0.08 + 0.07 * Math.sin(t * 5 + i * 1.7); }
-  if (t >= T.selamat && t < T.saya) e = i === 1 ? 'netral' : 'senyum';
-  if (t >= pre(T.biar)) { e = 'senyum'; angguk = t >= T.kamuAkhir ? 0.06 + 0.05 * Math.sin(t * 5 + i) : 0; }
-  return {e, angguk, lk, lr, miring, jurnal};
+  if (t >= T.selamat && t < pre(T.aku)) {
+    e = t < T.hari ? (i === 1 ? 'yakin' : 'senyum') : 'senyum';
+    angguk = 0.07 + 0.07 * Math.sin(t * 5 + i * 1.7); toleh = 0.08 * Math.sin(t * 0.9 + i);
+    if (i === 0) lr = t > T.tentang2 ? 'pegang' : 'tenang';
+    if (i === 2) lr = t > T.belajar ? 'tunjuk' : 'pegang';
+  }
+  if (t >= pre(T.biar)) { e = 'senyum'; angguk = t >= T.kamuAkhir ? 0.06 + 0.06 * Math.sin(t * 5 + i) : 0; lr = i === 2 ? 'tenang' : lr; }
+  return {e, angguk, lk, lr, miring, jurnal, toleh, pantul};
 };
 const kedip = (t: number, seed: number) => ((t + seed * 0.83) % 3.4) < 0.13;
 
@@ -242,7 +262,7 @@ const gambarPapanEP02 = (t: number) => (g: CanvasRenderingContext2D) => {
     }
     // petir stres
     const ps = prog(t, T.stres2, T.kendali + 0.2);
-    if (ps > 0 && t < pre(T.bagian2)) {
+    if (ps > 0 && t < pre(T.bisa)) {
       for (const [ox, oy, d] of [[985, 235, 0], [1005, 385, 0.25], [975, 540, 0.5]] as [number, number, number][]) {
         const k = prog(ps, d, d + 0.5);
         const zig: [number, number][] = [[ox, oy], [ox - 50, oy + 40], [ox - 20, oy + 55], [ox - 85, oy + 100]];
@@ -411,6 +431,25 @@ const Rumah: React.FC<{kayu: THREE.Texture}> = ({kayu}) => {
   );
 };
 
+// ---------- spanduk sidang ----------
+const spanduk = () => {
+  const c = document.createElement('canvas'); c.width = 1300; c.height = 210;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#0F3822'; g.fillRect(0, 0, 1300, 210);
+  g.fillStyle = '#ffd34d'; g.fillRect(0, 0, 1300, 14); g.fillRect(0, 196, 1300, 14);
+  g.fillStyle = '#fff'; g.font = '900 96px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SIDANG SKRIPSI', 650, 100);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+};
+const Bunga: React.FC<{p: V3}> = ({p}) => (
+  <group position={p}>
+    <mesh position={[0, 0.08, 0]} castShadow><cylinderGeometry args={[0.05, 0.04, 0.16, 16]} /><meshStandardMaterial color="#fbf7ef" /></mesh>
+    {[[0, 0.26, 0, '#e57a5a'], [0.06, 0.22, 0.03, '#ffd34d'], [-0.06, 0.23, -0.02, '#ffffff'], [0.02, 0.21, -0.06, '#e57aa0']].map(([x, y, z, c], i) => (
+      <mesh key={i} position={[x as number, y as number, z as number]}><sphereGeometry args={[0.045, 12, 10]} /><meshStandardMaterial color={c as string} /></mesh>
+    ))}
+    <mesh position={[0, 0.17, 0]}><cylinderGeometry args={[0.006, 0.006, 0.12, 6]} /><meshStandardMaterial color="#3c7f37" /></mesh>
+  </group>
+);
+
 // ---------- dunia 3D ----------
 export const Dunia: React.FC<{t: number}> = ({t}) => {
   const kayu = useLoader(THREE.TextureLoader, staticFile(`${P}/tex/kayu_panggung.jpg`));
@@ -418,6 +457,7 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
   const kp = kamu(t);
   const papanKhusus = useMemo(() => gambarPapanEP02(t), [t]);
   const pov = s.nama === 'pov-penguji' || s.nama === 'akhir-pov';
+  const texSpanduk = useMemo(() => spanduk(), []);
   const pegang = kp.pegang === 'kartu' ? <group position={[0, 0.08, 0.02]}><KartuProp nyala={0.6 + 0.4 * prog(t, T.ucapkan, T.ucapkan + 0.4)} /></group>
     : kp.pegang === 'komen' ? <group position={[0, 0.1, 0.08]}><PapanKomen /></group> : kp.pegang === 'telepon' ? <group position={[0.22, 0.2, -0.05]}><Telepon nyala={t >= T.dm ? 1 : 0} /></group> : null;
   return (
@@ -432,6 +472,12 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
       <directionalLight position={[2, 4.5, -8]} intensity={1.5} color="#dfeeff" />
       <pointLight position={[1.5, 3.6, -1]} intensity={5} distance={9} color="#ffe2b0" />
       <Kelas papan={PAPAN_KOSONG} tahun={2026} stempel={0} tumpukan={0} kartu={0} t={t} kayu={kayu} papanKhusus={papanKhusus} mejaSiswa={false} />
+      {/* spanduk SIDANG SKRIPSI di atas papan */}
+      <mesh position={[-0.6, 3.5, -4.43]}><planeGeometry args={[2.8, 0.45]} /><meshStandardMaterial map={texSpanduk} /></mesh>
+      <Bunga p={[0.62, 0.765, -1.15]} /><Bunga p={[1.62, 0.765, -1.15]} />
+      {/* laptop penguji kanan */}
+      <mesh position={[2.45, 0.78, -1.05]}><boxGeometry args={[0.32, 0.015, 0.22]} /><meshStandardMaterial color="#9aa0a6" /></mesh>
+      <mesh position={[2.45, 0.88, -1.17]} rotation={[0.35, 0, 0]}><boxGeometry args={[0.32, 0.2, 0.012]} /><meshStandardMaterial color="#9aa0a6" /></mesh>
       {/* meja penguji: taplak hijau, papan nama, kertas, botol air */}
       <group>
         <mesh position={[1.1, 0.74, -1.05]} castShadow receiveShadow><boxGeometry args={[3.4, 0.05, 0.62]} /><meshStandardMaterial color="#c98a3c" /></mesh>
@@ -440,7 +486,11 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
         {PENGUJI.map((p, i) => (
           <group key={i}>
             <mesh position={[p.x, 0.83, -1.3]} rotation={[-0.5, 0, 0]}><boxGeometry args={[0.36, 0.12, 0.01]} /><meshStandardMaterial color="#fbf7ef" /></mesh>
-            <mesh position={[p.x + 0.15, 0.775, -1.0]} rotation={[0, 0.25, 0]}><boxGeometry args={[0.26, 0.01, 0.34]} /><meshStandardMaterial color="#fdfbf6" /></mesh>
+            <mesh position={[p.x + 0.16, 0.775, -1.02]} rotation={[0, 0.25, 0]}><boxGeometry args={[0.26, 0.01, 0.34]} /><meshStandardMaterial color="#fdfbf6" /></mesh>
+            {/* buku skripsi bersampul hijau */}
+            <mesh position={[p.x - 0.05, 0.79, -1.12]} rotation={[0, -0.12, 0]} castShadow><boxGeometry args={[0.24, 0.035, 0.32]} /><meshStandardMaterial color="#0F5132" /></mesh>
+            <mesh position={[p.x - 0.05, 0.809, -1.12]} rotation={[0, -0.12, 0]}><boxGeometry args={[0.16, 0.002, 0.03]} /><meshStandardMaterial color="#e3c15a" /></mesh>
+            <mesh position={[p.x + 0.3, 0.79, -0.98]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.008, 0.008, 0.15, 8]} /><meshStandardMaterial color="#2e5e9e" /></mesh>
             <mesh position={[p.x - 0.22, 0.86, -0.95]}><cylinderGeometry args={[0.03, 0.03, 0.2, 12]} /><meshStandardMaterial color="#8fd0ff" transparent opacity={0.8} /></mesh>
             {/* kursi */}
             <mesh position={[p.x, 0.44, p.z - 0.05]}><boxGeometry args={[0.5, 0.04, 0.45]} /><meshStandardMaterial color="#2f3b52" /></mesh>
@@ -452,7 +502,7 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
         const st = pengujiAt(i, t);
         return (
           <Tokoh key={i} pos={[p.x, 0, p.z]} rotY={Math.PI} baju={p.baju} warnaRambut={p.wr} rambut={p.rambut} kacamata={p.kacamata} kumis={p.kumis}
-            kedip={kedip(t, i + 2)} pose="duduk" ekspresi={st.e} lenganKiri={st.lk} lenganKanan={st.lr} miring={st.miring} angguk={st.angguk} fase={t + i}>
+            kedip={kedip(t, i + 2)} pose="duduk" ekspresi={st.e} lenganKiri={st.lk} lenganKanan={st.lr} miring={st.miring} angguk={st.angguk} tolehY={st.toleh} pantul={st.pantul} fase={t + i}>
             {st.jurnal ? <group position={[0, 0.22, -0.05]}><JurnalProp stempel={0} isi={{kepala: 'NATURE REVIEWS NEUROSCIENCE', tahun: '2009', penulis: 'Amy Arnsten · Yale'}} /></group> : null}
           </Tokoh>
         );
@@ -489,7 +539,7 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const tampil = n === 'pertama' && t > T.komen ? 'PERTAMA' : kata.w;
     const kk = outBack(prog(t, kata.s - 0.05, kata.s + 0.08), 2.2);
     const warna = SOROT.has(n) || tampil === 'PERTAMA' ? KUNING : '#ffffff';
-    const capY = t < pre(T.kamu2) ? 1150 : s.nama.startsWith('papan') ? 1420 : 1210;
+    const capY = t < pre(T.kamu2) ? 1120 : s.nama.startsWith('papan') ? 1420 : 1210;
     el.push(
       <text key="cap" x={W / 2} y={capY} textAnchor="middle" fontFamily="Inter, DejaVu Sans, sans-serif" fontWeight={900} fontSize={88}
         fill={warna} stroke="#111" strokeWidth={11} paintOrder="stroke" strokeLinejoin="round"
@@ -504,7 +554,7 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
         <rect x={-210} y={-118} width={420} height={54} rx={27} fill={GELAP} stroke="#fff" strokeWidth={4} />
         <text x={0} y={-80} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={31} fill="#fff" letterSpacing={2}>SIDANG · 3 PENGUJI</text>
         <rect x={-430} y={-56} width={860} height={116} rx={30} fill={KUNING} stroke={GELAP} strokeWidth={8} />
-        <text x={0} y={20} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={58} fill={GELAP}>KALIMAT PERTAMAMU HILANG</text>
+        <text x={0} y={18} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={48} fill={GELAP}>KALIMAT PERTAMAMU HILANG</text>
       </g>,
     );
   }
@@ -664,13 +714,13 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
   if (t >= pre(T.selamat) && t < pre(T.aku)) {
     const k = outBack(prog(t, pre(T.selamat), T.selamat + 0.2));
     const keluar = prog(t, pre(T.aku) - 0.25, pre(T.aku));
-    const baris: [string, number][] = [['Selamat pagi, Bapak dan Ibu penguji.', T.selamat], ['Saya Dita, dan hari ini saya paparkan', T.saya], ['penelitian tentang jam tidur dan', w('penelitian')], ['fokus belajar mahasiswa.', w('fokus')]];
+    const baris: [string, number][] = [['Selamat pagi, Bapak dan Ibu penguji.', T.selamat], ['Hari ini saya akan memaparkan', T.hari], ['penelitian tentang jam tidur dan', T.tentang2 - 0.5], ['fokus belajar mahasiswa.', T.belajar - 0.4]];
     el.push(
-      <g key="kutip" transform={`translate(${W / 2} 1240) scale(${(k * (1 - keluar)).toFixed(3)})`}>
+      <g key="kutip" transform={`translate(${W / 2} 470) scale(${(k * (1 - keluar)).toFixed(3)})`}>
         <rect x={-470} y={-210} width={940} height={410} rx={30} fill="#fffaf0" stroke={GELAP} strokeWidth={7} />
         <rect x={-470} y={-210} width={940} height={74} rx={30} fill="#0F3822" />
         <rect x={-470} y={-160} width={940} height={24} fill="#0F3822" />
-        <text x={-430} y={-160} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={32} fill={KUNING} letterSpacing={2}>CONTOH DARI E-BOOK · SIDANG SKRIPSI</text>
+        <text x={-430} y={-160} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={32} fill={KUNING} letterSpacing={2}>CONTOH KALIMAT PERTAMA · SIDANG SKRIPSI</text>
         {baris.map(([b, tb], i) => (
           <text key={i} x={-430} y={-70 + i * 72} fontFamily="Inter, sans-serif" fontWeight={i === 0 ? 900 : 800} fontSize={46} fill={GELAP} opacity={prog(t, tb - 0.15, tb + 0.15)}>{b}</text>
         ))}
@@ -764,45 +814,44 @@ const LapisEbook: React.FC<{t: number}> = ({t}) => {
 
 // ---------- audio ----------
 type Sfx = {t: number; f: string; v: number};
+// semua SFX memakai versi lembut (_l.wav, scripts/lembut.py), volume rendah supaya tidak menimpa suara
 const sfx: Sfx[] = [
-  ...Array.from({length: 3}, (_, i) => ({t: T.tiga + i * 0.16, f: 'tik.wav', v: 0.3})),
-  {t: T.natap - 0.05, f: 'swish.wav', v: 0.22},
-  ...DETAK.map((d) => ({t: d.t, f: 'detak2.wav', v: d.v * 0.6})),
-  {t: T.kalimat1, f: 'tik.wav', v: 0.12},
-  {t: T.hilang - 0.05, f: 'whoosh_cepat.wav', v: 0.32},
-  {t: T.hilang + 0.4, f: 'dengung.wav', v: 0.03},
-  {t: T.materi - 0.2, f: 'kilau.wav', v: 0.25},
-  {t: T.balik - 0.12, f: 'whoosh_cepat.wav', v: 0.5},
-  {t: T.balik + 0.45, f: 'kapur.wav', v: 0.12},
-  {t: pre(T.tahun), f: 'kertas.wav', v: 0.3},
-  {t: T.th2009 - 0.1, f: 'swish.wav', v: 0.22},
-  {t: T.menurut, f: 'kilau.wav', v: 0.2},
-  {t: T.stres2, f: 'boom.wav', v: 0.28},
-  {t: T.ringan, f: 'tik.wav', v: 0.3},
-  {t: T.melemahkan, f: 'whoosh.wav', v: 0.2},
-  ...Array.from({length: 4}, (_, i) => ({t: T.menyusun + i * 0.18, f: 'tik.wav', v: 0.22})),
-  {t: T.kalimat2 + 0.3, f: 'kertas.wav', v: 0.35},
-  {t: T.hafalan, f: 'kapur.wav', v: 0.1},
-  {t: T.ada, f: 'ding.wav', v: 0.15},
-  {t: T.jalan, f: 'kapur.wav', v: 0.1},
-  {t: T.macet, f: 'stempel.wav', v: 0.5},
-  {t: T.yang3, f: 'kilau.wav', v: 0.3},
-  {t: T.otomatis, f: 'ding.wav', v: 0.3},
-  {t: pre(T.makanya), f: 'whoosh.wav', v: 0.25},
-  {t: T.keras, f: 'tik.wav', v: 0.3}, {t: T.keras + 0.5, f: 'tik.wav', v: 0.3}, {t: T.tiga2, f: 'tik.wav', v: 0.35},
-  {t: pre(T.contohnya), f: 'whoosh.wav', v: 0.25},
-  {t: pre(T.selamat), f: 'kilau.wav', v: 0.22},
-  {t: pre(T.aku), f: 'whoosh.wav', v: 0.3},
-  {t: T.aku + 0.1, f: 'kertas.wav', v: 0.22},
-  {t: T.seratus, f: 'ding.wav', v: 0.28},
-  {t: T.duapuluh, f: 'tik.wav', v: 0.3},
-  {t: T.mulai, f: 'kertas.wav', v: 0.2},
-  ...[T.sidang3, T.rapat, T.interview, T.mc].map((tc) => ({t: tc, f: 'tik.wav', v: 0.25})),
-  {t: T.komen, f: 'swish.wav', v: 0.25},
-  {t: T.dm - 0.1, f: 'whoosh.wav', v: 0.25},
-  {t: T.dm + 0.55, f: 'notif.wav', v: 0.45},
-  {t: pre(T.biar), f: 'swish.wav', v: 0.2},
-  {t: T.kamuAkhir, f: 'kilau.wav', v: 0.25},
+  ...Array.from({length: 3}, (_, i) => ({t: T.tiga + i * 0.16, f: 'tik_l.wav', v: 0.18})),
+  {t: T.natap - 0.05, f: 'swish_l.wav', v: 0.14},
+  ...DETAK.map((d) => ({t: d.t, f: 'detak2_l.wav', v: d.v * 0.42})),
+  {t: T.hilang - 0.05, f: 'whoosh_l.wav', v: 0.2},
+  {t: T.materi - 0.2, f: 'kilau_l.wav', v: 0.16},
+  {t: T.balik - 0.12, f: 'whoosh_cepat_l.wav', v: 0.3},
+  {t: T.balik + 0.45, f: 'kapur_l.wav', v: 0.12},
+  {t: pre(T.tahun), f: 'kertas_l.wav', v: 0.18},
+  {t: T.th2009 - 0.1, f: 'swish_l.wav', v: 0.12},
+  {t: T.menurut, f: 'kilau_l.wav', v: 0.13},
+  {t: T.stres2, f: 'swish_l.wav', v: 0.14},
+  {t: T.ringan, f: 'tik_l.wav', v: 0.16},
+  {t: T.melemahkan, f: 'whoosh_l.wav', v: 0.12},
+  ...Array.from({length: 4}, (_, i) => ({t: T.menyusun + i * 0.18, f: 'tik_l.wav', v: 0.13})),
+  {t: T.kalimat2 + 0.3, f: 'kertas_l.wav', v: 0.2},
+  {t: T.hafalan, f: 'kapur_l.wav', v: 0.1},
+  {t: T.ada, f: 'ding_l.wav', v: 0.1},
+  {t: T.jalan, f: 'kapur_l.wav', v: 0.1},
+  {t: T.macet, f: 'stempel_l.wav', v: 0.22},
+  {t: T.yang3, f: 'kilau_l.wav', v: 0.18},
+  {t: T.otomatis, f: 'ding_l.wav', v: 0.18},
+  {t: pre(T.makanya), f: 'whoosh_l.wav', v: 0.16},
+  {t: T.keras, f: 'tik_l.wav', v: 0.18}, {t: T.keras + 0.5, f: 'tik_l.wav', v: 0.18}, {t: T.tiga2, f: 'tik_l.wav', v: 0.2},
+  {t: pre(T.contohnya), f: 'whoosh_l.wav', v: 0.16},
+  {t: pre(T.selamat), f: 'kilau_l.wav', v: 0.14},
+  {t: pre(T.aku), f: 'whoosh_l.wav', v: 0.18},
+  {t: T.aku + 0.1, f: 'kertas_l.wav', v: 0.14},
+  {t: T.seratus, f: 'ding_l.wav', v: 0.16},
+  {t: T.duapuluh, f: 'tik_l.wav', v: 0.18},
+  {t: T.mulai, f: 'kertas_l.wav', v: 0.13},
+  ...[T.sidang3, T.rapat, T.interview, T.mc].map((tc) => ({t: tc, f: 'tik_l.wav', v: 0.15})),
+  {t: T.komen, f: 'swish_l.wav', v: 0.15},
+  {t: T.dm - 0.1, f: 'whoosh_l.wav', v: 0.14},
+  {t: T.dm + 0.55, f: 'notif_l.wav', v: 0.26},
+  {t: pre(T.biar), f: 'swish_l.wav', v: 0.12},
+  {t: T.kamuAkhir, f: 'kilau_l.wav', v: 0.15},
 ];
 
 export const Video: React.FC = () => {
@@ -823,7 +872,7 @@ export const Video: React.FC = () => {
       <LapisEbook t={t} />
       <AbsoluteFill style={{transform: `translate(${gc.x.toFixed(1)}px, ${gc.y.toFixed(1)}px)`}}><Overlay t={t} /></AbsoluteFill>
       <Audio src={staticFile(`${P}/vo/vo.mp3`)} />
-      <Audio src={staticFile(`${P}/sfx/musik_ceria.wav`)} volume={(fr) => { const tt = fr / FPS; const duk = 1 - 0.5 * clamp(voHalus(tt) * 1.6); return tt > VO_DUR ? 0.12 * (1 - prog(tt, VO_DUR, DURASI)) : 0.12 * duk; }} />
+      <Audio src={staticFile(`${P}/sfx/musik_ceria.wav`)} volume={(fr) => { const tt = fr / FPS; const duk = 1 - 0.5 * clamp(voHalus(tt) * 1.6); return tt > VO_DUR ? 0.1 * (1 - prog(tt, VO_DUR, DURASI)) : 0.1 * duk; }} />
       {sfx.map((x, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(x.t * FPS))} layout="none">
           <Audio src={staticFile(`${P}/sfx/${x.f}`)} volume={x.v} />
