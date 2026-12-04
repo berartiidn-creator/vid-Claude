@@ -81,6 +81,16 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 4 Desember 2026
 
+- **EP 02 v3 (Firas minta tiga perbaikan dari penilaian 7,4/10).**
+  - Papan dipecah dengan sisipan reaksi. Papan tidak pernah tampil lebih dari 3,5 detik berturut-turut:
+    - Kamu tegang dengan tanda stres;
+    - meteran stres di atas kepala Kamu;
+    - gelembung hafalan dengan centang;
+    - balok kalimat tersusun rapi dan menyala, kebalikan adegan runtuh.
+  - Jurnal dipadatkan dari 5,4 detik menjadi sekitar 2,9 detik.
+  - E-book: setelah sampul dan angka 100 serta 20, muncul 4 kartu contoh (Sidang skripsi, Rapat mingguan, Interview kerja, MC acara formal) satu per satu sesuai ucapan. Teksnya persis dari e-book (bagian LANGSUNG). Kalimatnya disapu stabilo.
+  - Kartu kutipan diperbesar (font 46 menjadi 51, lebar kartu 1010).
+  - Arahan per frame ditulis ulang menjadi 29 shot.
 - **Preview EP 02 v2 (revisi Firas).**
   - VO: "Saya Dita, dan" dihapus. Dipotong di titik energi terendah dengan crossfade 20 ms karena tidak ada sunyi murni sebelum "Hari". Hasilnya 69,94 detik. Detik bersuara 55,54 menjadi 54,78. Transkrip ulang: "...penguji. Hari ini saya akan memaparkan...".
   - Penguji perempuan berkerudung.

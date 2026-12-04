@@ -50,6 +50,7 @@ export const T = {
   saya: w('saya'), hari: w('hari'), tentang2: w('tentang', 2), belajar: w('belajar'), jam: w('jam'), mahasiswa: w('mahasiswa'), aku: w('aku'), seratus: w('100'), duapuluh: w('20'), mulai: w('mulai'),
   sidang3: w('sidang', 3), rapat: w('rapat'), interview: w('interview'), mc: w('mc'), komen: w('komen'), aku2: w('aku', 2), dm: w('dm'),
   biar: w('biar'), kamuAkhir: w('kamu', 5), apa: w('apa'),
+  amy: w('amy'), merangkum: w('merangkum'), stres1: w('stres'), adalah: w('adalah'),
 };
 const pre = (x: number) => x - 0.12;
 
@@ -81,13 +82,18 @@ export const SHOTS: Shot[] = [
   {t0: T.kamu2 - 0.1, t1: pre(T.di), nama: 'kamu-materi', pos: [1.15, 1.55, -1.75], pos2: [1.25, 1.55, -1.9], lihat: 'P', fov: 52},
   {t0: pre(T.di), t1: T.balik + 0.44, nama: 'mic-crash', pos: [2.05, 1.28, -2.15], lihat: MIC, fov: 30, fov2: 5},
   {t0: T.balik + 0.44, t1: pre(T.tahun), nama: 'papan-otak', pos: PAPAN_CAM, pos2: [-0.6, 2.05, -1.85], lihat: PAPAN_LIHAT, fov: 56},
-  {t0: pre(T.tahun), t1: pre(T.yale), nama: 'penguji-jurnal', pos: [1.1, 1.55, -2.55], pos2: [1.1, 1.52, -2.3], lihat: [1.1, 1.3, -0.6], fov: 50},
-  {t0: pre(T.yale), t1: pre(T.menurut), nama: 'jurnal-dekat', pos: [1.12, 1.22, -1.9], pos2: [1.1, 1.2, -1.75], lihat: [1.1, 1.13, -0.87], fov: 46},
-  {t0: pre(T.menurut), t1: pre(T.bisa), nama: 'papan-stres', pos: [-0.55, 2.08, -1.4], pos2: [-0.6, 2.08, -1.62], lihat: PAPAN_LIHAT, fov: 56},
+  {t0: pre(T.tahun), t1: pre(T.amy), nama: 'penguji-jurnal', pos: [1.1, 1.55, -2.55], pos2: [1.1, 1.52, -2.3], lihat: [1.1, 1.3, -0.6], fov: 50},
+  {t0: pre(T.amy), t1: pre(T.merangkum), nama: 'jurnal-dekat', pos: [1.12, 1.22, -1.9], pos2: [1.1, 1.2, -1.75], lihat: [1.1, 1.13, -0.87], fov: 46},
+  {t0: pre(T.merangkum), t1: pre(T.menurut), nama: 'kamu-tegang', pos: [2.55, 1.6, -1.7], pos2: [2.4, 1.58, -2.05], lihat: 'P', fov: 50, roll: 2},
+  {t0: pre(T.menurut), t1: pre(T.kendali), nama: 'papan-stres', pos: [-0.55, 2.08, -1.4], pos2: [-0.6, 2.08, -1.62], lihat: PAPAN_LIHAT, fov: 56},
+  {t0: pre(T.kendali), t1: pre(T.bisa), nama: 'kamu-gauge', pos: [1.6, 1.62, -1.45], pos2: [1.7, 1.6, -1.7], lihat: 'P', fov: 54},
   {t0: pre(T.bisa), t1: pre(T.bagian2), nama: 'papan-redup', pos: [-0.7, 2.12, -1.55], pos2: [-0.72, 2.12, -1.8], lihat: [-0.72, 2.1, -4.45], fov: 52},
   {t0: pre(T.bagian2), t1: pre(T.hafalan), nama: 'kamu-susun', pos: [1.35, 1.55, -1.65], pos2: [1.4, 1.55, -1.85], lihat: 'P', fov: 52, roll: -3},
-  {t0: pre(T.hafalan), t1: pre(T.yang3), nama: 'papan-macet', pos: PAPAN_CAM, pos2: [-0.6, 2.06, -1.8], lihat: PAPAN_LIHAT, fov: 56},
-  {t0: pre(T.yang3), t1: pre(T.makanya), nama: 'papan-otomatis', pos: [-0.45, 2.02, -1.7], pos2: [-0.6, 2.06, -1.95], lihat: PAPAN_LIHAT, fov: 56},
+  {t0: pre(T.hafalan), t1: pre(T.tapi), nama: 'kamu-hafalan', pos: [2.6, 1.55, -1.75], pos2: [2.5, 1.55, -1.95], lihat: 'P', fov: 52},
+  {t0: pre(T.tapi), t1: pre(T.yang3), nama: 'papan-macet', pos: [-0.45, 2.04, -1.45], pos2: [-0.6, 2.06, -1.8], lihat: PAPAN_LIHAT, fov: 56},
+  {t0: pre(T.yang3), t1: pre(T.adalah), nama: 'papan-otomatis', pos: [-0.45, 2.02, -1.7], pos2: [-0.55, 2.04, -1.85], lihat: PAPAN_LIHAT, fov: 56},
+  {t0: pre(T.adalah), t1: T.latih1 + 0.3, nama: 'kamu-rakit', pos: [1.35, 1.55, -1.65], pos2: [1.45, 1.55, -1.9], lihat: 'P', fov: 52},
+  {t0: T.latih1 + 0.3, t1: pre(T.makanya), nama: 'papan-otomatis2', pos: [-0.55, 2.04, -1.85], pos2: [-0.6, 2.06, -1.95], lihat: PAPAN_LIHAT, fov: 56},
   {t0: pre(T.makanya), t1: pre(T.ucapkan), nama: 'rumah-lebar', pos: R([0.9, 1.6, 2.9]), pos2: R([0.6, 1.55, 2.5]), lihat: R([-0.1, 1.25, -0.6]), fov: 52},
   {t0: pre(T.ucapkan), t1: pre(T.contohnya), nama: 'rumah-dekat', pos: R([0.25, 1.55, 2.35]), pos2: R([0.2, 1.55, 2.1]), lihat: 'P', fov: 50},
   {t0: pre(T.contohnya), t1: pre(T.selamat), nama: 'sidang-tadi', pos: [3.4, 2.3, 0.6], pos2: [3.25, 2.25, 0.35], lihat: [2.1, 1.3, -3.4], fov: 52},
@@ -126,9 +132,17 @@ const KETUK_K: Ketuk[] = [
   {t: T.kamu2 - 0.1, e: 'gugup', lk: 'pegang', lr: 'garuk', m: -0.08},
   {t: T.materi - 0.1, e: 'mikir', lk: 'pegang', lr: 'dagu', m: 0.08},
   {t: T.materi + 0.45, e: 'paham', lk: 'pegang', lr: 'tunjukAtas', m: -0.04},
+  {t: pre(T.merangkum), e: 'gugup', lk: 'pegang', lr: 'garuk', m: -0.06},
+  {t: T.stres1 - 0.05, e: 'kaget', lk: 'pegang', lr: 'pegang', m: 0.08},
+  {t: pre(T.kendali), e: 'gugup', lk: 'pegang', lr: 'pegang', m: -0.05},
+  {t: T.ringan - 0.05, e: 'kaget', lk: 'rentang', lr: 'rentang', m: 0.1},
   {t: pre(T.bagian2), e: 'mikir', lk: 'pegang', lr: 'dagu', m: 0.07},
   {t: T.menyusun, e: 'tanya', lk: 'pegang', lr: 'tenang', m: -0.05},
   {t: T.kalimat2 + 0.3, e: 'kaget', lk: 'rentang', lr: 'rentang', m: 0},
+  {t: pre(T.hafalan), e: 'mikir', lk: 'pegang', lr: 'dagu', m: 0.07},
+  {t: T.ada - 0.05, e: 'paham', lk: 'pegang', lr: 'tunjukAtas', m: -0.04},
+  {t: pre(T.adalah), e: 'yakin', lk: 'pegang', lr: 'tenang', m: 0.04},
+  {t: T.latih1 - 0.05, e: 'senyum', lk: 'pegang', lr: 'kepal', m: -0.05},
   {t: pre(T.makanya), e: 'semangat', lk: 'pegang', lr: 'pegang', m: 0.06},
   {t: T.latih2, e: 'yakin', lk: 'pegang', lr: 'pegang', m: -0.04},
   {t: T.rumah, e: 'senyum', lk: 'pegang', lr: 'pegang', m: 0.05},
@@ -622,9 +636,11 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     }
   }
   // materi masih ada: tumpukan kertas di gelembung pikiran
-  if (s.nama === 'kamu-materi' && t >= T.materi - 0.2) {
+  if ((s.nama === 'kamu-materi' && t >= T.materi - 0.2) || s.nama === 'kamu-hafalan') {
     const p = proyek(cam, [2.0, 1.75, -3.55]);
-    const k = outBack(prog(t, T.materi - 0.2, T.materi + 0.15));
+    const tm = s.nama === 'kamu-hafalan' ? T.hafalan - 0.1 : T.materi - 0.2;
+    const k = outBack(prog(t, tm, tm + 0.35));
+    const cek = s.nama === 'kamu-hafalan' ? outBack(prog(t, T.ada - 0.1, T.ada + 0.2), 2.4) : 1;
     const cx = p.x + 200, cy = Math.max(420, p.y - 280);
     el.push(
       <g key="materi" transform={`translate(${cx} ${cy}) scale(${k})`}>
@@ -633,8 +649,8 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
         <ellipse cx={0} cy={0} rx={200} ry={140} fill="#fff" stroke={GELAP} strokeWidth={7} />
         {[0, 1, 2].map((i) => <rect key={i} x={-70 + i * 12} y={-70 + i * 12} width={120} height={150} rx={8} fill="#fdfbf6" stroke={GELAP} strokeWidth={5} />)}
         {[0, 1, 2, 3].map((i) => <rect key={`l${i}`} x={-36} y={-20 + i * 24} width={70 - (i % 2) * 20} height={8} fill="#bdb6a8" />)}
-        <circle cx={95} cy={65} r={42} fill="#2fb35a" stroke={GELAP} strokeWidth={6} />
-        <path d="M75,65 l14,14 l28,-30" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
+        <g transform={`translate(95 65) scale(${cek})`}><circle r={42} fill="#2fb35a" stroke={GELAP} strokeWidth={6} />
+        <path d="M-20,0 l14,14 l28,-30" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" /></g>
       </g>,
     );
   }
@@ -658,11 +674,11 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     );
   }
   // pengukur stres: jarum berhenti di RINGAN
-  if (s.nama === 'papan-stres') {
-    const muncul = outBack(prog(t, T.stres2 - 0.2, T.stres2 + 0.1));
+  if (s.nama === 'kamu-gauge') {
+    const muncul = outBack(prog(t, pre(T.kendali), pre(T.kendali) + 0.3));
     const ang = lerp(-80, -48, ease(prog(t, T.bahkan, T.ringan + 0.2))) + Math.sin(t * 30) * 1.5;
     el.push(
-      <g key="gauge" transform={`translate(${W * 0.3} 1170) scale(${0.6 * muncul})`}>
+      <g key="gauge" transform={`translate(${W / 2} 470) scale(${0.72 * muncul})`}>
         <rect x={-270} y={-230} width={540} height={360} rx={36} fill="#fffaf0" stroke="#111" strokeWidth={8} />
         <path d="M-200,40 A200,200 0 0,1 -70,-148" fill="none" stroke="#3cb371" strokeWidth={40} />
         <path d="M-70,-148 A200,200 0 0,1 70,-148" fill="none" stroke="#f0c419" strokeWidth={40} />
@@ -686,6 +702,39 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
       el.push(
         <g key={`b${i}`} transform={`translate(${x} ${y}) rotate(${rot}) scale(${k})`} opacity={1 - runtuh}>
           <rect x={-95} y={-40} width={190} height={80} rx={14} fill={i % 2 ? '#fffaf0' : KUNING} stroke={GELAP} strokeWidth={6} />
+          <text y={14} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={36} fill={GELAP}>{kb}</text>
+        </g>,
+      );
+    });
+  }
+  // tanda stres di kepala saat kata "stres"
+  if (s.nama === 'kamu-tegang') {
+    const p = proyek(cam, [2.0, 1.95, -3.55]);
+    [[150, -60, -20], [200, 20, 15], [110, -130, -45]].forEach(([dx, dy, r], i) => {
+      const k = outBack(prog(t, T.stres1 - 0.05 + i * 0.08, T.stres1 + 0.2 + i * 0.08), 2.6);
+      if (k <= 0) return;
+      const getar = Math.sin(t * 40 + i) * 3;
+      el.push(
+        <g key={`st${i}`} transform={`translate(${p.x + dx + getar} ${p.y + dy}) rotate(${r}) scale(${k})`}>
+          <path d="M-34,-10 L-12,-10 L-12,-34 M34,-10 L12,-10 L12,-34 M-34,10 L-12,10 L-12,34 M34,10 L12,10 L12,34" fill="none" stroke="#e0483e" strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" />
+        </g>,
+      );
+    });
+  }
+  // balok kata tersusun rapi dan menyala (kebalikan dari kamu-susun)
+  if (s.nama === 'kamu-rakit') {
+    const p = proyek(cam, [2.0, 1.95, -3.55]);
+    const kataB = ['Selamat', 'pagi,', 'Bapak', 'dan Ibu'];
+    const nyala = prog(t, T.latih1 - 0.1, T.latih1 + 0.2);
+    kataB.forEach((kb, i) => {
+      const t0 = T.adalah + i * 0.22;
+      const k = ease(prog(t, t0, t0 + 0.3));
+      if (k <= 0) return;
+      const tx = W / 2 - 105 + (i % 2) * 210, ty = Math.max(400, p.y - 170) - (1 - Math.floor(i / 2)) * 96;
+      const x = lerp(p.x, tx, k), y = lerp(p.y - 40, ty, k), sc = lerp(0.3, 1, outBack(prog(t, t0, t0 + 0.3), 2));
+      el.push(
+        <g key={`r${i}`} transform={`translate(${x} ${y}) scale(${sc})`} style={nyala > 0 ? {filter: `drop-shadow(0 0 ${(18 * nyala).toFixed(1)}px rgba(255,211,77,0.95))`} : undefined}>
+          <rect x={-100} y={-40} width={200} height={80} rx={14} fill={nyala > 0.5 ? KUNING : i % 2 ? '#fffaf0' : KUNING} stroke={GELAP} strokeWidth={6} />
           <text y={14} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={36} fill={GELAP}>{kb}</text>
         </g>,
       );
@@ -717,12 +766,12 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const baris: [string, number][] = [['Selamat pagi, Bapak dan Ibu penguji.', T.selamat], ['Hari ini saya akan memaparkan', T.hari], ['penelitian tentang jam tidur dan', T.tentang2 - 0.5], ['fokus belajar mahasiswa.', T.belajar - 0.4]];
     el.push(
       <g key="kutip" opacity={1 - keluar} transform={`translate(${W / 2} ${470 - 60 * keluar}) scale(${k.toFixed(3)})`}>
-        <rect x={-470} y={-210} width={940} height={410} rx={30} fill="#fffaf0" stroke={GELAP} strokeWidth={7} />
-        <rect x={-470} y={-210} width={940} height={74} rx={30} fill="#0F3822" />
-        <rect x={-470} y={-160} width={940} height={24} fill="#0F3822" />
-        <text x={-430} y={-160} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={32} fill={KUNING} letterSpacing={2}>CONTOH KALIMAT PERTAMA · SIDANG SKRIPSI</text>
+        <rect x={-505} y={-210} width={1010} height={440} rx={30} fill="#fffaf0" stroke={GELAP} strokeWidth={7} />
+        <rect x={-505} y={-210} width={1010} height={74} rx={30} fill="#0F3822" />
+        <rect x={-505} y={-160} width={1010} height={24} fill="#0F3822" />
+        <text x={-470} y={-160} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={32} fill={KUNING} letterSpacing={2}>CONTOH KALIMAT PERTAMA · SIDANG SKRIPSI</text>
         {baris.map(([b, tb], i) => (
-          <text key={i} x={-430} y={-70 + i * 72} fontFamily="Inter, sans-serif" fontWeight={i === 0 ? 900 : 800} fontSize={46} fill={GELAP} opacity={prog(t, tb - 0.15, tb + 0.15)}>{b}</text>
+          <text key={i} x={-470} y={-62 + i * 78} fontFamily="Inter, sans-serif" fontWeight={i === 0 ? 900 : 800} fontSize={51} fill={GELAP} opacity={prog(t, tb - 0.15, tb + 0.15)}>{b}</text>
         ))}
       </g>,
     );
@@ -765,48 +814,69 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---------- adegan e-book (2D) ----------
+// kartu contoh: teks persis dari e-book (bagian LANGSUNG), [..] = bagian yang diisi sendiri
+type KartuEb = {no: number; judul: string; untuk: string; teks: string; tc: number};
+const KARTU_EB: KartuEb[] = [
+  {no: 1, judul: 'Sidang skripsi', untuk: 'Dosen penguji', teks: 'Selamat pagi, Bapak dan Ibu penguji. Saya [nama], dan hari ini saya paparkan penelitian tentang [topik].', tc: T.sidang3},
+  {no: 5, judul: 'Rapat mingguan', untuk: 'Tim sendiri', teks: 'Update dari saya: dua hal selesai, satu masih tertahan di [hal].', tc: T.rapat},
+  {no: 8, judul: 'Interview kerja', untuk: 'HR dan calon atasan', teks: 'Saya [nama], [pengalaman singkat]. Posisi [posisi] ini cocok dengan keahlian saya di [bidang].', tc: T.interview},
+  {no: 14, judul: 'MC acara formal', untuk: 'Hadirin acara resmi', teks: 'Hadirin yang saya hormati, acara akan segera dimulai. Mohon menempati tempat duduk masing-masing.', tc: T.mc},
+];
 const LapisEbook: React.FC<{t: number}> = ({t}) => {
   if (t < pre(T.aku) || t >= pre(T.komen)) return null;
   const masuk = prog(t, pre(T.aku), pre(T.aku) + 0.4), keluar = prog(t, pre(T.komen) - 0.3, pre(T.komen));
   const ka = outBack(prog(t, T.aku, T.aku + 0.5), 1.6);
-  const fan = ease(prog(t, T.mulai - 0.1, T.mulai + 0.6));
+  const fan = ease(prog(t, T.mulai - 0.15, T.mulai + 0.35));
   const n100 = Math.round(100 * ease(prog(t, T.seratus - 0.1, T.seratus + 0.5)));
-  const chips: [string, number][] = [['SIDANG', T.sidang3], ['RAPAT', T.rapat], ['INTERVIEW', T.interview], ['MC', T.mc]];
-  const halaman = ['hal-05', 'hal-06', 'hal-07'];
   return (
     <AbsoluteFill style={{opacity: (1 - keluar) * masuk}}>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #fffaf0 0%, #F5F2EA 60%, #e9e2d2 100%)'}} />
-      {halaman.map((h, i) => {
-        const rot = (i - 1) * 14 * fan, dx = (i - 1) * 300 * fan, dy = 40 + Math.abs(i - 1) * 50 * fan;
-        return <Img key={h} src={staticFile(`${P}/img/${h}.png`)} style={{position: 'absolute', left: W / 2 - 210 + dx, top: 400 + dy, width: 420, borderRadius: 14, boxShadow: '0 18px 40px rgba(0,0,0,0.25)', transform: `rotate(${rot}deg)`, opacity: fan}} />;
-      })}
-      <Img src={staticFile(`${P}/img/ebook-01.png`)} style={{position: 'absolute', left: W / 2 - 280, top: lerp(1400, 290, ka) - 110 * fan, width: 560, borderRadius: 18, boxShadow: '0 24px 60px rgba(0,0,0,0.35)', transform: `scale(${lerp(1, 0.66, fan)}) rotate(${-3 + 3 * fan}deg)`, transformOrigin: '50% 0%'}} />
+      <Img src={staticFile(`${P}/img/ebook-01.png`)} style={{position: 'absolute', left: W / 2 - 280, top: lerp(1400, 290, ka), width: 560, borderRadius: 18, boxShadow: '0 24px 60px rgba(0,0,0,0.35)', transform: `scale(${(1 + 0.05 * prog(t, T.aku, T.mulai) - 0.4 * fan).toFixed(3)}) rotate(${(-3 + 2 * prog(t, T.aku, T.mulai)).toFixed(2)}deg)`, transformOrigin: '50% 30%', opacity: 1 - fan}} />
+      {fan > 0 && (
+        <div style={{position: 'absolute', left: 0, top: 210, width: W, textAlign: 'center', opacity: fan, fontFamily: 'Inter, sans-serif'}}>
+          <div style={{fontWeight: 900, fontSize: 50, color: '#0F3822', letterSpacing: 1}}>KALIMAT PERTAMA</div>
+          <div style={{fontWeight: 700, fontSize: 30, color: '#5a5a5a', marginTop: 6}}>satu contoh per situasi</div>
+        </div>
+      )}
+      <div style={{position: 'absolute', left: 40, top: 360, width: W - 80, display: 'flex', flexDirection: 'column', gap: 22, fontFamily: 'Inter, sans-serif'}}>
+        {KARTU_EB.map((k) => {
+          const m = prog(t, k.tc - 0.12, k.tc + 0.18);
+          const sapu = Math.round(100 * prog(t, k.tc + 0.12, k.tc + 0.55));
+          return (
+            <div key={k.no} style={{opacity: m, transform: `translateY(${(50 * (1 - ease(m))).toFixed(1)}px) scale(${(m > 0 ? outBack(m, 1.4) : 0).toFixed(3)})`, background: '#fff', border: `5px solid ${GELAP}`, borderRadius: 26, padding: '20px 26px 24px', boxShadow: '0 14px 30px rgba(0,0,0,0.18)'}}>
+              <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
+                <div style={{width: 62, height: 62, borderRadius: 16, background: '#0F3822', color: '#fff', fontWeight: 900, fontSize: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `5px 5px 0 ${OREN}`}}>{k.no}</div>
+                <div>
+                  <div style={{fontWeight: 900, fontSize: 42, color: '#0F3822', lineHeight: 1.05}}>{k.judul}</div>
+                  <div style={{fontWeight: 600, fontSize: 26, color: '#6a6a6a'}}>Untuk: {k.untuk}</div>
+                </div>
+              </div>
+              <div style={{marginTop: 14, fontWeight: 600, fontSize: 36, lineHeight: 1.36, color: '#1b1b1b'}}>
+                <span style={{background: `linear-gradient(to right, rgba(255,214,0,0.5) ${sapu}%, transparent ${sapu}%)`, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone', padding: '0 4px'}}>
+                  {k.teks.split(/(\[[^\]]+\])/).map((bg, j) => bg.startsWith('[')
+                    ? <span key={j} style={{background: '#fde9a6', color: '#7a4a00', fontWeight: 800, borderRadius: 6, padding: '0 6px'}}>{bg}</span>
+                    : <span key={j}>{bg}</span>)}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute'}}>
         {t >= T.seratus - 0.1 && (
-          <g transform={`translate(190 ${300 + 520 * (1 - fan)}) scale(${outBack(prog(t, T.seratus - 0.1, T.seratus + 0.2))})`}>
+          <g transform={`translate(${lerp(190, 120, fan)} ${lerp(820, 250, fan)}) scale(${(outBack(prog(t, T.seratus - 0.1, T.seratus + 0.2)) * lerp(1, 0.62, fan)).toFixed(3)})`}>
             <circle r={120} fill={OREN} stroke="#fff" strokeWidth={8} />
             <text y={18} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={84} fill="#fff">{n100}</text>
             <text y={70} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={26} fill="#fff">PEMBUKA</text>
           </g>
         )}
         {t >= T.duapuluh - 0.1 && (
-          <g transform={`translate(${W - 300} ${420 + 400 * (1 - fan)}) scale(${outBack(prog(t, T.duapuluh - 0.1, T.duapuluh + 0.2))})`}>
+          <g transform={`translate(${lerp(W - 190, W - 120, fan)} ${lerp(820, 250, fan)}) scale(${(outBack(prog(t, T.duapuluh - 0.1, T.duapuluh + 0.2)) * lerp(1, 0.66, fan)).toFixed(3)})`}>
             <circle r={110} fill="#0F3822" stroke="#fff" strokeWidth={8} />
             <text y={14} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={80} fill={KUNING}>20</text>
             <text y={62} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={26} fill="#fff">SITUASI</text>
           </g>
         )}
-        {chips.map(([c, tc], i) => {
-          const k = outBack(prog(t, tc - 0.08, tc + 0.18), 2.2);
-          if (k <= 0) return null;
-          const lebar = 60 + c.length * 30, x = i % 2 === 0 ? 290 : 760, y = 1230 + Math.floor(i / 2) * 120;
-          return (
-            <g key={c} transform={`translate(${x} ${y}) scale(${k})`}>
-              <rect x={-lebar / 2} y={-46} width={lebar} height={92} rx={46} fill="#fffaf0" stroke={GELAP} strokeWidth={6} />
-              <text y={16} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={44} fill={GELAP}>{c}</text>
-            </g>
-          );
-        })}
       </svg>
     </AbsoluteFill>
   );
@@ -831,7 +901,11 @@ const sfx: Sfx[] = [
   {t: T.melemahkan, f: 'whoosh_l.wav', v: 0.12},
   ...Array.from({length: 4}, (_, i) => ({t: T.menyusun + i * 0.18, f: 'tik_l.wav', v: 0.13})),
   {t: T.kalimat2 + 0.3, f: 'kertas_l.wav', v: 0.2},
-  {t: T.hafalan, f: 'kapur_l.wav', v: 0.1},
+  {t: T.hafalan - 0.1, f: 'kilau_l.wav', v: 0.13},
+  ...Array.from({length: 4}, (_, i) => ({t: T.adalah + i * 0.22 + 0.28, f: 'tik_l.wav', v: 0.13})),
+  {t: T.latih1 - 0.1, f: 'kilau_l.wav', v: 0.16},
+  {t: T.stres1 - 0.05, f: 'swish_l.wav', v: 0.12},
+  {t: pre(T.kendali), f: 'swish_l.wav', v: 0.12},
   {t: T.ada, f: 'ding_l.wav', v: 0.1},
   {t: T.jalan, f: 'kapur_l.wav', v: 0.1},
   {t: T.macet, f: 'stempel_l.wav', v: 0.22},
