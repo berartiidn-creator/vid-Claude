@@ -94,7 +94,7 @@ export const SHOTS: Shot[] = [
   {t0: pre(T.selamat), t1: pre(T.saya), nama: 'kamu-salam', pos: [2.0, 1.62, -1.55], pos2: [2.0, 1.6, -1.75], lihat: [2.0, 1.72, -3.55], fov: 54},
   {t0: pre(T.saya), t1: pre(T.jam), nama: 'penguji-angguk', pos: [1.1, 1.4, -2.5], pos2: [1.1, 1.4, -2.3], lihat: [1.1, 1.22, -0.5], fov: 70},
   {t0: pre(T.jam), t1: pre(T.aku), nama: 'kamu-yakin', pos: [3.4, 2.45, 0.2], pos2: [3.25, 2.4, -0.05], lihat: [1.9, 1.4, -3.5], fov: 46},
-  {t0: pre(T.aku), t1: pre(T.komen), nama: 'ebook', pos: [3.5, 2.3, 0.7], pos2: [3.3, 2.25, 0.4], lihat: [1.6, 1.25, -3.2], fov: 52},
+  {t0: pre(T.aku), t1: pre(T.komen), nama: 'ebook', pos: [3.4, 2.3, 0.6], pos2: [3.25, 2.25, 0.35], lihat: [2.1, 1.3, -3.4], fov: 52},
   {t0: pre(T.komen), t1: pre(T.aku2), nama: 'komen', pos: [2.65, 2.0, -1.55], pos2: [2.6, 1.98, -1.7], lihat: [2.0, 1.32, -3.55], fov: 50},
   {t0: pre(T.aku2), t1: pre(T.biar), nama: 'telepon', pos: [2.0, 1.55, -1.6], pos2: [2.0, 1.55, -1.75], lihat: 'P', fov: 50},
   {t0: pre(T.biar), t1: pre(T.kamuAkhir), nama: 'akhir-kamu', pos: [1.3, 1.55, -1.6], pos2: [1.45, 1.55, -1.8], lihat: 'P', fov: 52},
@@ -738,9 +738,9 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
         <path d="M-90,-55 L0,15 L90,-55" fill="none" stroke="#111" strokeWidth={8} strokeLinejoin="round" />
       </g>,
     );
-    const kn = outBack(prog(t, T.dm + 0.55, T.dm + 0.85)) * (1 - prog(t, T.biar + 0.6, T.biar + 0.9));
-    if (kn > 0) el.push(
-      <g key="notif" transform={`translate(${W / 2} 330) scale(${kn})`}>
+    const kn = outBack(prog(t, T.dm + 0.55, T.dm + 0.85)), kx = prog(t, T.biar + 0.6, T.biar + 0.9);
+    if (kn > 0 && kx < 1) el.push(
+      <g key="notif" opacity={1 - kx} transform={`translate(${W / 2} ${330 - 60 * kx}) scale(${kn})`}>
         <rect x={-270} y={-70} width={540} height={140} rx={30} fill="#fff" stroke="#111" strokeWidth={8} />
         <circle cx={-200} cy={0} r={38} fill={ES} stroke="#111" strokeWidth={6} />
         <path d="M-222,-14 l22,18 l22,-18" fill="none" stroke="#111" strokeWidth={6} />
