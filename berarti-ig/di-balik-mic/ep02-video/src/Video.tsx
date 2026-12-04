@@ -81,16 +81,16 @@ export const SHOTS: Shot[] = [
   {t0: T.kamu2 - 0.1, t1: pre(T.di), nama: 'kamu-materi', pos: [1.15, 1.55, -1.75], pos2: [1.25, 1.55, -1.9], lihat: 'P', fov: 52},
   {t0: pre(T.di), t1: T.balik + 0.44, nama: 'mic-crash', pos: [2.05, 1.28, -2.15], lihat: MIC, fov: 30, fov2: 5},
   {t0: T.balik + 0.44, t1: pre(T.tahun), nama: 'papan-otak', pos: PAPAN_CAM, pos2: [-0.6, 2.05, -1.85], lihat: PAPAN_LIHAT, fov: 56},
-  {t0: pre(T.tahun), t1: pre(T.yale), nama: 'penguji-jurnal', pos: [1.1, 1.38, -1.85], pos2: [1.1, 1.36, -1.65], lihat: [1.1, 1.18, -0.6], fov: 48},
+  {t0: pre(T.tahun), t1: pre(T.yale), nama: 'penguji-jurnal', pos: [1.1, 1.55, -2.55], pos2: [1.1, 1.52, -2.3], lihat: [1.1, 1.3, -0.6], fov: 50},
   {t0: pre(T.yale), t1: pre(T.menurut), nama: 'jurnal-dekat', pos: [1.12, 1.22, -1.9], pos2: [1.1, 1.2, -1.75], lihat: [1.1, 1.13, -0.87], fov: 46},
-  {t0: pre(T.menurut), t1: pre(T.bisa), nama: 'papan-stres', pos: [-0.55, 2.08, -1.75], pos2: [-0.6, 2.08, -2.0], lihat: PAPAN_LIHAT, fov: 54},
-  {t0: pre(T.bisa), t1: pre(T.bagian2), nama: 'papan-redup', pos: [-0.9, 2.12, -2.2], pos2: [-0.92, 2.12, -2.45], lihat: [-0.92, 2.1, -4.45], fov: 52},
+  {t0: pre(T.menurut), t1: pre(T.bisa), nama: 'papan-stres', pos: [-0.55, 2.08, -1.4], pos2: [-0.6, 2.08, -1.62], lihat: PAPAN_LIHAT, fov: 56},
+  {t0: pre(T.bisa), t1: pre(T.bagian2), nama: 'papan-redup', pos: [-0.7, 2.12, -1.55], pos2: [-0.72, 2.12, -1.8], lihat: [-0.72, 2.1, -4.45], fov: 52},
   {t0: pre(T.bagian2), t1: pre(T.hafalan), nama: 'kamu-susun', pos: [1.35, 1.55, -1.65], pos2: [1.4, 1.55, -1.85], lihat: 'P', fov: 52, roll: -3},
   {t0: pre(T.hafalan), t1: pre(T.yang3), nama: 'papan-macet', pos: PAPAN_CAM, pos2: [-0.6, 2.06, -1.8], lihat: PAPAN_LIHAT, fov: 56},
   {t0: pre(T.yang3), t1: pre(T.makanya), nama: 'papan-otomatis', pos: [-0.45, 2.02, -1.7], pos2: [-0.6, 2.06, -1.95], lihat: PAPAN_LIHAT, fov: 56},
   {t0: pre(T.makanya), t1: pre(T.ucapkan), nama: 'rumah-lebar', pos: R([0.9, 1.6, 2.9]), pos2: R([0.6, 1.55, 2.5]), lihat: R([-0.1, 1.25, -0.6]), fov: 52},
   {t0: pre(T.ucapkan), t1: pre(T.contohnya), nama: 'rumah-dekat', pos: R([0.25, 1.55, 2.35]), pos2: R([0.2, 1.55, 2.1]), lihat: 'P', fov: 50},
-  {t0: pre(T.contohnya), t1: pre(T.selamat), nama: 'sidang-tadi', pos: [3.5, 2.3, 0.7], pos2: [3.3, 2.25, 0.4], lihat: [1.6, 1.25, -3.2], fov: 52},
+  {t0: pre(T.contohnya), t1: pre(T.selamat), nama: 'sidang-tadi', pos: [3.4, 2.3, 0.6], pos2: [3.25, 2.25, 0.35], lihat: [2.1, 1.3, -3.4], fov: 52},
   {t0: pre(T.selamat), t1: pre(T.saya), nama: 'kamu-salam', pos: [2.0, 1.62, -1.55], pos2: [2.0, 1.6, -1.75], lihat: [2.0, 1.72, -3.55], fov: 54},
   {t0: pre(T.saya), t1: pre(T.jam), nama: 'penguji-angguk', pos: [1.1, 1.4, -2.5], pos2: [1.1, 1.4, -2.3], lihat: [1.1, 1.22, -0.5], fov: 70},
   {t0: pre(T.jam), t1: pre(T.aku), nama: 'kamu-yakin', pos: [3.4, 2.45, 0.2], pos2: [3.25, 2.4, -0.05], lihat: [1.9, 1.4, -3.5], fov: 46},
@@ -272,15 +272,15 @@ const gambarPapanEP02 = (t: number) => (g: CanvasRenderingContext2D) => {
     }
     if (t >= T.melemahkan) {
       const a = prog(t, T.melemahkan, T.melemahkan + 0.4);
-      teks('MELEMAH', 640, 690, 40, a, '255,120,90');
-      kapur(9, a, '255,120,90'); garis([[510, 640], [510, 700]], a); garis([[490, 680], [510, 702], [530, 680]], prog(a, 0.6, 1));
+      teks('MELEMAH', 735, 190, 36, a, '255,120,90');
+      kapur(8, a, '255,120,90'); garis([[860, 160], [860, 215]], a); garis([[842, 197], [860, 217], [878, 197]], prog(a, 0.6, 1));
     }
   } else if (modeJalan) {
     // HAFALAN --- jalan --- KALIMAT
     const kb = prog(t, pre(T.hafalan) + 0.1, T.hafalan + 0.7);
     kapur(8); garis([[505, 290], [660, 290], [660, 480], [505, 480], [505, 290]], kb);
     kapur(5, 0.7); for (let i = 0; i < 4; i++) garis([[525, 330 + i * 38], [635 - (i % 2) * 30, 330 + i * 38]], prog(kb, 0.5 + i * 0.1, 0.8 + i * 0.1));
-    teks('HAFALAN', 580, 250, 38, kb);
+    teks('HAFALAN', 570, 250, 38, kb);
     if (t >= T.ada) {
       const a = prog(t, T.ada, T.ada + 0.35);
       kapur(11, a, '120,230,140'); garis([[540, 525], [570, 555], [625, 500]], a);
@@ -304,9 +304,9 @@ const gambarPapanEP02 = (t: number) => (g: CanvasRenderingContext2D) => {
     const kp = prog(t, T.yang3, T.keluar + 0.3);
     if (kp > 0) {
       g.shadowColor = 'rgba(255,210,60,0.9)'; g.shadowBlur = 24;
-      kapur(14, 1, '255,211,77'); const jalur = busur(775, 300, 200, 170, Math.PI * 1.02, Math.PI * 1.98, 90); garis(jalur, kp);
+      kapur(14, 1, '255,211,77'); const jalur = busur(820, 300, 152, 170, Math.PI * 1.02, Math.PI * 1.98, 90); garis(jalur, kp);
       g.shadowBlur = 0;
-      if (t >= T.latih1) teks('TERLATIH', 775, 105, 40, prog(t, T.latih1, T.latih1 + 0.3), '255,211,77');
+      if (t >= T.latih1) teks('TERLATIH', 820, 100, 40, prog(t, T.latih1, T.latih1 + 0.3), '255,211,77');
       if (t >= T.otomatis) {
         for (let i = 0; i < 5; i++) { const u = ((t - T.otomatis) * 0.6 + i / 5) % 1; const [x, y] = jalur[Math.floor(u * (jalur.length - 1))]; g.fillStyle = 'rgba(255,240,180,0.95)'; g.beginPath(); g.arc(x, y, 10, 0, Math.PI * 2); g.fill(); }
         g.shadowColor = 'rgba(255,210,60,0.9)'; g.shadowBlur = 30; kapur(10, 1, '255,211,77'); garis(busur(975, 385, 72, 58, 0, Math.PI * 2, 60), 1); g.shadowBlur = 0;
@@ -408,7 +408,7 @@ const Rumah: React.FC<{kayu: THREE.Texture}> = ({kayu}) => {
       <Balok p={[-0.22, 1.85, -1.82]} s={[0.07, 1.1, 0.06]} c="#ffffff" />
       <Balok p={[-0.9, 1.85, -1.82]} s={[0.05, 1.0, 0.05]} c="#ffffff" />
       {/* poster SIDANG H-1 */}
-      <mesh position={[0.75, 2.0, -1.84]}><planeGeometry args={[0.5, 0.7]} /><meshStandardMaterial map={poster} /></mesh>
+      <mesh position={[0.3, 2.0, -1.84]}><planeGeometry args={[0.5, 0.7]} /><meshStandardMaterial map={poster} /></mesh>
       {/* kasur */}
       <Balok p={[-1.7, 0.22, -0.6]} s={[1.5, 0.44, 2.0]} c="#6b4a30" />
       <Balok p={[-1.7, 0.5, -0.6]} s={[1.42, 0.14, 1.92]} c="#4b7bd1" />
@@ -473,7 +473,7 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
       <pointLight position={[1.5, 3.6, -1]} intensity={5} distance={9} color="#ffe2b0" />
       <Kelas papan={PAPAN_KOSONG} tahun={2026} stempel={0} tumpukan={0} kartu={0} t={t} kayu={kayu} papanKhusus={papanKhusus} mejaSiswa={false} />
       {/* spanduk SIDANG SKRIPSI di atas papan */}
-      <mesh position={[-0.6, 3.5, -4.43]}><planeGeometry args={[2.8, 0.45]} /><meshStandardMaterial map={texSpanduk} /></mesh>
+      {!s.nama.startsWith('papan') && s.nama !== 'sidang-tadi' && <mesh position={[-0.6, 3.5, -4.43]}><planeGeometry args={[2.8, 0.45]} /><meshStandardMaterial map={texSpanduk} /></mesh>}
       <Bunga p={[0.62, 0.765, -1.15]} /><Bunga p={[1.62, 0.765, -1.15]} />
       {/* laptop penguji kanan */}
       <mesh position={[2.45, 0.78, -1.05]}><boxGeometry args={[0.32, 0.015, 0.22]} /><meshStandardMaterial color="#9aa0a6" /></mesh>
@@ -539,7 +539,7 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const tampil = n === 'pertama' && t > T.komen ? 'PERTAMA' : kata.w;
     const kk = outBack(prog(t, kata.s - 0.05, kata.s + 0.08), 2.2);
     const warna = SOROT.has(n) || tampil === 'PERTAMA' ? KUNING : '#ffffff';
-    const capY = t < pre(T.kamu2) ? 1120 : s.nama.startsWith('papan') ? 1420 : 1210;
+    const capY = t < pre(T.kamu2) ? 1120 : s.nama.startsWith('papan') || s.nama.includes('jurnal') ? 1420 : 1210;
     el.push(
       <text key="cap" x={W / 2} y={capY} textAnchor="middle" fontFamily="Inter, DejaVu Sans, sans-serif" fontWeight={900} fontSize={88}
         fill={warna} stroke="#111" strokeWidth={11} paintOrder="stroke" strokeLinejoin="round"
@@ -564,7 +564,7 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const k = outBack(prog(t, l.t0, l.t0 + 0.25));
     const lebar = 36 + l.teks.length * 27;
     el.push(
-      <g key={l.teks} transform={`translate(${70 - (1 - k) * 420} 262)`}>
+      <g key={l.teks} opacity={Math.min(1, k * 1.5)} transform={`translate(70 262) scale(${Math.max(0, k).toFixed(3)})`}>
         <rect x={0} y={0} width={lebar} height={72} rx={36} fill="#1d2a44" stroke="#fff" strokeWidth={4} />
         <text x={lebar / 2} y={49} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={40} fill="#fff">{l.teks}</text>
       </g>,
@@ -646,7 +646,7 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     el.push(<g key="laju">{garis}</g>);
   }
   // kartu bukti Arnsten
-  if (t >= T.th2009 - 0.1 && t < pre(T.menurut) && s.nama !== 'jurnal-dekat') {
+  if (false) {
     const k = outBack(prog(t, T.th2009 - 0.1, T.th2009 + 0.2));
     el.push(
       <g key="bukti" transform={`translate(70 352) scale(${k.toFixed(3)})`}>
@@ -716,7 +716,7 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const keluar = prog(t, pre(T.aku) - 0.25, pre(T.aku));
     const baris: [string, number][] = [['Selamat pagi, Bapak dan Ibu penguji.', T.selamat], ['Hari ini saya akan memaparkan', T.hari], ['penelitian tentang jam tidur dan', T.tentang2 - 0.5], ['fokus belajar mahasiswa.', T.belajar - 0.4]];
     el.push(
-      <g key="kutip" transform={`translate(${W / 2} 470) scale(${(k * (1 - keluar)).toFixed(3)})`}>
+      <g key="kutip" opacity={1 - keluar} transform={`translate(${W / 2} ${470 - 60 * keluar}) scale(${k.toFixed(3)})`}>
         <rect x={-470} y={-210} width={940} height={410} rx={30} fill="#fffaf0" stroke={GELAP} strokeWidth={7} />
         <rect x={-470} y={-210} width={940} height={74} rx={30} fill="#0F3822" />
         <rect x={-470} y={-160} width={940} height={24} fill="#0F3822" />

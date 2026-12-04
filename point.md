@@ -81,6 +81,21 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 4 Desember 2026
 
+- **Preview EP 02 v2 (revisi Firas).**
+  - VO: "Saya Dita, dan" dihapus. Dipotong di titik energi terendah dengan crossfade 20 ms karena tidak ada sunyi murni sebelum "Hari". Hasilnya 69,94 detik. Detik bersuara 55,54 menjadi 54,78. Transkrip ulang: "...penguji. Hari ini saya akan memaparkan...".
+  - Penguji perempuan berkerudung.
+  - Ekspresi lebih hidup: senyum mata melengkung, sinis, angguk, toleh, pantul.
+  - SFX dilembutkan lewat `scripts/lembut.py` (versi `_l.wav`). Dengung dan boom dibuang.
+  - Rapikan per frame:
+    - kartu hook tidak keluar frame;
+    - lencana muncul dengan skala, tidak lagi meluncur dari luar frame;
+    - spanduk disembunyikan di shot papan dan "sidang tadi";
+    - kamera papan dan jurnal dimundurkan sehingga otak utuh dan wajah penguji terlihat;
+    - kartu bukti ganda dibuang;
+    - panah TERLATIH tidak lagi menimpa HAFALAN;
+    - MELEMAH dipindah ke atas otak, tidak tertimpa subtitle;
+    - poster H-1 utuh;
+    - kartu kutipan keluar dengan fade.
 - **Preview EP 02 dikirim.** `ep02-video/out/preview-reels.mp4` (540x960, 72,3 detik), lolos check.py reels 13/13, -14,0 LUFS, 588 frame VO utuh. Dicek per 0,5 detik. Menunggu masukan Firas sebelum render final 1080x1920.
 - **EP 02 BLANK: arahan animasi dan animasi dibuat.** VO Nathan (71,08 detik, naskah v4 dengan sedikit perubahan kata). Arahan per frame: `berarti-ig/di-balik-mic/ep02-animation-direction.md` (24 shot). Proyek: `berarti-ig/di-balik-mic/ep02-video/` (salinan sistem EP 01 v7; kelas.tsx ditambah papan khusus dan opsi tanpa meja siswa, jurnal bisa diisi teks lain). Set: ruang sidang (3 penguji, meja taplak hijau, slide di papan), gambar kapur otak dan jalan macet di papan, kamar malam H-1. Sampul e-book dan halaman 5 sampai 7 diambil dari PDF dengan pdftoppm ke `public/ep02/img/` (tidak di-commit). Kata kunci PERTAMA.
 
