@@ -91,6 +91,11 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
   - E-book: setelah sampul dan angka 100 serta 20, muncul 4 kartu contoh (Sidang skripsi, Rapat mingguan, Interview kerja, MC acara formal) satu per satu sesuai ucapan. Teksnya persis dari e-book (bagian LANGSUNG). Kalimatnya disapu stabilo.
   - Kartu kutipan diperbesar (font 46 menjadi 51, lebar kartu 1010).
   - Arahan per frame ditulis ulang menjadi 29 shot.
+  - Preview v3 `ep02-video/out/preview-reels.mp4` (540x960, 71,17 detik).
+    - check.py reels: 13/13 lolos.
+    - Loudness -14,0 LUFS.
+    - VO utuh: 584 frame bicara, tidak ada yang hilang.
+    - Dicek per 0,5 detik.
 - **Preview EP 02 v2 (revisi Firas).**
   - VO: "Saya Dita, dan" dihapus. Dipotong di titik energi terendah dengan crossfade 20 ms karena tidak ada sunyi murni sebelum "Hari". Hasilnya 69,94 detik. Detik bersuara 55,54 menjadi 54,78. Transkrip ulang: "...penguji. Hari ini saya akan memaparkan...".
   - Penguji perempuan berkerudung.
