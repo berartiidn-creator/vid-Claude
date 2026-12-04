@@ -81,6 +81,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 4 Desember 2026
 
+- **Caption EP 02 dibuat** (`berarti-ig/di-balik-mic/ep02-caption.md`). Job A. Baris pertama: "Komen PERTAMA, aku kirim link e-book 100 kalimat pertama untuk 20 situasi lewat DM...". Linter READY. Kata cari: blank saat presentasi, sidang skripsi, kalimat pembuka.
 - **EP 02 final dirender.**
   - File: `ep02-video/out/ep02-final.mp4`, 1080x1920, 30 fps, yuv420p, 71,17 detik.
   - check.py reels: 13/13 lolos. Satu peringatan soal track subtitle terpisah, tidak relevan karena subtitle sudah tertanam.
