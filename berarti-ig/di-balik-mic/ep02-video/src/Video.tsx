@@ -854,7 +854,7 @@ const LapisEbook: React.FC<{t: number}> = ({t}) => {
               <div style={{marginTop: 14, fontWeight: 600, fontSize: 36, lineHeight: 1.36, color: '#1b1b1b'}}>
                 <span style={{background: `linear-gradient(to right, rgba(255,214,0,0.5) ${sapu}%, transparent ${sapu}%)`, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone', padding: '0 4px'}}>
                   {k.teks.split(/(\[[^\]]+\])/).map((bg, j) => bg.startsWith('[')
-                    ? <span key={j} style={{background: '#fde9a6', color: '#7a4a00', fontWeight: 800, borderRadius: 6, padding: '0 6px'}}>{bg}</span>
+                    ? <span key={j} style={{background: '#fde9a6', color: '#7a4a00', fontWeight: 800, borderRadius: 6, padding: '0 3px', margin: '0 -1px'}}>{bg}</span>
                     : <span key={j}>{bg}</span>)}
                 </span>
               </div>
