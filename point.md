@@ -81,6 +81,13 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 4 Desember 2026
 
+- **EP 02 final dirender.**
+  - File: `ep02-video/out/ep02-final.mp4`, 1080x1920, 30 fps, yuv420p, 71,17 detik.
+  - check.py reels: 13/13 lolos. Satu peringatan soal track subtitle terpisah, tidak relevan karena subtitle sudah tertanam.
+  - Loudness -14,0 LUFS, true peak -1,0 dBTP.
+  - VO utuh: 584 frame bicara, tidak ada yang hilang.
+  - Dicek per 0,5 detik dan kartu e-book dicek di resolusi penuh. Celah tanda baca setelah [..] diperbaiki.
+  - Berikutnya: sampul dan caption EP 02.
 - **EP 02 v3 (Firas minta tiga perbaikan dari penilaian 7,4/10).**
   - Papan dipecah dengan sisipan reaksi. Papan tidak pernah tampil lebih dari 3,5 detik berturut-turut:
     - Kamu tegang dengan tanda stres;
