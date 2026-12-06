@@ -132,7 +132,7 @@ export function gambarJurnal(g: CanvasRenderingContext2D, stempel: number, isi: 
   const w = 600, h = 800;
   g.fillStyle = '#fbf8f1'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#1d2a44'; g.fillRect(0, 0, w, 120);
-  g.fillStyle = '#fff'; g.font = '800 40px Inter, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = `800 ${isi.kepala.length > 18 ? 30 : 40}px Inter, sans-serif`; g.fillText(isi.kepala, 36, 62);
+  g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; { let fs = 40; g.font = `800 ${fs}px Inter, sans-serif`; while (g.measureText(isi.kepala).width > w - 72 && fs > 14) { fs -= 1; g.font = `800 ${fs}px Inter, sans-serif`; } } g.fillText(isi.kepala, 36, 62);
   g.fillStyle = '#1b1b1b'; g.font = '900 130px Inter, sans-serif'; g.fillText(isi.tahun, 36, 230);
   g.font = '700 30px Inter, sans-serif'; g.fillStyle = '#555'; g.fillText(isi.penulis, 40, 320);
   g.fillStyle = '#c9c2b4'; for (let i = 0; i < 9; i++) g.fillRect(40, 380 + i * 40, 520 - (i % 3) * 70, 12);
@@ -416,6 +416,20 @@ export const JurnalProp: React.FC<{stempel: number; isi?: IsiJurnal}> = ({stempe
     <group rotation={[-0.15, 0, 0]}>
       <mesh><planeGeometry args={[0.42, 0.56]} /><meshStandardMaterial map={tex} roughness={0.9} side={THREE.DoubleSide} /></mesh>
       <mesh position={[0, 0, -0.006]}><boxGeometry args={[0.44, 0.58, 0.01]} /><meshStandardMaterial color="#1d2a44" /></mesh>
+    </group>
+  );
+};
+
+/** kartu catatan polos di tangan (tanpa tulisan) */
+export const CatatanProp: React.FC = () => {
+  const tex = useKanvasTex(400, 260, (g) => {
+    g.fillStyle = '#fffdf6'; g.fillRect(0, 0, 400, 260);
+    g.fillStyle = '#e3542f'; g.fillRect(0, 0, 400, 18);
+    g.fillStyle = '#c9c2b4'; for (let i = 0; i < 5; i++) g.fillRect(34, 62 + i * 38, 330 - (i % 2) * 90, 10);
+  }, []);
+  return (
+    <group rotation={[-0.2, 0, 0]}>
+      <mesh><planeGeometry args={[0.3, 0.195]} /><meshBasicMaterial map={tex} side={THREE.DoubleSide} /></mesh>
     </group>
   );
 };

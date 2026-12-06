@@ -14,7 +14,7 @@ import * as THREE from 'three';
 import WORDS from '../scripts/words.json';
 import ENV from '../scripts/env.json';
 import {Tokoh, Ekspresi, Lengan, Rambut, Baju} from './tokoh';
-import {Kelas, JurnalProp, KartuProp, StatusPapan} from './kelas';
+import {Kelas, JurnalProp, CatatanProp, StatusPapan} from './kelas';
 import {EffectComposer, DepthOfField, Vignette} from '@react-three/postprocessing';
 
 export const FPS = 24, W = 1080, H = 1920;
@@ -370,12 +370,12 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
       {s.nama !== 'mata' && (
         <Tokoh pos={ARTI} rotY={a.rotY} baju={BAJU_ARTI} warnaRambut="#141414" rambut="firas" kedip={kedip(t, 1)} pose="berdiri" fase={t * 3} ekspresi={a.ekspresi}
           mulut={a.mulut} lenganKiri={a.lk} lenganKanan={a.lr} gemetar={a.gemetar} miring={a.miring} pantul={a.pantul} angguk={a.angguk}>
-          {a.lk === 'pegang' && a.lr === 'pegang' ? <group position={[0, 0.08, 0.02]}><KartuProp nyala={0.3} /></group> : null}
+          {a.lk === 'pegang' && a.lr === 'pegang' ? <group position={[0, 0.06, 0.03]}><CatatanProp /></group> : null}
         </Tokoh>
       )}
       <Tokoh pos={DOSEN} rotY={0.5} baju={BAJU_DOSEN} warnaRambut="#cfcfcf" rambut="samping" kacamata kumis kedip={kedip(t, 2)} pose="berdiri" ekspresi={ds.e}
         lenganKiri={ds.lk} lenganKanan={ds.lr} angguk={ds.angguk} fase={t * 2}>
-        {ds.jurnal ? <group position={[0, 0.22, -0.05]}><JurnalProp stempel={prog(t, T.mengujinya, T.mengujinya + 0.18)} isi={{kepala: 'J. EXPERIMENTAL SOCIAL PSYCHOLOGY', tahun: '2003', penulis: 'Savitsky · Gilovich', stempel: 'DIUJI'}} /></group> : null}
+        {ds.jurnal ? <group position={[0, 0.22, -0.05]}><JurnalProp stempel={prog(t, T.mengujinya, T.mengujinya + 0.18)} isi={{kepala: 'JOURNAL OF EXPERIMENTAL SOCIAL PSYCHOLOGY', tahun: '2003', penulis: 'Savitsky · Gilovich', stempel: 'DIUJI'}} /></group> : null}
       </Tokoh>
       {SISWA.map((p, i) => {
         const st = siswaAt(i, t);
@@ -397,7 +397,33 @@ const radiusLayar = (cam: THREE.PerspectiveCamera, v: V3, r: number) => {
   const e = proyek(cam, [v[0] + kanan.x, v[1] + kanan.y, v[2] + kanan.z]);
   return Math.hypot(e.x - c.x, e.y - c.y);
 };
-const KUNING = '#ffd34d', OREN = '#F55000', GELAP = '#171A18', HIJAU = '#3cb371', MERAH = '#e0483e';
+const KUNING = '#ffd34d', OREN = '#F55000', GELAP = '#171A18', HIJAU = '#3cb371', MERAH = '#e0483e', KREM = '#fffaf0';
+const FONT = 'Inter, DejaVu Sans, sans-serif';
+let kanvasUkur: CanvasRenderingContext2D | null = null;
+const ukur = (teks: string, size: number, berat = 900) => {
+  if (!kanvasUkur) kanvasUkur = document.createElement('canvas').getContext('2d');
+  kanvasUkur!.font = `${berat} ${size}px ${FONT}`;
+  return kanvasUkur!.measureText(teks).width;
+};
+const BAYANG: React.CSSProperties = {filter: 'drop-shadow(0 8px 0 rgba(0,0,0,0.16)) drop-shadow(0 16px 22px rgba(0,0,0,0.16))'};
+// pil dan kartu: lebar mengikuti teks yang diukur, jadi teks tidak pernah keluar dari kotak
+type PilProps = {teks: string; size: number; bg: string; fg: string; garis?: string; ikon?: React.ReactNode; ikonW?: number; padX?: number; h?: number; rx?: number; kiri?: boolean; maxW?: number; minW?: number};
+const Pil: React.FC<PilProps> = ({teks, size, bg, fg, garis = GELAP, ikon, ikonW = 0, padX = 36, h, rx, kiri, maxW = 790, minW = 0}) => {
+  const jarakIkon = ikon ? ikonW + 18 : 0;
+  let fs = size, tw = ukur(teks, fs);
+  while (tw + padX * 2 + jarakIkon > maxW && fs > 20) { fs -= 1; tw = ukur(teks, fs); }
+  const tinggi = h ?? Math.round(size * 2.4);
+  const lebar = Math.max(minW, Math.ceil(tw + padX * 2 + jarakIkon));
+  const x0 = kiri ? 0 : -lebar / 2;
+  return (
+    <g style={BAYANG}>
+      <rect x={x0} y={-tinggi / 2} width={lebar} height={tinggi} rx={rx ?? tinggi / 2} fill={bg} stroke={garis} strokeWidth={6} />
+      {ikon && <g transform={`translate(${x0 + padX + ikonW / 2} 0)`}>{ikon}</g>}
+      <text x={x0 + padX + jarakIkon} y={fs * 0.35} fontFamily={FONT} fontWeight={900} fontSize={fs} fill={fg}>{teks}</text>
+    </g>
+  );
+};
+const PUSAT = W / 2 - 60; // pusat horizontal kartu, 230 px kanan tetap kosong
 const SOROT = new Set(['grogi', 'ilusi', '2003', 'transparansi', 'jelas', 'tenang', 'baik', 'penonton', 'mengungkapkan', 'gemetar', 'goyang', 'merah', 'komentar']);
 const SEMBUNYI_CAPTION = (t: number) => shotAt(t).nama === 'pilihan' || shotAt(t).nama === 'akhir';
 // kartu pilihan di akhir
@@ -433,19 +459,15 @@ const Ikon: React.FC<{jenis: 'tangan' | 'suara' | 'muka' | 'komen'; t: number}> 
   );
 };
 // label jendela bidik: KAMERA KEPALAMU / KAMERA PENONTON
-const LabelKamera: React.FC<{teks: string; warna: string; k: number; t: number}> = ({teks, warna, k, t}) => {
-  const lebar = 96 + teks.length * 25;
-  return (
-    <g opacity={k} transform={`translate(70 262) scale(${(0.6 + 0.4 * k).toFixed(3)})`}>
-      <rect x={0} y={0} width={lebar} height={72} rx={36} fill="rgba(17,17,17,0.78)" stroke="#fff" strokeWidth={4} />
-      <circle cx={40} cy={36} r={13} fill={warna} opacity={Math.sin(t * 6) > -0.3 ? 1 : 0.25} />
-      <text x={66} y={49} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={38} fill="#fff">{teks}</text>
-    </g>
-  );
-};
+const LabelKamera: React.FC<{teks: string; warna: string; k: number; t: number}> = ({teks, warna, k, t}) => (
+  <g opacity={k} transform={`translate(64 300) scale(${(0.7 + 0.3 * k).toFixed(3)})`}>
+    <Pil kiri teks={teks} size={34} bg="rgba(17,17,17,0.82)" fg="#fff" garis="rgba(255,255,255,0.9)" padX={26} h={70}
+      ikon={<circle r={11} fill={warna} opacity={Math.sin(t * 6) > -0.3 ? 1 : 0.3} />} ikonW={22} />
+  </g>
+);
 const Siku: React.FC<{warna: string; k: number}> = ({warna, k}) => (
-  <g opacity={k} stroke={warna} strokeWidth={8} fill="none" strokeLinecap="round">
-    <path d="M60,240 v-70 h70" /><path d={`M${W - 60},240 v-70 h-70`} /><path d="M60,1500 v70 h70" /><path d={`M${W - 60},1500 v70 h-70`} />
+  <g opacity={k} stroke={warna} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M52,250 v-56 h56" /><path d={`M${W - 52},250 v-56 h-56`} /><path d="M52,1540 v56 h56" /><path d={`M${W - 52},1540 v56 h-56`} />
   </g>
 );
 // pecahan kaca merah saat ilusi runtuh
@@ -453,8 +475,8 @@ const PECAHAN: {pts: [number, number][]; cx: number; cy: number; d: number; arah
   const titik: [number, number][] = [[0, 0], [W, 0], [W, H], [0, H]];
   const pusat: [number, number] = [W / 2 + 40, H / 2 - 120];
   const tepi: [number, number][] = [];
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2 + 0.2;
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2 + 0.35;
     const r = 3000;
     tepi.push([clamp(pusat[0] + Math.cos(a) * r, -50, W + 50), clamp(pusat[1] + Math.sin(a) * r, -50, H + 50)]);
   }
@@ -475,6 +497,7 @@ const MATA: {x: number; y: number; s: number; t: number}[] = (() => {
     const x = 80 + r() * (W - 160), y = 260 + r() * 1300;
     const dx = (x - W / 2) / (W / 2), dy = (y - 980) / 700;
     if (dx * dx + dy * dy < 0.5) continue;
+    if (y < 400 && x < 640) continue; // jangan di belakang label kamera
     if (out.some((o) => Math.hypot(o.x - x, o.y - y) < 150)) continue;
     out.push({x, y, s: 0.7 + r() * 0.6, t: 0});
   }
@@ -522,7 +545,7 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
       if (op <= 0) return;
       el.push(
         <g key={`p${i}`} transform={`translate(0 ${dy.toFixed(1)}) rotate(${rot.toFixed(1)} ${p.cx} ${p.cy})`} opacity={op}>
-          <path d={`M${p.pts.map(([x, y]) => `${x},${y}`).join(' L')} Z`} fill="rgba(120,10,16,0.5)" stroke="#ffffff" strokeWidth={6 * retak} strokeOpacity={0.85} />
+          <path d={`M${p.pts.map(([x, y]) => `${x},${y}`).join(' L')} Z`} fill="rgba(120,10,16,0.42)" stroke="#ffffff" strokeWidth={3.5 * retak} strokeOpacity={0.75} strokeLinejoin="round" />
         </g>,
       );
     });
@@ -538,29 +561,13 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     el.push(<LabelKamera key="lk-p" teks="KAMERA PENONTON" warna="#3cff8a" k={k} t={t} />);
   }
 
-  // caption kata demi kata
-  const kata = KATA.find((k, i) => t >= k.s - 0.05 && t < (KATA[i + 1]?.s ?? k.e + 0.6) - 0.05 && t < k.e + 0.7);
-  if (kata && t < VO_DUR + 0.1 && !SEMBUNYI_CAPTION(t)) {
-    const n = norm(kata.w);
-    const kk = outBack(prog(t, kata.s - 0.05, kata.s + 0.08), 2.2);
-    const warna = SOROT.has(n) ? KUNING : '#ffffff';
-    const capY = t < pre(T.tanganmu) ? 1120 : s.nama.startsWith('papan') || s.nama === 'jurnal' ? 1420 : 1210;
-    el.push(
-      <text key="cap" x={W / 2} y={capY} textAnchor="middle" fontFamily="Inter, DejaVu Sans, sans-serif" fontWeight={900} fontSize={88}
-        fill={warna} stroke="#111" strokeWidth={11} paintOrder="stroke" strokeLinejoin="round"
-        transform={`translate(${W / 2} ${capY - 30}) scale(${0.82 + 0.18 * kk}) translate(${-W / 2} ${30 - capY})`} style={{filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.35))'}}>{kata.w}</text>,
-    );
-  }
-
   // kartu hook sejak frame pertama
   if (t < pre(T.tanganmu)) {
     const keluar = prog(t, pre(T.tanganmu) - 0.3, pre(T.tanganmu));
     el.push(
       <g key="hook" opacity={1 - keluar} transform={`translate(${W / 2} ${1330 + 40 * keluar}) rotate(-2)`}>
-        <rect x={-235} y={-120} width={470} height={56} rx={28} fill={GELAP} stroke="#fff" strokeWidth={4} />
-        <text x={0} y={-81} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={31} fill="#fff" letterSpacing={2}>PRESENTASI · 30 ORANG</text>
-        <rect x={-460} y={-56} width={920} height={118} rx={30} fill={KUNING} stroke={GELAP} strokeWidth={8} />
-        <text x={0} y={20} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={46} fill={GELAP}>STOP BILANG "MAAF, SAYA GROGI"</text>
+        <g transform="translate(0 -108)"><Pil teks="PRESENTASI · 30 ORANG" size={30} bg={GELAP} fg="#fff" garis="#fff" padX={28} h={58} /></g>
+        <Pil teks={'STOP BILANG "MAAF, SAYA GROGI"'} size={46} bg={KUNING} fg={GELAP} padX={40} h={118} rx={30} maxW={940} />
       </g>,
     );
   }
@@ -570,16 +577,18 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const p = proyek(cam, [KEPALA_ARTI[0], 1.95, KEPALA_ARTI[2]]);
     const k = outBack(prog(t, t0, t0 + 0.25));
     const kel = prog(t, t1 - 0.2, t1);
-    const x = clamp(p.x + 150, 330, W - 330), y = clamp(p.y - 40, 380, 1100);
+    const tw = ukur('Maaf, saya grogi...', 50, 800);
+    const lw = tw / 2 + 44;
+    const x = clamp(p.x + 150, lw + 40, W - 230 - lw), y = clamp(p.y - 40, 380, 1100);
     el.push(
-      <g key={key} opacity={1 - kel} transform={`translate(${x} ${y}) scale(${k.toFixed(3)})`}>
-        <path d="M-250,-70 h500 a30,30 0 0 1 30,30 v80 a30,30 0 0 1 -30,30 h-380 l-50,44 v-44 h-70 a30,30 0 0 1 -30,-30 v-80 a30,30 0 0 1 30,-30 z" fill="#fff" stroke={GELAP} strokeWidth={7} strokeLinejoin="round" />
-        <text x={0} y={18} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={50} fill={GELAP}>Maaf, saya grogi...</text>
+      <g key={key} opacity={1 - kel} transform={`translate(${x} ${y}) scale(${k.toFixed(3)})`} style={BAYANG}>
+        <path d={`M${-lw + 30},-62 H${lw - 30} A30,30 0 0 1 ${lw},-32 V32 A30,30 0 0 1 ${lw - 30},62 H${-lw + 150} L${-lw + 100},104 V62 H${-lw + 30} A30,30 0 0 1 ${-lw},32 V-32 A30,30 0 0 1 ${-lw + 30},-62 Z`} fill="#fff" stroke={GELAP} strokeWidth={7} strokeLinejoin="round" />
+        <text x={0} y={17} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={50} fill={GELAP}>Maaf, saya grogi...</text>
         {coret && (() => {
           const kc = prog(t, T.berhenti + 0.05, T.berhenti + 0.3);
           return (
             <g transform={`scale(${outBack(kc, 2.6).toFixed(3)})`} opacity={kc > 0 ? 1 : 0}>
-              <path d="M-230,-60 L230,70 M230,-60 L-230,70" stroke={OREN} strokeWidth={26} strokeLinecap="round" />
+              <path d={`M${-lw + 24},-48 L${lw - 24},48 M${lw - 24},-48 L${-lw + 24},48`} stroke={OREN} strokeWidth={22} strokeLinecap="round" />
             </g>
           );
         })()}
@@ -594,9 +603,8 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const k = outBack(prog(t, pre(T.n30), T.n30 + 0.2));
     const n = Math.round(lerp(1, 30, ease(prog(t, T.n30, T.n30 + 0.8))));
     el.push(
-      <g key="n30" transform={`translate(${W / 2 - 100} 470) scale(${k.toFixed(3)})`}>
-        <rect x={-260} y={-66} width={520} height={132} rx={34} fill={OREN} stroke="#fff" strokeWidth={7} />
-        <text x={0} y={27} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={76} fill="#fff">{n} ORANG</text>
+      <g key="n30" transform={`translate(${PUSAT} 470) scale(${k.toFixed(3)})`}>
+        <Pil teks={`${String(n).padStart(2, '0')} ORANG`} size={72} bg={OREN} fg="#fff" garis="#fff" padX={44} h={132} rx={34} />
       </g>,
     );
   }
@@ -625,17 +633,20 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const k = prog(t, T.muka - 0.05, T.muka + 0.3);
     const pk = proyek(cam, [KEPALA_ARTI[0], 1.36, KEPALA_ARTI[2] + 0.3]);
     const rr = radiusLayar(cam, KEPALA_ARTI, 0.36);
-    [-1, 1].forEach((sisi) => el.push(<ellipse key={`pipi${sisi}`} cx={pk.x + sisi * rr * 0.55} cy={pk.y} rx={rr * 0.2} ry={rr * 0.1} fill="#ff6a6a" opacity={0.55 * k} />));
+    [-1, 1].forEach((sisi) => el.push(<ellipse key={`pipi${sisi}`} cx={pk.x + sisi * rr * 0.45} cy={pk.y} rx={rr * 0.18} ry={rr * 0.1} fill="#ff6a6a" opacity={0.55 * k} />));
   }
-  // kartu bukti
+  // kartu bukti: garis aksen di dalam kartu (dipotong klip), satu bingkai
   if (s.nama === 'jurnal' && t >= T.th2003 - 0.1) {
     const k = outBack(prog(t, T.th2003 - 0.1, T.th2003 + 0.2));
+    const lebar = Math.ceil(Math.max(ukur('Savitsky dan Gilovich · 2003', 44), ukur('Journal of Experimental Social Psychology', 28, 600)) + 84);
     el.push(
-      <g key="bukti" transform={`translate(70 352) scale(${k.toFixed(3)})`}>
-        <rect x={0} y={0} width={760} height={150} rx={22} fill="#fffaf0" stroke={GELAP} strokeWidth={5} />
-        <rect x={0} y={0} width={18} height={150} rx={9} fill={OREN} />
-        <text x={44} y={64} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={44} fill={GELAP}>Savitsky dan Gilovich · 2003</text>
-        <text x={44} y={114} fontFamily="Inter, sans-serif" fontWeight={600} fontSize={29} fill="#5a5a5a">Journal of Experimental Social Psychology</text>
+      <g key="bukti" transform={`translate(64 352) scale(${k.toFixed(3)})`} style={BAYANG}>
+        <clipPath id="klipBukti"><rect x={0} y={0} width={lebar} height={150} rx={24} /></clipPath>
+        <rect x={0} y={0} width={lebar} height={150} rx={24} fill={KREM} />
+        <rect x={0} y={0} width={16} height={150} fill={OREN} clipPath="url(#klipBukti)" />
+        <rect x={0} y={0} width={lebar} height={150} rx={24} fill="none" stroke={GELAP} strokeWidth={6} />
+        <text x={46} y={66} fontFamily={FONT} fontWeight={900} fontSize={44} fill={GELAP}>Savitsky dan Gilovich · 2003</text>
+        <text x={46} y={114} fontFamily={FONT} fontWeight={600} fontSize={28} fill="#5a5a5a">Journal of Experimental Social Psychology</text>
       </g>,
     );
   }
@@ -644,23 +655,26 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const k = outBack(prog(t, s.t0, s.t0 + 0.3));
     const isi1 = s.nama === 'rasa' ? ease(prog(t, T.terlihat - 0.2, T.terlihat + 0.6)) * 0.92 : 0.92;
     const isi2 = s.nama === 'lihat' ? ease(prog(t, T.melihat - 0.1, T.tenang + 0.2)) * 0.4 : 0;
-    const baris = (y: number, label: string, isi: number, warna: string, a: number) => (
-      <g key={label} transform={`translate(0 ${y})`} opacity={a}>
-        <text x={36} y={0} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={34} fill={GELAP}>{label}</text>
-        <rect x={36} y={18} width={688} height={50} rx={25} fill="#e9e2d2" stroke={GELAP} strokeWidth={5} />
-        <rect x={36} y={18} width={Math.max(0, 688 * isi)} height={50} rx={25} fill={warna} stroke={GELAP} strokeWidth={5} />
+    const BW = 680;
+    const baris = (y: number, label: string, isi: number, warna: string) => (
+      <g key={label} transform={`translate(0 ${y})`}>
+        <text x={40} y={0} fontFamily={FONT} fontWeight={900} fontSize={32} fill={GELAP}>{label}</text>
+        <rect x={40} y={20} width={BW} height={46} rx={23} fill="#ece5d6" />
+        {isi > 0.01 && <rect x={40} y={20} width={Math.max(46, BW * isi)} height={46} rx={23} fill={warna} />}
+        <rect x={40} y={20} width={BW} height={46} rx={23} fill="none" stroke={GELAP} strokeWidth={5} />
       </g>
     );
+    const tinggi = s.nama === 'lihat' ? 266 : 136;
     el.push(
-      <g key="meter" transform={`translate(70 360) scale(${k.toFixed(3)})`}>
-        <rect x={0} y={0} width={760} height={s.nama === 'lihat' ? 280 : 150} rx={26} fill="#fffaf0" stroke={GELAP} strokeWidth={6} />
-        {baris(58, 'GUGUP YANG KAMU RASA', isi1, MERAH, 1)}
-        {s.nama === 'lihat' && baris(188, 'YANG MEREKA LIHAT', isi2, HIJAU, 1)}
-        <text x={724} y={s.nama === 'lihat' ? 266 : 138} textAnchor="end" fontFamily="Inter, sans-serif" fontWeight={600} fontSize={20} fill="#8a8a8a">ilustrasi</text>
+      <g key="meter" transform={`translate(64 360) scale(${k.toFixed(3)})`} style={BAYANG}>
+        <rect x={0} y={0} width={760} height={tinggi} rx={26} fill={KREM} stroke={GELAP} strokeWidth={6} />
+        {baris(56, 'GUGUP YANG KAMU RASA', isi1, MERAH)}
+        {s.nama === 'lihat' && baris(186, 'YANG MEREKA LIHAT', isi2, HIJAU)}
+        <text x={720} y={56} textAnchor="end" fontFamily={FONT} fontWeight={700} fontSize={22} fill="#9a9488">ILUSTRASI</text>
       </g>,
     );
   }
-  // kepala kaca: isi kepala terlihat, lalu buram ("padahal, belum tentu")
+  // kepala kaca: isi kepala terlihat, lalu membeku dan hilang ("padahal, belum tentu")
   if (s.nama === 'kepala-kaca') {
     const c = proyek(cam, [KEPALA_ARTI[0], 1.45, KEPALA_ARTI[2]]);
     const rr = radiusLayar(cam, [KEPALA_ARTI[0], 1.45, KEPALA_ARTI[2]], 0.37);
@@ -669,49 +683,49 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const hilang = prog(t, T.padahal + 0.45, T.padahal + 0.9);
     if (kaca > 0 && hilang < 1) {
       const detak = 1 + 0.12 * Math.max(0, Math.sin(t * 9));
+      const spiral = Array.from({length: 60}, (_, i) => { const a = i * 0.32; const r = rr * (0.03 + 0.0042 * i); return `${i ? 'L' : 'M'}${(c.x + rr * 0.05 + Math.cos(a) * r).toFixed(1)},${(c.y - rr * 0.48 + Math.sin(a) * r * 0.8).toFixed(1)}`; }).join(' ');
       el.push(
         <g key="kaca" opacity={kaca * (1 - hilang)}>
-          <circle cx={c.x} cy={c.y} r={rr} fill="rgba(200,236,255,0.82)" stroke="#fff" strokeWidth={8} />
+          <defs>
+            <radialGradient id="kacaIsi" cx="38%" cy="30%" r="75%">
+              <stop offset="0%" stopColor="#f2fbff" stopOpacity={0.9} /><stop offset="100%" stopColor="#a9dcf5" stopOpacity={0.88} />
+            </radialGradient>
+          </defs>
+          <circle cx={c.x} cy={c.y} r={rr} fill="url(#kacaIsi)" />
           <g opacity={1 - buram}>
-            <path transform={`translate(${c.x - rr * 0.32} ${c.y + rr * 0.1}) scale(${(rr / 160 * detak).toFixed(3)})`} d="M0,30 C-60,-10 -40,-70 0,-40 C40,-70 60,-10 0,30 Z" fill={MERAH} stroke={GELAP} strokeWidth={5} />
-            <text x={c.x + rr * 0.3} y={c.y - rr * 0.05} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={rr * 0.55} fill={OREN}>!!</text>
-            <path d={Array.from({length: 26}, (_, i) => `${i ? 'L' : 'M'}${c.x - rr * 0.45 + (i / 25) * rr * 0.9 + Math.sin(i * 2.7) * rr * 0.08},${c.y - rr * 0.5 + Math.cos(i * 1.9) * rr * 0.12}`).join(' ')} fill="none" stroke={GELAP} strokeWidth={5} strokeLinecap="round" />
-            <path transform={`translate(${c.x + rr * 0.15} ${c.y + rr * 0.45})`} d="M0,-18 C10,0 14,8 0,14 C-14,8 -10,0 0,-18 Z" fill="#8fe3ff" stroke={GELAP} strokeWidth={4} />
+            <path transform={`translate(${c.x - rr * 0.32} ${c.y + rr * 0.12}) scale(${(rr / 165 * detak).toFixed(3)})`} d="M0,30 C-60,-10 -40,-70 0,-40 C40,-70 60,-10 0,30 Z" fill={MERAH} stroke={GELAP} strokeWidth={5} strokeLinejoin="round" />
+            <text x={c.x + rr * 0.33} y={c.y + rr * 0.18} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={rr * 0.5} fill={OREN} stroke={GELAP} strokeWidth={4} paintOrder="stroke">!!</text>
+            <path d={spiral} fill="none" stroke={GELAP} strokeWidth={5} strokeLinecap="round" />
+            <path transform={`translate(${c.x + rr * 0.02} ${c.y + rr * 0.52})`} d="M0,-18 C10,0 14,8 0,14 C-14,8 -10,0 0,-18 Z" fill="#8fe3ff" stroke={GELAP} strokeWidth={4} strokeLinejoin="round" />
           </g>
           <circle cx={c.x} cy={c.y} r={rr} fill="#f4f7f8" opacity={0.93 * buram} />
-          <path d={`M${c.x - rr * 0.6},${c.y - rr * 0.45} A${rr * 0.8},${rr * 0.8} 0 0 1 ${c.x + rr * 0.1},${c.y - rr * 0.78}`} stroke="#fff" strokeWidth={14} fill="none" strokeLinecap="round" opacity={0.9} />
+          <circle cx={c.x} cy={c.y} r={rr} fill="none" stroke="#fff" strokeWidth={7} />
+          <path d={`M${c.x - rr * 0.62},${c.y - rr * 0.42} A${rr * 0.78},${rr * 0.78} 0 0 1 ${c.x + rr * 0.05},${c.y - rr * 0.78}`} stroke="#fff" strokeWidth={12} fill="none" strokeLinecap="round" opacity={0.85} />
         </g>,
       );
     }
     if (t >= T.belum2 - 0.1) {
       const k = outBack(prog(t, T.belum2 - 0.1, T.belum2 + 0.2));
-      el.push(
-        <g key="tertutup" transform={`translate(${W / 2 - 60} 470) scale(${k.toFixed(3)})`}>
-          <rect x={-300} y={-62} width={600} height={124} rx={30} fill={GELAP} stroke="#fff" strokeWidth={6} />
-          <text x={0} y={18} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={50} fill="#fff">DARI LUAR TERTUTUP</text>
-        </g>,
-      );
+      el.push(<g key="tertutup" transform={`translate(${PUSAT} 430) scale(${k.toFixed(3)})`}><Pil teks="DARI LUAR TERTUTUP" size={48} bg={GELAP} fg="#fff" garis="#fff" h={120} rx={30} /></g>);
     }
   }
   // lencana hasil
-  const lencana = (key: string, teks: string, y: number, t0: number, warna: string, ikon: 'naik' | 'centang') => {
+  const lencana = (key: string, teks: string, y: number, t0: number, warna: string, ikon: 'naik' | 'centang', minW = 0) => {
     const k = outBack(prog(t, t0, t0 + 0.25), 2.2);
     if (k <= 0) return;
-    const lebar = 140 + teks.length * 30;
-    el.push(
-      <g key={key} transform={`translate(${W / 2 - 60} ${y}) scale(${k.toFixed(3)})`}>
-        <rect x={-lebar / 2} y={-58} width={lebar} height={116} rx={30} fill="#fffaf0" stroke={GELAP} strokeWidth={7} />
-        <circle cx={-lebar / 2 + 62} cy={0} r={36} fill={warna} stroke={GELAP} strokeWidth={5} />
+    const gIkon = (
+      <g>
+        <circle r={34} fill={warna} stroke={GELAP} strokeWidth={5} />
         {ikon === 'naik'
-          ? <path d={`M${-lebar / 2 + 62},18 v-34 M${-lebar / 2 + 46},-2 l16,-16 l16,16`} stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          : <path d={`M${-lebar / 2 + 46},0 l12,12 l22,-24`} stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
-        <text x={-lebar / 2 + 116} y={17} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={48} fill={GELAP}>{teks}</text>
-      </g>,
+          ? <path d="M0,16 v-32 M-15,-2 l15,-15 l15,15" stroke="#fff" strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          : <path d="M-15,0 l11,11 l20,-22" stroke="#fff" strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+      </g>
     );
+    el.push(<g key={key} transform={`translate(${PUSAT} ${y}) scale(${k.toFixed(3)})`}><Pil teks={teks} size={46} bg={KREM} fg={GELAP} ikon={gIkon} ikonW={68} padX={26} h={112} rx={30} minW={minW} /></g>);
   };
   if (s.nama === 'tampil') lencana('lb', 'DINILAI LEBIH BAIK', 470, T.dinilai - 0.1, HIJAU, 'naik');
-  if (s.nama === 'diri' || s.nama === 'angguk') lencana('ld', 'DIRI SENDIRI', 430, s.nama === 'diri' ? T.diri - 0.1 : s.t0, HIJAU, 'centang');
-  if (s.nama === 'angguk') lencana('lp', 'PENONTON', 570, T.penonton2 - 0.1, HIJAU, 'centang');
+  if (s.nama === 'diri' || s.nama === 'angguk') lencana('ld', 'DIRI SENDIRI', 430, s.nama === 'diri' ? T.diri - 0.1 : s.t0, HIJAU, 'centang', 440);
+  if (s.nama === 'angguk') lencana('lp', 'PENONTON', 566, T.penonton2 - 0.1, HIJAU, 'centang', 440);
   // tanda seru di atas kepala siswa saat mereka baru sadar
   if (s.nama === 'sadar') {
     SISWA.forEach((p, i) => {
@@ -727,49 +741,47 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     });
     if (t >= T.mengungkapkan - 0.1) {
       const k = outBack(prog(t, T.mengungkapkan - 0.1, T.mengungkapkan + 0.2));
-      el.push(
-        <g key="bocor" transform={`translate(${W / 2 - 60} 400) scale(${k.toFixed(3)})`}>
-          <rect x={-380} y={-62} width={760} height={124} rx={30} fill={KUNING} stroke={GELAP} strokeWidth={7} />
-          <text x={0} y={18} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={48} fill={GELAP}>KAMU YANG MEMBERI TAHU</text>
-        </g>,
-      );
+      el.push(<g key="bocor" transform={`translate(${PUSAT} 400) scale(${k.toFixed(3)})`}><Pil teks="KAMU YANG MEMBERI TAHU" size={46} bg={KUNING} fg={GELAP} h={120} rx={30} /></g>);
     }
   }
   // pertanyaan ke penonton
   if ((s.nama === 'tanya' && t >= T.apa - 0.15) || s.nama === 'pilihan' || (s.nama === 'akhir' && t < VO_DUR - 0.1)) {
     const k = outBack(prog(t, T.apa - 0.15, T.apa + 0.15));
     const kel = s.nama === 'akhir' ? prog(t, T.tulis - 0.1, T.tulis + 0.15) : 0;
-    if (kel < 1) el.push(
-      <g key="tanya" opacity={1 - kel} transform={`translate(${W / 2 - 60} 400) scale(${k.toFixed(3)})`}>
-        <rect x={-390} y={-62} width={780} height={124} rx={30} fill={GELAP} stroke="#fff" strokeWidth={6} />
-        <text x={0} y={16} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={42} fill="#fff">PALING TAKUT KELIHATAN APA?</text>
-      </g>,
-    );
+    if (kel < 1) el.push(<g key="tanya" opacity={1 - kel} transform={`translate(${PUSAT} 400) scale(${k.toFixed(3)})`}><Pil teks="PALING TAKUT KELIHATAN APA?" size={44} bg={GELAP} fg="#fff" garis="#fff" h={120} rx={30} /></g>);
   }
   if (s.nama === 'pilihan' || s.nama === 'akhir') {
     const kelAkhir = prog(t, VO_DUR - 0.1, VO_DUR + 0.4);
+    const lebarPil = Math.ceil(Math.max(...PILIHAN.map((pl) => ukur(pl.teks, 50))) + 36 + 100 + 14 + 40);
     PILIHAN.forEach((pl, i) => {
       const k = outBack(prog(t, pl.t - 0.1, pl.t + 0.2), 2.2);
       if (k <= 0) return;
       const aktif = t >= pl.t - 0.1 && (i === 2 || t < PILIHAN[i + 1].t - 0.1) && s.nama === 'pilihan';
       el.push(
-        <g key={`pl${i}`} opacity={1 - kelAkhir} transform={`translate(${W / 2 - 60} ${1090 + i * 150}) scale(${(k * (aktif ? 1.06 : 1)).toFixed(3)})`}>
-          <rect x={-360} y={-60} width={720} height={120} rx={30} fill={aktif ? KUNING : '#fffaf0'} stroke={GELAP} strokeWidth={7} />
-          <g transform="translate(-290 0)"><Ikon jenis={pl.ikon} t={t} /></g>
-          <text x={-220} y={18} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={52} fill={GELAP}>{pl.teks}</text>
+        <g key={`pl${i}`} opacity={1 - kelAkhir} transform={`translate(${PUSAT} ${1090 + i * 146}) scale(${(k * (aktif ? 1.05 : 1)).toFixed(3)})`} style={BAYANG}>
+          <rect x={-lebarPil / 2} y={-56} width={lebarPil} height={112} rx={30} fill={aktif ? KUNING : KREM} stroke={GELAP} strokeWidth={6} />
+          <g transform={`translate(${-lebarPil / 2 + 36 + 50} 0) scale(0.92)`}><Ikon jenis={pl.ikon} t={t} /></g>
+          <text x={-lebarPil / 2 + 36 + 100 + 14} y={18} fontFamily={FONT} fontWeight={900} fontSize={50} fill={GELAP}>{pl.teks}</text>
         </g>,
       );
     });
     if (s.nama === 'akhir') {
       const k = outBack(prog(t, T.tulis - 0.1, T.tulis + 0.2));
-      el.push(
-        <g key="komen" opacity={1 - kelAkhir} transform={`translate(${W / 2 - 60} 400) scale(${k.toFixed(3)})`}>
-          <rect x={-380} y={-66} width={760} height={132} rx={32} fill={OREN} stroke="#fff" strokeWidth={6} />
-          <g transform="translate(-300 0)"><Ikon jenis="komen" t={t} /></g>
-          <text x={36} y={18} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={52} fill="#fff">TULIS DI KOMENTAR</text>
-        </g>,
-      );
+      el.push(<g key="komen" opacity={1 - kelAkhir} transform={`translate(${PUSAT} 400) scale(${k.toFixed(3)})`}><Pil teks="TULIS DI KOMENTAR" size={50} bg={OREN} fg="#fff" garis="#fff" ikon={<g transform="scale(0.9)"><Ikon jenis="komen" t={t} /></g>} ikonW={80} padX={32} h={124} rx={30} /></g>);
     }
+  }
+  // caption kata demi kata, selalu di lapisan paling atas
+  const kata = KATA.find((k, i) => t >= k.s - 0.05 && t < (KATA[i + 1]?.s ?? k.e + 0.6) - 0.05 && t < k.e + 0.7);
+  if (kata && t < VO_DUR + 0.1 && !SEMBUNYI_CAPTION(t)) {
+    const n = norm(kata.w);
+    const kk = outBack(prog(t, kata.s - 0.05, kata.s + 0.08), 2.2);
+    const warna = SOROT.has(n) ? KUNING : '#ffffff';
+    const capY = t < pre(T.tanganmu) ? 1120 : s.nama.startsWith('papan') || s.nama === 'jurnal' ? 1420 : 1210;
+    el.push(
+      <text key="cap" x={W / 2} y={capY} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={88}
+        fill={warna} stroke="#111" strokeWidth={11} paintOrder="stroke" strokeLinejoin="round"
+        transform={`translate(${W / 2} ${capY - 30}) scale(${0.82 + 0.18 * kk}) translate(${-W / 2} ${30 - capY})`} style={{filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.35))'}}>{kata.w}</text>,
+    );
   }
   // kilatan putih
   const kilat = [T.balik + 0.38].map((tf) => { const fr = (t - tf) * FPS; return fr < 0 || fr >= 5 ? 0 : fr < 1 ? 0.85 : 0.85 * Math.pow(1 - (fr - 1) / 4, 1.5); }).reduce((a, b) => Math.max(a, b), 0);
