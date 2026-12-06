@@ -86,6 +86,7 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
   - Hook: "Berhenti bilang "maaf, saya grogi". 30 orang di depanmu belum tentu lihat." (84,4 STRONG).
   - 110 kata, sekitar 52,8 detik pada 125 kata per menit.
   - CTA: komen GUGUP untuk tes Speaking Index gratis.
+  - Kritik v1 lalu dibuat v2 (`ep03-naskah-v2.txt`): teknik diturunkan langsung dari Studi 2 (kalimat untuk diri sendiri sebelum maju), CTA satu ajakan simpan. Ajakan simpan dan follow sekaligus ditolak karena dua ajakan sama dengan tidak ada.
   - Paper lengkap belum terbaca karena jaringan memblokir sciencedirect, researchgate, archive.org, openalex, dan semanticscholar. Naskah hanya memakai klaim kualitatif dari abstrak, tanpa angka. Wajib baca paper sebelum VO.
 
 ### 4 Desember 2026

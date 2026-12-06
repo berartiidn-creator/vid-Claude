@@ -12,7 +12,11 @@ Pilar Ternyata Tubuhmu, bank bukti no. 4. Sampul: label PRESENTASI · 30 ORANG, 
 
 Dipilih #2: perintahnya langsung jadi tekniknya, jadi hook dan solusi menyatu. Versi #21 ditolak karena "hampir nggak lihat" melebihkan sumber (penonton menilai lebih tenang, bukan tidak melihat sama sekali).
 
-## 2. Naskah VO, versi 1
+## 2. Naskah VO
+
+Versi 2 (usulan setelah kritik, `ep03-naskah-v2.txt`): teknik diganti menjadi kalimat untuk diri sendiri sebelum maju (sesuai perlakuan di Studi 2), "tembus pandang" dikembalikan sebagai momen aha, CTA menjadi satu ajakan simpan. 116 kata, sekitar 55,7 detik.
+
+### Versi 1
 
 110 kata, sekitar 52,8 detik pada tempo Nathan di EP 02 (125 kata per menit). Target 50 sampai 55 detik.
 
