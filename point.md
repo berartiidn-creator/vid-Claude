@@ -94,6 +94,17 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
     - VO utuh: 527 frame bicara, tidak ada yang hilang.
     - Dicek per 0,5 detik.
     - Kursi siswa tepat di depan Arti dikosongkan karena kerudungnya menutupi frame pembuka.
+  - **Revisi Firas: masih berantakan.** Dicek ulang dengan frame resolusi penuh, lalu dirapikan:
+    - semua pil dan kartu diukur dari lebar teks sebenarnya (canvas measureText), jadi teks tidak keluar kotak;
+    - satu bingkai per kartu dengan bayangan lembut; garis aksen kartu bukti dipotong klip;
+    - kartu KALIMAT PERTAMA bercahaya ganda diganti kartu catatan polos;
+    - judul jurnal menyesuaikan lebar;
+    - label "ilustrasi" tidak lagi menumpuk di meteran;
+    - retakan kaca lebih sedikit dan tipis;
+    - isi kubah kaca berupa spiral rapi, dan caption selalu di lapisan paling atas;
+    - mata tidak muncul di belakang label kamera;
+    - ikon kartu pilihan diberi jarak;
+    - lencana hasil sama lebar.
 - **EP 03 KELIHATAN GUGUP? naskah v1** (`berarti-ig/di-balik-mic/ep03-kelihatan-gugup.md`, `ep03-naskah-v1.txt`).
   - Bank bukti no. 4: Savitsky dan Gilovich 2003, ilusi transparansi.
   - Hook: "Berhenti bilang "maaf, saya grogi". 30 orang di depanmu belum tentu lihat." (84,4 STRONG).
