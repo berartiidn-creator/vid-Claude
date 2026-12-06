@@ -65,10 +65,9 @@ const BAJU_DOSEN: Baju = {jenis: 'flanel', warna: '#a8653c', garis: '#4a2412', c
 const SISWA: {x: number; z: number; rambut: Rambut; wr: string; baju: Baju}[] = [
   {x: -2.6, z: -0.9, rambut: 'cepak', wr: '#2a1a12', baju: {jenis: 'kaos', warna: '#d9534f', celana: '#3d5a8a'}},
   {x: -1.0, z: -0.9, rambut: 'panjang', wr: '#3a2416', baju: {jenis: 'jaket', warna: '#f3efe6', luar: '#e9b949', celana: '#4a6fa5'}},
-  {x: 0.8, z: -0.9, rambut: 'kerudung', wr: '#3c7d8f', baju: {jenis: 'kaos', warna: '#f3efe6', celana: '#2f3b52'}},
   {x: 2.6, z: -0.9, rambut: 'keriting', wr: '#1b1b1b', baju: {jenis: 'flanel', warna: '#3c7d5d', garis: '#16352a', celana: '#c8b08a'}},
   {x: -2.6, z: 0.6, rambut: 'poni', wr: '#1b1b1b', baju: {jenis: 'hoodie', warna: '#f3efe6', luar: '#4b7bd1', celana: '#2f3b52'}},
-  {x: -1.0, z: 0.6, rambut: 'kuncir', wr: '#2a1a12', baju: {jenis: 'kaos', warna: '#e57aa0', celana: '#4a6fa5'}},
+  {x: -1.0, z: 0.6, rambut: 'kerudung', wr: '#3c7d8f', baju: {jenis: 'kaos', warna: '#e57aa0', celana: '#4a6fa5'}},
   {x: 0.8, z: 0.6, rambut: 'cepak', wr: '#1b1b1b', baju: {jenis: 'jaket', warna: '#ffffff', luar: '#34507d', celana: '#2a2f3a'}},
   {x: 2.6, z: 0.6, rambut: 'samping', wr: '#3a2416', baju: {jenis: 'jaket', warna: '#ffffff', luar: '#6b4a30', celana: '#3d5a8a'}},
   {x: -2.6, z: 2.1, rambut: 'keriting', wr: '#2a1a12', baju: {jenis: 'kaos', warna: '#3c9d5d', celana: '#5a5a5a'}},
@@ -83,9 +82,9 @@ type Shot = {t0: number; t1: number; nama: string; pos: V3; pos2?: V3; lihat: V3
 const PAPAN_CAM: V3 = [-0.6, 2.05, -1.55];
 const PAPAN_LIHAT: V3 = [-0.6, 2.08, -4.45];
 const LIHAT_KELAS: V3 = [1.2, 1.3, -3.2];
-const AWAL: V3 = [1.65, 2.05, 1.9];
+const AWAL: V3 = [2.05, 2.45, 1.7];
 export const SHOTS: Shot[] = [
-  {t0: 0, t1: pre(T.n30), nama: 'hook', pos: AWAL, pos2: [1.6, 1.98, 1.4], lihat: LIHAT_KELAS, fov: 46},
+  {t0: 0, t1: pre(T.n30), nama: 'hook', pos: AWAL, pos2: [2.0, 2.35, 1.2], lihat: LIHAT_KELAS, fov: 46},
   {t0: pre(T.n30), t1: pre(T.tanganmu), nama: 'siswa', pos: [2.35, 1.75, -3.7], pos2: [2.3, 1.72, -3.5], lihat: [0.4, 0.95, 1.0], fov: 60},
   {t0: pre(T.tanganmu), t1: pre(T.suaramu), nama: 'tangan', pos: [1.25, 1.25, -1.7], pos2: [1.24, 1.22, -1.85], lihat: [1.2, 1.05, -3.15], fov: 46},
   {t0: pre(T.suaramu), t1: pre(T.rasanya), nama: 'suara', pos: [1.2, 1.5, -1.2], pos2: [1.2, 1.5, -1.4], lihat: 'P', fov: 44},
@@ -101,7 +100,7 @@ export const SHOTS: Shot[] = [
   {t0: pre(T.hasilnya), t1: pre(T.baik2), nama: 'tampil', pos: [-0.45, 1.72, -1.2], pos2: [0.0, 1.66, -1.0], lihat: [1.2, 1.35, -3.2], fov: 48},
   {t0: pre(T.baik2), t1: pre(T.maupun), nama: 'diri', pos: [1.05, 1.5, -1.3], pos2: [1.1, 1.5, -1.5], lihat: 'P', fov: 46},
   {t0: pre(T.maupun), t1: pre(T.jadi), nama: 'angguk', pos: [2.4, 1.78, -3.75], pos2: [2.3, 1.74, -3.5], lihat: [0.4, 0.95, 1.0], fov: 58},
-  {t0: pre(T.jadi), t1: pre(T.kamu3), nama: 'bilang', pos: AWAL, pos2: [1.6, 1.98, 1.4], lihat: LIHAT_KELAS, fov: 46},
+  {t0: pre(T.jadi), t1: pre(T.kamu3), nama: 'bilang', pos: AWAL, pos2: [2.0, 2.35, 1.2], lihat: LIHAT_KELAS, fov: 46},
   {t0: pre(T.kamu3), t1: pre(T.sekarang), nama: 'sadar', pos: [-1.5, 1.9, -3.7], pos2: [-1.35, 1.85, -3.5], lihat: [1.0, 1.0, 0.3], fov: 60},
   {t0: pre(T.sekarang), t1: pre(T.tangan), nama: 'tanya', pos: [1.2, 1.5, -1.25], pos2: [1.2, 1.5, -1.5], lihat: 'P', fov: 48},
   {t0: pre(T.tangan), t1: pre(T.tulis), nama: 'pilihan', pos: [1.2, 1.38, -1.0], pos2: [1.2, 1.38, -1.15], lihat: [1.2, 1.22, -3.2], fov: 50},
@@ -182,7 +181,7 @@ const siswaAt = (i: number, t: number) => {
     else if (i % 3 === 1) { e = i % 2 ? 'senyum' : 'netral'; }
     else { toleh = (i % 2 ? 0.7 : -0.7); e = 'senyum'; }
   };
-  if (s.nama === 'siswa' && t >= T.belum) { santai(); if (i === 5) { e = 'kosong'; mulut = 0.6 * Math.max(0, Math.sin(prog(t, T.belum, T.belum + 1.4) * Math.PI)); } }
+  if (s.nama === 'siswa' && t >= T.belum) { santai(); if (i === 6) { e = 'kosong'; mulut = 0.6 * Math.max(0, Math.sin(prog(t, T.belum, T.belum + 1.4) * Math.PI)); } }
   if (s.nama === 'mata') { e = i % 2 ? 'kaget' : 'sinis'; toleh = keArti(p.x, p.z); angguk = -0.05; }
   if (s.nama === 'ilusi' || s.nama === 'lihat' || (s.nama === 'bilang' && t < T.kamu3)) santai();
   if (s.nama === 'tampil' || s.nama === 'angguk' || s.nama === 'diri') { e = 'senyum'; toleh = keArti(p.x, p.z); angguk = 0.09 + 0.08 * Math.sin(t * 6 + i); }
@@ -596,8 +595,8 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const n = Math.round(lerp(1, 30, ease(prog(t, T.n30, T.n30 + 0.8))));
     el.push(
       <g key="n30" transform={`translate(${W / 2 - 100} 470) scale(${k.toFixed(3)})`}>
-        <rect x={-210} y={-70} width={420} height={140} rx={34} fill={OREN} stroke="#fff" strokeWidth={7} />
-        <text x={0} y={30} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={84} fill="#fff">{n} ORANG</text>
+        <rect x={-260} y={-66} width={520} height={132} rx={34} fill={OREN} stroke="#fff" strokeWidth={7} />
+        <text x={0} y={27} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={76} fill="#fff">{n} ORANG</text>
       </g>,
     );
   }
@@ -666,11 +665,12 @@ const Overlay: React.FC<{t: number}> = ({t}) => {
     const c = proyek(cam, [KEPALA_ARTI[0], 1.45, KEPALA_ARTI[2]]);
     const rr = radiusLayar(cam, [KEPALA_ARTI[0], 1.45, KEPALA_ARTI[2]], 0.37);
     const kaca = prog(t, T.kepalamu - 0.15, T.kepalamu + 0.35);
-    const buram = prog(t, T.padahal, T.padahal + 0.5);
-    if (kaca > 0) {
+    const buram = prog(t, T.padahal, T.padahal + 0.4);
+    const hilang = prog(t, T.padahal + 0.45, T.padahal + 0.9);
+    if (kaca > 0 && hilang < 1) {
       const detak = 1 + 0.12 * Math.max(0, Math.sin(t * 9));
       el.push(
-        <g key="kaca" opacity={kaca}>
+        <g key="kaca" opacity={kaca * (1 - hilang)}>
           <circle cx={c.x} cy={c.y} r={rr} fill="rgba(200,236,255,0.82)" stroke="#fff" strokeWidth={8} />
           <g opacity={1 - buram}>
             <path transform={`translate(${c.x - rr * 0.32} ${c.y + rr * 0.1}) scale(${(rr / 160 * detak).toFixed(3)})`} d="M0,30 C-60,-10 -40,-70 0,-40 C40,-70 60,-10 0,30 Z" fill={MERAH} stroke={GELAP} strokeWidth={5} />
