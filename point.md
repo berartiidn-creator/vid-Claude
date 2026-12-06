@@ -81,6 +81,13 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
 
 ### 6 Desember 2026
 
+- **EP 03 animasi dibuat dari VO Nathan** (66,59 detik, naskah versi Firas dengan penutup pertanyaan pilihan: tangan gemetar, suara goyang, atau muka merah).
+  - Proyek: `berarti-ig/di-balik-mic/ep03-video/`.
+  - Arahan per frame: `ep03-animation-direction.md`, 21 shot.
+  - Konsep "dua kamera": KAMERA KEPALAMU (merah, fisheye, 30 pasang mata, detak) lawan KAMERA PENONTON (kelas tenang). Peralihannya lapisan merah yang pecah seperti kaca di kata "ilusi".
+  - Shot lain: kepala kaca yang membeku, papan riset dengan orang lidi, lampu sorot saat "maaf, saya grogi" membocorkan, dan tiga kartu pilihan yang diperagakan Arti.
+  - Kelas EP 01 dengan 12 siswa (dua berkerudung) dan dosen.
+  - Whisper menulis "suaranya"; dicek dengan model medium, yang benar "suaramu".
 - **EP 03 KELIHATAN GUGUP? naskah v1** (`berarti-ig/di-balik-mic/ep03-kelihatan-gugup.md`, `ep03-naskah-v1.txt`).
   - Bank bukti no. 4: Savitsky dan Gilovich 2003, ilusi transparansi.
   - Hook: "Berhenti bilang "maaf, saya grogi". 30 orang di depanmu belum tentu lihat." (84,4 STRONG).
