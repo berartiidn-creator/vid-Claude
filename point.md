@@ -88,6 +88,12 @@ Artifact dan dokumen Claude bersifat privat untuk akun pembuatnya. Untuk dibuka 
   - Shot lain: kepala kaca yang membeku, papan riset dengan orang lidi, lampu sorot saat "maaf, saya grogi" membocorkan, dan tiga kartu pilihan yang diperagakan Arti.
   - Kelas EP 01 dengan 12 siswa (dua berkerudung) dan dosen.
   - Whisper menulis "suaranya"; dicek dengan model medium, yang benar "suaramu".
+  - Preview `ep03-video/out/preview-reels.mp4` (540x960, 67,8 detik).
+    - check.py reels: 13/13 lolos.
+    - Loudness -14,0 LUFS.
+    - VO utuh: 527 frame bicara, tidak ada yang hilang.
+    - Dicek per 0,5 detik.
+    - Kursi siswa tepat di depan Arti dikosongkan karena kerudungnya menutupi frame pembuka.
 - **EP 03 KELIHATAN GUGUP? naskah v1** (`berarti-ig/di-balik-mic/ep03-kelihatan-gugup.md`, `ep03-naskah-v1.txt`).
   - Bank bukti no. 4: Savitsky dan Gilovich 2003, ilusi transparansi.
   - Hook: "Berhenti bilang "maaf, saya grogi". 30 orang di depanmu belum tentu lihat." (84,4 STRONG).
